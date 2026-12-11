@@ -234,7 +234,7 @@ Next, in order:
 4. Run Adaptive Data and AutoScientist on v2, export, score against both baselines on the v2 test set and the challenge set.
 5. Visualize audit with one documented finding that changed the data.
 6. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence (Apache-2.0 is proposed, the owner has not confirmed it).
-7. Remove dataset v1 from the repository history before the repository is made public. This needs the owner's go-ahead.
+7. Remove dataset v1 from the repository history before the repository is made public. This needs the owner's go-ahead. Remove `HANDOVER.md` at the same time: it is a private handover note for a model taking the project over.
 
 ## 12. When you are unsure
 
