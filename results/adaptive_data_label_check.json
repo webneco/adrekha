@@ -1,0 +1,88 @@
+{
+  "pilot_v0_no_blueprint": {
+    "rows": 2403,
+    "enhanced_is_json": {
+      "rows": 2403,
+      "pct": 100.0
+    },
+    "verdict_in_closed_set": {
+      "rows": 192,
+      "pct": 8.0
+    },
+    "verdict_unchanged": {
+      "rows": 192,
+      "pct": 8.0
+    },
+    "rules_unchanged": {
+      "rows": 2,
+      "pct": 0.1
+    },
+    "conditions_unchanged": {
+      "rows": 11,
+      "pct": 0.5
+    },
+    "evidence_unchanged": {
+      "rows": 30,
+      "pct": 1.2
+    },
+    "fix_unchanged": {
+      "rows": 11,
+      "pct": 0.5
+    },
+    "all_labels_unchanged": {
+      "rows": 0,
+      "pct": 0.0
+    },
+    "passes_validator": {
+      "rows": 0,
+      "pct": 0.0
+    },
+    "checklist_full_marks": {
+      "rows": 2216,
+      "pct": 92.2
+    }
+  },
+  "train_v1_with_blueprint": {
+    "rows": 2278,
+    "enhanced_is_json": {
+      "rows": 2278,
+      "pct": 100.0
+    },
+    "verdict_in_closed_set": {
+      "rows": 2278,
+      "pct": 100.0
+    },
+    "verdict_unchanged": {
+      "rows": 1959,
+      "pct": 86.0
+    },
+    "rules_unchanged": {
+      "rows": 587,
+      "pct": 25.8
+    },
+    "conditions_unchanged": {
+      "rows": 447,
+      "pct": 19.6
+    },
+    "evidence_unchanged": {
+      "rows": 634,
+      "pct": 27.8
+    },
+    "fix_unchanged": {
+      "rows": 448,
+      "pct": 19.7
+    },
+    "all_labels_unchanged": {
+      "rows": 369,
+      "pct": 16.2
+    },
+    "passes_validator": {
+      "rows": 393,
+      "pct": 17.3
+    },
+    "checklist_full_marks": {
+      "rows": 2186,
+      "pct": 96.0
+    }
+  }
+}
