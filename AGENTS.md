@@ -196,7 +196,7 @@ What it is used for: the base model download and the public release of the final
 
 - Base model: `Qwen/Qwen3.5-4B`. It needs the main branch of `transformers`.
 - Nothing has been published under the owner's account yet. The owner's token is stored inside Adaption for the Hugging Face Export. Never ask for it and never print it.
-- At release, with the owner's go-ahead: the final LoRA adapter as a model repository with a model card, and dataset v2 as a dataset repository with a dataset card. Repository names are not decided, ask the owner.
+- At release, with the owner's go-ahead: the final LoRA adapter as a model repository with a model card, and dataset v2 as a dataset repository with a dataset card. Proposed repository names, not yet confirmed by the owner: `iadityavikram/adrekha` for the model and `iadityavikram/adrekha-ads` for the dataset. Ask before creating either.
 - The model card must state: the base model and its licence, the training data version, the exact scores with both baselines, the per-language breakdown, the known limits from section 5, that the rule list is a developer's reading of public texts, and that the model is a pre-screening aid and not legal advice.
 - The dataset card must state: how rows were generated and labelled, that every name is invented and any resemblance is coincidental, the hand-written parts, the held-out-names split, and the Adaptive Data label finding.
 - Dataset v1 never goes to Hugging Face or Kaggle.
