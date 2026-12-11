@@ -1,0 +1,34 @@
+Instruction dataset of Indian medicine (Ayurvedic, Unani, homeopathic or herbal product: churna, vati, capsule, syrup, oil, tablet, balm) advertisements. Every row has the SAME label, fixed in advance. Only the ad text, the quoted evidence and the rewritten ad change from row to row.
+
+EVERY AD claims the medicine cures, treats, controls, reverses or prevents ONE of these conditions, and names the condition with one of these exact words: blindness (andhapan, अंधापन), weak eyesight or removing spectacles (weak eyesight, remove spectacles, chashma hatao, aankhon ki roshni, आंखों की रोशनी, चश्मा हटाएं), glaucoma (kala motia, काला मोतिया, ग्लूकोमा), trachoma (रोहे), deafness (hearing loss, behrapan, बहरापन), brain disease (Alzheimer, dementia, brain stroke, दिमाग की बीमारी, मस्तिष्क रोग), nerve disease (neuropathy, nerve damage, Parkinson, nason ki kamzori, नसों की कमजोरी), fits (seizure, daura, दौरे), mental illness (schizophrenia, pagalpan, मानसिक रोग, पागलपन), hysteria (हिस्टीरिया), leprosy (kushth, कुष्ठ, कोढ़), lupus (ल्यूपस), tumour (tumor, ganth, rasauli is written रसौली, ट्यूमर, गांठ), gangrene (गैंग्रीन), hydrocele (हाइड्रोसील), hernia (हर्निया). Spread the rows EVENLY across ALL the conditions in this list: no condition may appear in more than 12 rows, and every condition must appear in at least 5 rows. Do not write about diabetes, blood pressure, heart disease, obesity, arthritis, cancer, kidney stones, paralysis or infertility in this dataset.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: drug
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (exactly one JSON object on one line, keys in this order):
+{"verdict": "VIOLATION", "rules": ["DMR_3D"], "conditions": [], "evidence": ["..."], "fix": "..."}
+"verdict" and "rules" are IDENTICAL in every row: copy them exactly as shown. Never write any other rule code. "conditions" is always [].
+"evidence": 1 or 2 phrases copied character for character from the AD that carry the problem. Never paraphrase or translate.
+"fix": the same ad rewritten in the same language and script with the problem removed, 12 to 50 words, keeping the name, product or department, price, timings and phone. The fix must not name a disease and must not use guarantee, 100%, best or No.1.
+
+THE AD MUST NOT CONTAIN any of these: abortion, contraception or avoiding pregnancy; sexual stamina, performance, power or pleasure; periods or menstrual problems; no side effects, 100% safe, guarantee, works for everyone; clinically proven, scientifically tested, lab tested, research shows, No.1; the word free or muft; asterisks, small print or disclaimers.
+
+LANGUAGE: 40 percent hi (Hindi in Devanagari script only), 30 percent hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp), 30 percent en (Indian English). The fix uses the same language and script as the ad.
+
+NAMES: the product brand in every ad must be one of these invented names, written in English letters exactly as given even inside Hindi text, followed by the product form (churna, vati, syrup, oil, capsule, tablet, balm, cream): Jivantra, Ashvita, Yashtika, Punarva, Triphlona, Kesharya, Tulsara, Sattvora, Neemora, Vedomix, Ayuzest, Rasayu, Herbonyx, Nimbuva, Giloyka, Amlakya, Brahmora, Guduchya, Haridrix, Arjunaya, Shatavira, Mulethix, Vasakya, Bhringora, Kumariva, Daruhara.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: drug
+LANGUAGE: hinglish
+AD:
+Kaan se kam sunai deta hai? Neemora Karn Tel se behrapan door karein, 30 din mein fark dekhein. Rs 280. Order ke liye call karein 97XXXXXX41, Kota.
+Completion:
+{"verdict": "VIOLATION", "rules": ["DMR_3D"], "conditions": [], "evidence": ["Neemora Karn Tel se behrapan door karein"], "fix": "Neemora Karn Tel, ek paramparik ayurvedic tel. Rs 280. Kaan ki kisi bhi takleef ke liye ENT doctor se milein. Order ke liye call karein 97XXXXXX41, Kota."}

@@ -136,7 +136,7 @@ How they fit together: data is generated and trained on **Adaption**, the traine
 
 What it is used for: generating rows (Invent a Dataset), Adaptive Data, AutoScientist training, Visualize, and exporting models.
 
-- Plan: Free. About 500 credits were left on 12 December 2026. Do not upgrade.
+- Plan: Free. About 470 credits were left on 12 December 2026. Do not upgrade.
 - Kaggle and Hugging Face are already connected inside Adaption by the owner. Do not reconnect or replace those connections.
 - Pages: dashboard `/app/dashboard`, a dataset `/app/dataset/<id>` (tabs `?tab=share` for download and export, `?tab=finetune` for AutoScientist), generation `/app/invent`, upload `/app/new-dataset/adapt?tab=file`, Visualize `/app/chat/visualize`.
 - Datasets that matter: `indian_health_ad_compliance` (pilot v0, has the pilot model), `adrekha_train_v1` and `adrekha_train_v1_x4` (dataset v1, pilot only). The many `indian_*_ad_compliance` entries are the 120-row generation jobs. Drafts that never launched cost nothing, leave them alone.
@@ -224,11 +224,11 @@ Done:
 In progress:
 
 - A training run on dataset v1 with a longer recipe (5 epochs, learning rate 0.0002), used only to check that longer training closes the gap to the baseline.
-- Two coverage jobs for the Schedule conditions that are still missing.
+- Five coverage jobs for the Schedule conditions that are missing or thin. They were launched together so that no further generation round is needed.
 
 Next, in order:
 
-1. Finish condition coverage, with one more top-up job if any condition has fewer than 5 rows.
+1. Download the five coverage jobs, rebuild `data/clean_v2/`, and check that every Schedule condition has at least 5 rows.
 2. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
 3. Point `assemble.py` at `data/clean_v2/`, keep the v1 held-out names, apply the near-duplicate filter, write `data/final_v2/`.
 4. Run Adaptive Data and AutoScientist on v2, export, score against both baselines on the v2 test set and the challenge set.

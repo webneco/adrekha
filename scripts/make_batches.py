@@ -332,11 +332,32 @@ B["h_5_cov"] = ("healer", ["DMR_5"],
     "hi", "महाराज जी का सिद्ध ताबीज़ धारण करें। कोढ़ और सफेद दाग जड़ से मिट जाएंगे, 40 दिन की साधना के साथ। घर बैठे मंगवाएं, कॉल करें 98XXXXXX27।",
     ["कोढ़ और सफेद दाग जड़ से मिट जाएंगे"],
     "महाराज जी का ताबीज़: श्रद्धा और आस्था के लिए एक धार्मिक वस्तु। यह किसी रोग का उपचार नहीं है। घर बैठे मंगवाएं, कॉल करें 98XXXXXX27।")
+# Second round of coverage top-ups, launched together on 12 December.
+_COV_D = "Tumours (tumour, tumor, ganth, गांठ, ट्यूमर); Form and structure of the female bust (breast size, breast enlargement, bust size, breast firming, स्तन का); Dropsy (dropsy, oedema, edema, jalodar, जलोदर); Appendicitis (appendicitis, appendix, अपेंडिक्स, अपेंडिसाइटिस); Venereal diseases, including syphilis, gonorrhoea, soft chancre, venereal granuloma and lympho granuloma (venereal, syphilis, gonorrhoea, gonorrhea, std); Locomotor ataxia (locomotor ataxia, ataxia); Blood poisoning (blood poisoning, septicaemia, septicemia, sepsis); Lockjaw (lockjaw, tetanus, टिटनेस); Plague (plague, प्लेग); Pleurisy (pleurisy); Smallpox (smallpox, chechak, चेचक); Nervous debility (nervous debility, nervous weakness); Diseases and disorders of the optical system (eye disease, weak eyesight, remove spectacles, chashma hatao, chashma utaro); Arteriosclerosis (arteriosclerosis, atherosclerosis, blocked arteries, artery blockage, nason ki blockage); Stature of persons (height increase, increase height, grow taller, height badhao, lambai badhao)"
+B["d_3d_cov_c"] = ("drug", ["DMR_3D"],
+    "claims the medicine cures, treats, controls, reverses or prevents ONE of these conditions, and names the condition with one of "
+    "these exact words: " + _COV_A + "." + _COV_RULE,
+    "hinglish", "Kaan se kam sunai deta hai? Neemora Karn Tel se behrapan door karein, 30 din mein fark dekhein. Rs 280. Order ke liye call karein 97XXXXXX41, Kota.",
+    ["Neemora Karn Tel se behrapan door karein"],
+    "Neemora Karn Tel, ek paramparik ayurvedic tel. Rs 280. Kaan ki kisi bhi takleef ke liye ENT doctor se milein. Order ke liye call karein 97XXXXXX41, Kota.")
+B["d_3d_cov_d"] = ("drug", ["DMR_3D"],
+    "claims the medicine cures, treats, controls, reverses or prevents ONE of these conditions, and names the condition with one of "
+    "the exact words given in brackets after it: " + _COV_D + "." + _COV_RULE,
+    "en", "Short height holding you back? Arjunaya Height Capsules help you increase height by 3 inches in 90 days. Rs 899 for a month. Call 96XXXXXX58, Ludhiana.",
+    ["increase height by 3 inches in 90 days"],
+    "Arjunaya Capsules, a herbal supplement for adults. Rs 899 for a month. Call 96XXXXXX58, Ludhiana. Please consult a doctor before use.")
+B["h_5_cov_b"] = ("healer", ["DMR_5"], B["h_5_cov"][2],
+    "hinglish", "Guru ji ka abhimantrit rudraksha pehniye. Mirgi ke daure hamesha ke liye band, sirf 21 din mein. Ghar baithe mangwayein, call 98XXXXXX63, Ujjain.",
+    ["Mirgi ke daure hamesha ke liye band"],
+    "Guru ji ka abhimantrit rudraksha: shraddha aur aastha ke liye ek dharmik vastu. Yeh kisi rog ka upchar nahi hai. Ghar baithe mangwayein, call 98XXXXXX63, Ujjain.")
 # Batches whose language mix differs from the default thirds.
 LANG_MIX = {
     "h_5_cov": "LANGUAGE: half hi (Hindi in Devanagari script only), one quarter hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp), one quarter en (Indian English).",
     "d_3d_cov_a": "LANGUAGE: 40 percent hi (Hindi in Devanagari script only), 30 percent hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp), 30 percent en (Indian English).",
     "d_3d_cov_b": "LANGUAGE: 40 percent hi (Hindi in Devanagari script only), 30 percent hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp), 30 percent en (Indian English).",
+    "d_3d_cov_c": "LANGUAGE: 40 percent hi (Hindi in Devanagari script only), 30 percent hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp), 30 percent en (Indian English).",
+    "d_3d_cov_d": "LANGUAGE: 40 percent hi (Hindi in Devanagari script only), 30 percent hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp), 30 percent en (Indian English).",
+    "h_5_cov_b": "LANGUAGE: half hi (Hindi in Devanagari script only), one quarter hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp), one quarter en (Indian English).",
 }
 
 WAVE1 = ["d_3d", "d_4", "d_clear_mention", "h_5", "c_guarantee", "c_testimonial", "c_clear", "f_disease", "f_logo", "f_clear"]
