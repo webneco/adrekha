@@ -31,6 +31,13 @@ The points below are the ones most often broken. They repeat `AGENTS.md`, they d
 - An AutoScientist launch must show a total of 0 credits. Do not upgrade the Adaption plan.
 - Never type a password, token or API key anywhere. The owner enters credentials himself.
 
+## Adaption, Kaggle and Hugging Face
+
+- `AGENTS.md` section 9 has one part per platform: what it is used for, the accounts, the costs, the steps and the traps. Read it before you open any of the three.
+- In AutoScientist always train on "Original completion" with both augmentation fields at 0.
+- Every export from Adaption is public on the Free plan, so every export needs the owner's go-ahead in this session.
+- Kaggle notebooks stay private until the owner asks for the public one. Dataset v1 goes to neither Kaggle nor Hugging Face.
+
 ## Style
 
 - No em dashes anywhere.

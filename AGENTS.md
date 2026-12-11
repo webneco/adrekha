@@ -126,18 +126,80 @@ The batch id for a raw file is its file name without the `_v<number>` suffix. Al
 
 When you add a term to the lexicon or change a guard, all rows must be re-derived from the raw files, because labels depend on the lexicon.
 
-## 9. Adaption platform notes
+## 9. Platforms and accounts
 
-These were learned the hard way. Trust them over guesses.
+Three outside platforms are used. All three belong to the owner and are reached through his logged-in browser. An agent never types a password, token or API key on any of them, never creates an account, and never changes a plan or a setting that costs money.
 
-- Invent costs 0.1 credit per row. Adaptive Data costs about 0.01 credit per row. AutoScientist is free for now under an active voucher: the order summary must show a total of 0 credits before you launch. If it does not, stop and ask the owner.
-- Adaptive Data rewrites completions. Without a blueprint it kept the full label set on 0.0% of rows. With an output-contract blueprint the verdict stays in the closed set on 100% of rows but the full label set survives on only 16.2%. See `results/adaptive_data_label_check.json`.
-- So in AutoScientist always switch the Completion column from "Enhanced completion" (the default) to "Original completion", and set both augmentation fields to 0.
-- AutoScientist can only be started on the Adapted version of a dataset. Flow: Instruction Tuning, Tiny AutoScientist, columns, augmentation, recipe, confirm, order summary.
-- On the recipe page pick Qwen3.5 4B. The numbers animate for a few seconds after a model change, so wait before reading them. The confirmed recipe is only a starting point: the search runs about three iterations and keeps the config with the best platform win rate.
+How they fit together: data is generated and trained on **Adaption**, the trained adapter is exported from Adaption to **Kaggle** and **Hugging Face**, scoring runs in **Kaggle** notebooks, and the final model, dataset and cards are published on **Hugging Face** and **Kaggle**.
+
+### 9.1 Adaption (adaptionlabs.ai)
+
+What it is used for: generating rows (Invent a Dataset), Adaptive Data, AutoScientist training, Visualize, and exporting models.
+
+- Plan: Free. About 500 credits were left on 12 December 2026. Do not upgrade.
+- Kaggle and Hugging Face are already connected inside Adaption by the owner. Do not reconnect or replace those connections.
+- Pages: dashboard `/app/dashboard`, a dataset `/app/dataset/<id>` (tabs `?tab=share` for download and export, `?tab=finetune` for AutoScientist), generation `/app/invent`, upload `/app/new-dataset/adapt?tab=file`, Visualize `/app/chat/visualize`.
+- Datasets that matter: `indian_health_ad_compliance` (pilot v0, has the pilot model), `adrekha_train_v1` and `adrekha_train_v1_x4` (dataset v1, pilot only). The many `indian_*_ad_compliance` entries are the 120-row generation jobs. Drafts that never launched cost nothing, leave them alone.
+
+Costs:
+
+- Invent costs 0.1 credit per row. Adaptive Data costs about 0.01 credit per row.
+- AutoScientist is free for now under an active voucher: the order summary must show a total of 0 credits before you launch. If it does not, stop and ask the owner.
+
+Generation:
+
+- One job per fixed label, 120 rows, spec pasted from `prompts/batches/<batch>.txt`.
+- The pasted spec does not always persist on the first try. Check that the page shows a late part of the spec before you launch. A launch with the wrong spec produces an unrelated dataset.
+- The summary step can take more than 10 seconds. Wait about 20 seconds before deciding that a launch stalled.
+
+Adaptive Data:
+
+- Upload path: Instruction dataset, then mapping, evaluation, recipes, blueprint, summary, launch. Files over about 3.8 MB cannot be uploaded through the browser tool, use compressed Parquet.
+- It rewrites completions. Without a blueprint it kept the full label set on 0.0% of rows. With an output-contract blueprint the verdict stays in the closed set on 100% of rows but the full label set survives on only 16.2%. See `results/adaptive_data_label_check.json`.
+- The original `prompt` and `completion` columns are never touched. It adds `enhanced_completion` and checklist columns.
+
+AutoScientist:
+
+- It can only be started on the Adapted version of a dataset. Flow: Instruction Tuning, Tiny AutoScientist, columns, augmentation, recipe, confirm, order summary.
+- Always switch the Completion column from "Enhanced completion" (the default) to "Original completion", and set both augmentation fields to 0.
+- On the recipe page pick Qwen3.5 4B. The numbers animate for a few seconds after a model change, so wait before reading them. Edit the config on the confirm screen if needed.
+- The confirmed recipe is only a starting point: the search runs about three iterations (about 1 hour 45 minutes in total) and keeps the config with the best platform win rate.
 - Hyperparameter limits for SFT: epochs 1 to 5, batch size must be "max", peak learning rate 1e-6 to 5e-4, LoRA rank a power of 2 up to 64, alpha 1x or 2x the rank.
-- Free plan exports are public only. A private export needs a paid plan. Do not upgrade.
 - The platform's own "gain" and "win rate" numbers are not our metric. Our metric is `scripts/score.py` on the held-out test set.
+
+Export:
+
+- A trained model offers Weights export, Hugging Face Export and Kaggle Export.
+- Free plan exports are public only. A private export needs a paid plan. Every export therefore needs the owner's go-ahead in the current session.
+
+### 9.2 Kaggle (account `aiwithadityavikram`)
+
+What it is used for: scoring on a free GPU, and the public release of the model, the dataset and a reproducible notebook.
+
+- Existing notebooks, both private: `adrekha-base-eval` and `adrekha-tuned-eval`. Their sources are in `notebooks/`.
+- One public model exists: the pilot adapter exported from Adaption. It was trained on pilot data and is to be deleted or replaced once the final model is out.
+- Quota: 30 GPU hours per week. A full scoring run takes 25 to 45 minutes.
+
+Running a notebook:
+
+- Import the `.ipynb` with File, Import Notebook. That replaces the content and keeps inputs and settings.
+- Session options: GPU T4 x2, Internet on.
+- Attach the exported model as an input. The notebook finds the adapter itself (`ADAPTER = "auto"` looks for the first `adapter_config.json` under `/kaggle/input`).
+- Config cell: `BASE`, `TEST`, `ADAPTER`, `RUN_BASE`, `THINK_PROBE`, `LIMIT`, `BATCH`. Set `RUN_BASE = True` once per test file to get both baselines on it.
+- Save Version, Save and Run All, with GPU. Read results from the version's log (Show Versions, View logs).
+- The notebooks carry the code and test files as a bundle inside the notebook. After any change to `adrekha/`, `rules/` or the test files, rebuild the bundle before scoring, or the notebook scores with stale rules.
+- A notebook stays private until the owner asks for the public one. The public notebook must not contain dataset v1.
+
+### 9.3 Hugging Face (account `iadityavikram`)
+
+What it is used for: the base model download and the public release of the final model and dataset.
+
+- Base model: `Qwen/Qwen3.5-4B`. It needs the main branch of `transformers`.
+- Nothing has been published under the owner's account yet. The owner's token is stored inside Adaption for the Hugging Face Export. Never ask for it and never print it.
+- At release, with the owner's go-ahead: the final LoRA adapter as a model repository with a model card, and dataset v2 as a dataset repository with a dataset card. Repository names are not decided, ask the owner.
+- The model card must state: the base model and its licence, the training data version, the exact scores with both baselines, the per-language breakdown, the known limits from section 5, that the rule list is a developer's reading of public texts, and that the model is a pre-screening aid and not legal advice.
+- The dataset card must state: how rows were generated and labelled, that every name is invented and any resemblance is coincidental, the hand-written parts, the held-out-names split, and the Adaptive Data label finding.
+- Dataset v1 never goes to Hugging Face or Kaggle.
 
 ## 10. Evaluation protocol
 
