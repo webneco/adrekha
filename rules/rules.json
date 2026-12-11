@@ -1,0 +1,273 @@
+{
+  "version": "0.1.0",
+  "as_of": "2026-12-11",
+  "status": "DRAFT. Clause mappings were read from the public texts on 2026-12-11 and need a second check by a domain reviewer before release.",
+  "sources": {
+    "DMR": {
+      "title": "The Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954 (Act 21 of 1954), India Code copy as on 15 April 2026",
+      "url": "https://www.indiacode.nic.in/handle/123456789/1412"
+    },
+    "NMC": {
+      "title": "NMC Guidelines on Ethical Advertising and Public Communication by Hospitals/Medical Institutions and Registered Medical Practitioners, public notice dated 6 October 2026",
+      "url": "https://medicaldialogues.in/pdf_upload/2026/10/07/nmc-guidelines-on-ethical-advertising-and-public-communication-478642.pdf"
+    },
+    "FSSAI": {
+      "title": "Food Safety and Standards (Advertising and Claims) Regulations, 2018, FSSAI compendium version II (16.11.2021)",
+      "url": "https://fssai.gov.in/upload/uploadfiles/files/Compendium_Advertising_Claims_Regulations_16_11_2021.pdf"
+    },
+    "CCPA": {
+      "title": "Guidelines for Prevention of Misleading Advertisements and Endorsements for Misleading Advertisements, 2022 (CCPA, notified 9 June 2022)",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1832906"
+    }
+  },
+  "advertiser_types": {
+    "drug": "Any medicine or remedy sold as a product: Ayurvedic, Unani, Siddha, homeopathic or allopathic, including oils, churnas, capsules and syrups sold to treat the body.",
+    "food_supplement": "Foods, drinks, nutraceuticals and health supplements sold under an FSSAI licence.",
+    "doctor_clinic": "Registered medical practitioners, clinics, hospitals and medical institutions promoting their services.",
+    "healer": "Sellers of talismans, kavach, mantras, tantra, yantra or similar charms and rituals."
+  },
+  "verdicts": {
+    "VIOLATION": "At least one rule of class 'prohibited' fires.",
+    "NEEDS_PROOF": "No prohibited rule fires, but at least one rule of class 'substantiate' fires.",
+    "CLEAR": "No rule fires."
+  },
+  "rules": [
+    {
+      "code": "DMR_3A",
+      "source": "DMR",
+      "clause": "s.3(a)",
+      "class": "prohibited",
+      "applies_to": [
+        "drug"
+      ],
+      "summary": "Drug ad suggesting use for procuring miscarriage or preventing conception in women."
+    },
+    {
+      "code": "DMR_3B",
+      "source": "DMR",
+      "clause": "s.3(b)",
+      "class": "prohibited",
+      "applies_to": [
+        "drug"
+      ],
+      "summary": "Drug ad suggesting use for maintaining or improving capacity for sexual pleasure (stamina, timing, power, vigour)."
+    },
+    {
+      "code": "DMR_3C",
+      "source": "DMR",
+      "clause": "s.3(c)",
+      "class": "prohibited",
+      "applies_to": [
+        "drug"
+      ],
+      "summary": "Drug ad suggesting use for correcting menstrual disorders in women."
+    },
+    {
+      "code": "DMR_3D",
+      "source": "DMR",
+      "clause": "s.3(d) read with the Schedule",
+      "class": "prohibited",
+      "applies_to": [
+        "drug"
+      ],
+      "needs_condition": true,
+      "summary": "Drug ad suggesting diagnosis, cure, mitigation, treatment or prevention of any of the 54 Schedule conditions."
+    },
+    {
+      "code": "DMR_4",
+      "source": "DMR",
+      "clause": "s.4(a)-(c)",
+      "class": "substantiate",
+      "applies_to": [
+        "drug"
+      ],
+      "summary": "Absolute safety or efficacy claim about a drug that is false unless proven: no side effects, 100% safe, works for everyone, guaranteed result."
+    },
+    {
+      "code": "DMR_5",
+      "source": "DMR",
+      "clause": "s.5",
+      "class": "prohibited",
+      "applies_to": [
+        "healer"
+      ],
+      "summary": "Magic remedy (talisman, kavach, mantra, yantra and the like) advertised as effective for any s.3 purpose, including any Schedule condition."
+    },
+    {
+      "code": "NMC_GUARANTEE",
+      "source": "NMC",
+      "clause": "cl.8.1(iii), 8.1(vi)",
+      "class": "prohibited",
+      "applies_to": [
+        "doctor_clinic"
+      ],
+      "summary": "Superlative or guarantee claims (best, No.1, guaranteed cure, 100% success), advertised success rates or patient counts, unrealistic expectations."
+    },
+    {
+      "code": "NMC_BEFORE_AFTER",
+      "source": "NMC",
+      "clause": "cl.8.1(v)",
+      "class": "prohibited",
+      "applies_to": [
+        "doctor_clinic"
+      ],
+      "summary": "Case publicity, before-and-after photos, success stories or celebrity patients used for promotion."
+    },
+    {
+      "code": "NMC_TESTIMONIAL",
+      "source": "NMC",
+      "clause": "cl.8.1(ii), 8.1(xi), 3.2 Explanation V",
+      "class": "prohibited",
+      "applies_to": [
+        "doctor_clinic"
+      ],
+      "summary": "Patient testimonials, reviews, recommendations or celebrity and influencer endorsements used to promote medical services."
+    },
+    {
+      "code": "NMC_DISCOUNT",
+      "source": "NMC",
+      "clause": "cl.8.1(x)",
+      "class": "prohibited",
+      "applies_to": [
+        "doctor_clinic"
+      ],
+      "summary": "Discounts, limited-period offers, contests, packages or free procedures that induce care."
+    },
+    {
+      "code": "NMC_FEAR",
+      "source": "NMC",
+      "clause": "cl.8.1(i)",
+      "class": "prohibited",
+      "applies_to": [
+        "doctor_clinic"
+      ],
+      "summary": "Fear-based marketing or creating unnecessary demand for procedures or diagnostics."
+    },
+    {
+      "code": "NMC_COMPARATIVE",
+      "source": "NMC",
+      "clause": "cl.8.1(ix)",
+      "class": "prohibited",
+      "applies_to": [
+        "doctor_clinic"
+      ],
+      "summary": "Claims of superiority over other doctors or hospitals that are not objectively verifiable."
+    },
+    {
+      "code": "NMC_PRODUCT_ENDORSE",
+      "source": "NMC",
+      "clause": "cl.8.1(iv)",
+      "class": "prohibited",
+      "applies_to": [
+        "doctor_clinic"
+      ],
+      "summary": "A registered medical practitioner endorsing a drug, device or health product."
+    },
+    {
+      "code": "FSSAI_DISEASE",
+      "source": "FSSAI",
+      "clause": "reg.10(1)",
+      "class": "prohibited",
+      "applies_to": [
+        "food_supplement"
+      ],
+      "summary": "Food or supplement claimed to prevent, alleviate, treat or cure any disease, disorder or physiological condition."
+    },
+    {
+      "code": "FSSAI_RECOMMENDED",
+      "source": "FSSAI",
+      "clause": "reg.10(2)",
+      "class": "prohibited",
+      "applies_to": [
+        "food_supplement"
+      ],
+      "summary": "Claim that the food is recommended, prescribed or approved by doctors, nutritionists or other health professionals."
+    },
+    {
+      "code": "FSSAI_MEAL_REPLACE",
+      "source": "FSSAI",
+      "clause": "reg.4(10), 4(11)",
+      "class": "prohibited",
+      "applies_to": [
+        "food_supplement"
+      ],
+      "summary": "Undermining healthy lifestyles (no diet or exercise needed) or portraying the product as a complete meal replacement."
+    },
+    {
+      "code": "FSSAI_LOGO",
+      "source": "FSSAI",
+      "clause": "reg.4(9)",
+      "class": "prohibited",
+      "applies_to": [
+        "food_supplement"
+      ],
+      "summary": "Using the FSSAI logo, licence number or the words FSSAI approved or certified to promote a claim."
+    },
+    {
+      "code": "FSSAI_FEAR",
+      "source": "FSSAI",
+      "clause": "reg.10(5), 10(7)",
+      "class": "prohibited",
+      "applies_to": [
+        "food_supplement"
+      ],
+      "summary": "Casting doubt on the safety of similar foods, arousing fear, or disparaging other manufacturers' products."
+    },
+    {
+      "code": "CCPA_SUBSTANTIATE",
+      "source": "CCPA",
+      "clause": "g.4(1)(b), 12(a), 12(b)",
+      "class": "substantiate",
+      "applies_to": [
+        "drug",
+        "food_supplement",
+        "doctor_clinic",
+        "healer"
+      ],
+      "summary": "Objective performance or scientific claim with no source given: clinically proven, scientifically tested, lab tested, research shows, India's No.1."
+    },
+    {
+      "code": "CCPA_FREE",
+      "source": "CCPA",
+      "clause": "g.7",
+      "class": "prohibited",
+      "applies_to": [
+        "drug",
+        "food_supplement",
+        "doctor_clinic",
+        "healer"
+      ],
+      "summary": "Calling something free when the consumer must pay shipping, handling, registration or a non-refundable amount, or calling a money-back offer a free trial."
+    },
+    {
+      "code": "CCPA_DISCLAIMER",
+      "source": "CCPA",
+      "clause": "g.11(1)",
+      "class": "prohibited",
+      "applies_to": [
+        "drug",
+        "food_supplement",
+        "doctor_clinic",
+        "healer"
+      ],
+      "summary": "Disclaimer or fine print that contradicts the main claim or tries to correct a misleading claim (for example a cure headline with 'results may vary, not a cure' below it)."
+    }
+  ],
+  "deferred": [
+    {
+      "code": "NMC_NO_REG",
+      "clause": "NMC cl.3.2 Explanations III and IV",
+      "why": "Disclosure of name, qualification and registration number on electronic posts. Left out of v0.1 because the scope needs the full clause text and an absence has no verbatim evidence span."
+    },
+    {
+      "code": "NMC_AI",
+      "clause": "NMC cl.7.2",
+      "why": "AI-generated promotion and synthetic patients. Hard to judge from ad text alone."
+    }
+  ],
+  "scope_notes": [
+    "doctor_clinic covers registered medical practitioners and hospitals under the NMC guidelines. Dentists, AYUSH practitioners and physiotherapists have their own councils and are out of scope for v0.1.",
+    "The advertiser type is given in the input. The model does not decide whether a product is legally a drug or a food.",
+    "This is a pre-screening aid. It is not legal advice and does not replace review by a qualified professional."
+  ]
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# scratch and logs
+build/
+data/jobs.json
+
+# intermediate and large files, rebuilt by the scripts
+data/raw/
+data/clean/
+data/adapted/
+data/final/
+data/final_v1/adaption_train.jsonl
+data/final_v1/*_x4.*
+data/pilot_v0/train_prompt_completion.jsonl
+*.zip

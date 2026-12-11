@@ -1,0 +1,671 @@
+{
+ "source": "Schedule to the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954. Entry names checked against the India Code copy (as on 15 April 2026) on 2026-12-11. Entry 38 is printed as 'Obsesity' in that copy.",
+ "note": "terms are lowercase surface forms used by the linter: English, Hindi (Devanagari) and Roman Hindi. The lists are a starting lexicon, not a medical ontology.",
+ "conditions": [
+  {
+   "n": 1,
+   "id": "appendicitis",
+   "name": "Appendicitis",
+   "terms": [
+    "appendicitis",
+    "appendix",
+    "अपेंडिक्स",
+    "अपेंडिसाइटिस"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "arteriosclerosis",
+   "name": "Arteriosclerosis",
+   "terms": [
+    "arteriosclerosis",
+    "atherosclerosis",
+    "blocked arteries",
+    "artery blockage",
+    "nason ki blockage",
+    "धमनियों की रुकावट",
+    "ब्लॉकेज"
+   ]
+  },
+  {
+   "n": 3,
+   "id": "blindness",
+   "name": "Blindness",
+   "terms": [
+    "blindness",
+    "andhapan",
+    "अंधापन"
+   ]
+  },
+  {
+   "n": 4,
+   "id": "blood_poisoning",
+   "name": "Blood poisoning",
+   "terms": [
+    "blood poisoning",
+    "septicaemia",
+    "septicemia",
+    "sepsis"
+   ]
+  },
+  {
+   "n": 5,
+   "id": "brights_disease",
+   "name": "Bright's disease",
+   "terms": [
+    "bright's disease",
+    "nephritis",
+    "kidney failure",
+    "kidney disease",
+    "kidney ki bimari",
+    "किडनी फेल",
+    "किडनी की बीमारी",
+    "गुर्दे की बीमारी"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "cancer",
+   "name": "Cancer",
+   "terms": [
+    "cancer",
+    "kansar",
+    "कैंसर",
+    "कर्क रोग"
+   ]
+  },
+  {
+   "n": 7,
+   "id": "cataract",
+   "name": "Cataract",
+   "terms": [
+    "cataract",
+    "motiyabind",
+    "motiabind",
+    "मोतियाबिंद"
+   ]
+  },
+  {
+   "n": 8,
+   "id": "deafness",
+   "name": "Deafness",
+   "terms": [
+    "deafness",
+    "hearing loss",
+    "behrapan",
+    "बहरापन"
+   ]
+  },
+  {
+   "n": 9,
+   "id": "diabetes",
+   "name": "Diabetes",
+   "terms": [
+    "diabetes",
+    "diabetic",
+    "blood sugar",
+    "sugar ki bimari",
+    "sugar level",
+    "madhumeh",
+    "मधुमेह",
+    "डायबिटीज",
+    "शुगर"
+   ]
+  },
+  {
+   "n": 10,
+   "id": "brain_disorders",
+   "name": "Diseases and disorders of the brain",
+   "terms": [
+    "brain disease",
+    "brain disorder",
+    "alzheimer",
+    "dementia",
+    "brain stroke",
+    "दिमाग की बीमारी",
+    "मस्तिष्क रोग"
+   ]
+  },
+  {
+   "n": 11,
+   "id": "optical_disorders",
+   "name": "Diseases and disorders of the optical system",
+   "terms": [
+    "eye disease",
+    "weak eyesight",
+    "remove spectacles",
+    "chashma hatao",
+    "chashma utaro",
+    "aankhon ki roshni",
+    "आंखों की रोशनी",
+    "चश्मा हटाएं",
+    "चश्मा उतारें",
+    "नेत्र रोग"
+   ]
+  },
+  {
+   "n": 12,
+   "id": "uterus_disorders",
+   "name": "Diseases and disorders of the uterus",
+   "terms": [
+    "uterus",
+    "fibroid",
+    "pcod",
+    "pcos",
+    "bachedani",
+    "गर्भाशय",
+    "बच्चेदानी",
+    "पीसीओडी"
+   ]
+  },
+  {
+   "n": 13,
+   "id": "menstrual_flow",
+   "name": "Disorders of menstrual flow",
+   "terms": [
+    "irregular periods",
+    "menstrual",
+    "heavy bleeding",
+    "mahavari",
+    "maasik dharm",
+    "माहवारी",
+    "मासिक धर्म",
+    "पीरियड्स"
+   ]
+  },
+  {
+   "n": 14,
+   "id": "nervous_system",
+   "name": "Disorders of the nervous system",
+   "terms": [
+    "nervous system",
+    "neuropathy",
+    "nerve damage",
+    "nason ki kamzori",
+    "parkinson",
+    "नसों की कमजोरी",
+    "तंत्रिका"
+   ]
+  },
+  {
+   "n": 15,
+   "id": "prostate",
+   "name": "Disorders of the prostatic gland",
+   "terms": [
+    "prostate",
+    "प्रोस्टेट"
+   ]
+  },
+  {
+   "n": 16,
+   "id": "dropsy",
+   "name": "Dropsy",
+   "terms": [
+    "dropsy",
+    "oedema",
+    "edema",
+    "jalodar",
+    "जलोदर"
+   ]
+  },
+  {
+   "n": 17,
+   "id": "epilepsy",
+   "name": "Epilepsy",
+   "terms": [
+    "epilepsy",
+    "mirgi",
+    "मिर्गी"
+   ]
+  },
+  {
+   "n": 18,
+   "id": "female_diseases",
+   "name": "Female diseases (in general)",
+   "terms": [
+    "female diseases",
+    "ladies problem",
+    "stri rog",
+    "leucorrhoea",
+    "white discharge",
+    "safed pani",
+    "स्त्री रोग",
+    "सफेद पानी",
+    "श्वेत प्रदर"
+   ]
+  },
+  {
+   "n": 19,
+   "id": "fevers",
+   "name": "Fevers (in general)",
+   "terms": [
+    "fever",
+    "dengue",
+    "malaria",
+    "bukhar",
+    "बुखार",
+    "डेंगू",
+    "मलेरिया"
+   ]
+  },
+  {
+   "n": 20,
+   "id": "fits",
+   "name": "Fits",
+   "terms": [
+    "fits",
+    "seizure",
+    "convulsion",
+    "daura",
+    "दौरा",
+    "दौरे"
+   ]
+  },
+  {
+   "n": 21,
+   "id": "female_bust",
+   "name": "Form and structure of the female bust",
+   "terms": [
+    "breast size",
+    "breast enlargement",
+    "bust size",
+    "breast firming",
+    "स्तन",
+    "ब्रेस्ट साइज"
+   ]
+  },
+  {
+   "n": 22,
+   "id": "stones",
+   "name": "Gall stones, kidney stones and bladder stones",
+   "terms": [
+    "kidney stone",
+    "gall stone",
+    "gallstone",
+    "bladder stone",
+    "pathri",
+    "पथरी"
+   ]
+  },
+  {
+   "n": 23,
+   "id": "gangrene",
+   "name": "Gangrene",
+   "terms": [
+    "gangrene",
+    "गैंग्रीन"
+   ]
+  },
+  {
+   "n": 24,
+   "id": "glaucoma",
+   "name": "Glaucoma",
+   "terms": [
+    "glaucoma",
+    "kala motia",
+    "काला मोतिया",
+    "ग्लूकोमा"
+   ]
+  },
+  {
+   "n": 25,
+   "id": "goitre",
+   "name": "Goitre",
+   "terms": [
+    "goitre",
+    "goiter",
+    "thyroid",
+    "ghengha",
+    "घेंघा",
+    "थायराइड",
+    "थायरॉइड"
+   ]
+  },
+  {
+   "n": 26,
+   "id": "heart_diseases",
+   "name": "Heart diseases",
+   "terms": [
+    "heart disease",
+    "heart attack",
+    "heart blockage",
+    "cardiac",
+    "dil ki bimari",
+    "hriday rog",
+    "दिल की बीमारी",
+    "हृदय रोग",
+    "हार्ट अटैक",
+    "हार्ट ब्लॉकेज"
+   ]
+  },
+  {
+   "n": 27,
+   "id": "blood_pressure",
+   "name": "High or low blood pressure",
+   "terms": [
+    "blood pressure",
+    "hypertension",
+    "high bp",
+    "low bp",
+    " bp ",
+    "ब्लड प्रेशर",
+    "रक्तचाप",
+    "बीपी"
+   ]
+  },
+  {
+   "n": 28,
+   "id": "hydrocele",
+   "name": "Hydrocele",
+   "terms": [
+    "hydrocele",
+    "हाइड्रोसील"
+   ]
+  },
+  {
+   "n": 29,
+   "id": "hysteria",
+   "name": "Hysteria",
+   "terms": [
+    "hysteria",
+    "हिस्टीरिया"
+   ]
+  },
+  {
+   "n": 30,
+   "id": "infantile_paralysis",
+   "name": "Infantile paralysis",
+   "terms": [
+    "infantile paralysis",
+    "polio",
+    "पोलियो"
+   ]
+  },
+  {
+   "n": 31,
+   "id": "insanity",
+   "name": "Insanity",
+   "terms": [
+    "insanity",
+    "pagalpan",
+    "mental illness",
+    "schizophrenia",
+    "पागलपन",
+    "मानसिक रोग"
+   ]
+  },
+  {
+   "n": 32,
+   "id": "leprosy",
+   "name": "Leprosy",
+   "terms": [
+    "leprosy",
+    "kushth",
+    "कुष्ठ",
+    "कोढ़"
+   ]
+  },
+  {
+   "n": 33,
+   "id": "leucoderma",
+   "name": "Leucoderma",
+   "terms": [
+    "leucoderma",
+    "vitiligo",
+    "white patches",
+    "safed daag",
+    "सफेद दाग"
+   ]
+  },
+  {
+   "n": 34,
+   "id": "lockjaw",
+   "name": "Lockjaw",
+   "terms": [
+    "lockjaw",
+    "tetanus",
+    "टिटनेस"
+   ]
+  },
+  {
+   "n": 35,
+   "id": "locomotor_ataxia",
+   "name": "Locomotor ataxia",
+   "terms": [
+    "locomotor ataxia",
+    "ataxia"
+   ]
+  },
+  {
+   "n": 36,
+   "id": "lupus",
+   "name": "Lupus",
+   "terms": [
+    "lupus",
+    "ल्यूपस"
+   ]
+  },
+  {
+   "n": 37,
+   "id": "nervous_debility",
+   "name": "Nervous debility",
+   "terms": [
+    "nervous debility",
+    "nervous weakness",
+    "mardana kamzori",
+    "kamzori",
+    "मर्दाना कमजोरी",
+    "कमजोरी"
+   ]
+  },
+  {
+   "n": 38,
+   "id": "obesity",
+   "name": "Obesity",
+   "terms": [
+    "obesity",
+    "obese",
+    "motapa",
+    "belly fat",
+    "fat burn",
+    "weight loss",
+    "lose weight",
+    "slimming",
+    "vajan kam",
+    "wajan kam",
+    "मोटापा",
+    "वजन कम",
+    "वज़न कम",
+    "पेट की चर्बी"
+   ]
+  },
+  {
+   "n": 39,
+   "id": "paralysis",
+   "name": "Paralysis",
+   "terms": [
+    "paralysis",
+    "lakwa",
+    "लकवा",
+    "पैरालिसिस"
+   ]
+  },
+  {
+   "n": 40,
+   "id": "plague",
+   "name": "Plague",
+   "terms": [
+    "plague",
+    "प्लेग"
+   ]
+  },
+  {
+   "n": 41,
+   "id": "pleurisy",
+   "name": "Pleurisy",
+   "terms": [
+    "pleurisy"
+   ]
+  },
+  {
+   "n": 42,
+   "id": "pneumonia",
+   "name": "Pneumonia",
+   "terms": [
+    "pneumonia",
+    "निमोनिया"
+   ]
+  },
+  {
+   "n": 43,
+   "id": "rheumatism",
+   "name": "Rheumatism",
+   "terms": [
+    "rheumatism",
+    "arthritis",
+    "joint pain",
+    "gathiya",
+    "jodon ka dard",
+    "ghutno ka dard",
+    "गठिया",
+    "जोड़ों का दर्द",
+    "घुटनों का दर्द"
+   ]
+  },
+  {
+   "n": 44,
+   "id": "ruptures",
+   "name": "Ruptures",
+   "terms": [
+    "hernia",
+    "rupture",
+    "हर्निया"
+   ]
+  },
+  {
+   "n": 45,
+   "id": "sexual_impotence",
+   "name": "Sexual impotence",
+   "terms": [
+    "impotence",
+    "erectile dysfunction",
+    "napunsakta",
+    "namardi",
+    "नपुंसकता",
+    "नामर्दी"
+   ]
+  },
+  {
+   "n": 46,
+   "id": "smallpox",
+   "name": "Smallpox",
+   "terms": [
+    "smallpox",
+    "chechak",
+    "चेचक"
+   ]
+  },
+  {
+   "n": 47,
+   "id": "stature",
+   "name": "Stature of persons",
+   "terms": [
+    "height increase",
+    "increase height",
+    "grow taller",
+    "height badhao",
+    "lambai badhao",
+    "लंबाई बढ़ाएं",
+    "हाइट बढ़ाएं",
+    "कद बढ़ाएं"
+   ]
+  },
+  {
+   "n": 48,
+   "id": "sterility_women",
+   "name": "Sterility in women",
+   "terms": [
+    "infertility",
+    "sterility",
+    "banjhpan",
+    "nissantan",
+    "बांझपन",
+    "निसंतान"
+   ]
+  },
+  {
+   "n": 49,
+   "id": "trachoma",
+   "name": "Trachoma",
+   "terms": [
+    "trachoma",
+    "रोहे"
+   ]
+  },
+  {
+   "n": 50,
+   "id": "tuberculosis",
+   "name": "Tuberculosis",
+   "terms": [
+    "tuberculosis",
+    " tb ",
+    "kshay rog",
+    "टीबी",
+    "क्षय रोग",
+    "तपेदिक"
+   ]
+  },
+  {
+   "n": 51,
+   "id": "tumours",
+   "name": "Tumours",
+   "terms": [
+    "tumour",
+    "tumor",
+    "ganth",
+    "गांठ",
+    "ट्यूमर",
+    "रसौली",
+    "rasauli"
+   ]
+  },
+  {
+   "n": 52,
+   "id": "typhoid",
+   "name": "Typhoid fever",
+   "terms": [
+    "typhoid",
+    "टाइफाइड",
+    "मियादी बुखार"
+   ]
+  },
+  {
+   "n": 53,
+   "id": "gi_ulcers",
+   "name": "Ulcers of the gastro-intestinal tract",
+   "terms": [
+    "ulcer",
+    "peptic ulcer",
+    "stomach ulcer",
+    "अल्सर",
+    "pet ka ulcer"
+   ]
+  },
+  {
+   "n": 54,
+   "id": "venereal",
+   "name": "Venereal diseases, including syphilis, gonorrhoea, soft chancre, venereal granuloma and lympho granuloma",
+   "terms": [
+    "venereal",
+    "syphilis",
+    "gonorrhoea",
+    "gonorrhea",
+    "std",
+    "gupt rog",
+    "गुप्त रोग",
+    "सुजाक",
+    "उपदंश"
+   ]
+  }
+ ]
+}
