@@ -163,7 +163,7 @@ AutoScientist:
 - It can only be started on the Adapted version of a dataset. Flow: Instruction Tuning, Tiny AutoScientist, columns, augmentation, recipe, confirm, order summary.
 - Always switch the Completion column from "Enhanced completion" (the default) to "Original completion", and set both augmentation fields to 0.
 - On the recipe page pick Qwen3.5 4B. The numbers animate for a few seconds after a model change, so wait before reading them. Edit the config on the confirm screen if needed.
-- The confirmed recipe is only a starting point: the search runs about three iterations (about 1 hour 45 minutes in total) and keeps the config with the best platform win rate.
+- The confirmed recipe is only a starting point: the search runs about three iterations (about 1 hour 45 minutes in total) and keeps the config with the best platform win rate. It can go outside the documented limits: run A ended with 6 epochs and batch size 8.
 - Hyperparameter limits for SFT: epochs 1 to 5, batch size must be "max", peak learning rate 1e-6 to 5e-4, LoRA rank a power of 2 up to 64, alpha 1x or 2x the rank.
 - The platform's own "gain" and "win rate" numbers are not our metric. Our metric is `scripts/score.py` on the held-out test set.
 
@@ -223,8 +223,9 @@ Done:
 
 In progress:
 
-- A training run on dataset v1 with a longer recipe (5 epochs, learning rate 0.0002), used only to check that longer training closes the gap to the baseline.
-- Five coverage jobs for the Schedule conditions that are missing or thin. They were launched together so that no further generation round is needed.
+- Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
+- Five coverage jobs for the Schedule conditions that are missing or thin. They were launched together so that no further generation round is needed. All five were still generating at 05:20 IST on 12 December.
+- Adaptive Data on the four-pass set was still running at the same time, so run B has not started.
 
 Next, in order:
 
