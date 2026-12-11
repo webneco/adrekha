@@ -29,9 +29,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from adrekha.core import norm, parse_completion, parse_prompt, validate_row  # noqa: E402
 from make_batches import POOLS  # noqa: E402
+from names import pool_names  # noqa: E402
 
-# Devanagari healer titles are the same group as their Roman form.
-ALIAS = {"बाबा जी": "Baba ji", "गुरु जी": "Guru ji", "पंडित जी": "Pandit ji", "महाराज जी": "Maharaj ji"}
 TEST_SHARE, DEV_SHARE = 0.11, 0.05
 SEEDS = 400
 
@@ -41,9 +40,7 @@ def ad_key(ad: str) -> str:
 
 
 def names_in(adv: str, ad: str) -> list[str]:
-    low = ad.lower()
-    found = {ALIAS.get(n, n) for n in POOLS.get(adv, []) if n.lower() in low}
-    return sorted(found)
+    return pool_names(adv, ad)
 
 
 def load(pooled_only: bool) -> tuple[list[dict], collections.Counter]:

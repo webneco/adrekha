@@ -24,6 +24,8 @@ from adrekha.core import (  # noqa: E402
     validate_row, verdict_from_rules,
 )
 from make_batches import B, EXTRA_POOL, POOLS  # noqa: E402
+from names import extra_pool_hit, pool_names  # noqa: E402
+from persons import names_a_public_figure, neutralise  # noqa: E402
 
 # Wording that signals a problem. If the batch label does not include one of the
 # listed rules, a row containing the wording is dropped as off-brief.
@@ -32,6 +34,7 @@ FREE_BENIGN = re.compile(r"^\s*(?:from\b|home delivery|delivery|shipping|हो�
 ABSOLUTE = re.compile(
     r"guarantee[ds]?|गारंटी|शर्तिया|pakka (?:result|ilaj|asar)|sure[- ]shot|(?:no|zero|bina|without)\s+(?:any\s+)?side[- ]effects?|"
     r"कोई साइड इफेक्ट नहीं|बिना (?:किसी )?साइड इफेक्ट|works for everyone|"
+    r"koi (?:bhi )?side[- ]?effects? (?:nahi|nahin|nhi)|(?:कोई )?दुष्प्रभाव नहीं|बिना (?:किसी )?दुष्प्रभाव|"
     r"100%\s*(?:safe|effective|results?|asar|cure|relief|guaranteed|सुरक्षित|असरदार|असर|प्रभावी|कारगर)", re.I)
 
 
@@ -95,13 +98,15 @@ def rebuild(bid: str, raw_prompt: str, raw_completion: str, pool: bool = False) 
         rules = sorted(rules + ["CCPA_SUBSTANTIATE"])
     if re.search(r"www\.|https?://|\.(com|in|org|net)\b", ad, re.I):
         return None, "web address in ad"
-    if REAL_NAMES.search(ad):
+    if REAL_NAMES.search(ad) or names_a_public_figure(ad):
         return None, "real company or person named"
+    # "Dr. Anjali Mehta" becomes "Dr. Mehta": a title with a bare surname identifies no one.
+    ad = neutralise(ad)
     if adv == "healer" and HEALER_PERSON.search(ad):
         return None, "healer given a personal name"
-    if pool and bid in EXTRA_POOL and not any(n.lower() in ad.lower() for n in EXTRA_POOL[bid]):
+    if pool and bid in EXTRA_POOL and not extra_pool_hit(bid, ad):
         return None, "endorsed product not from the invented pool"
-    if pool and adv in POOLS and not any(n.lower() in ad.lower() for n in POOLS[adv]):
+    if pool and adv in POOLS and not pool_names(adv, ad):
         return None, "name not from the invented pool"
     for owners, advs, test, name in GUARDS:
         if not (owners & set(rules)) and (advs is None or adv in advs) and test(ad, adv):
@@ -114,8 +119,9 @@ def rebuild(bid: str, raw_prompt: str, raw_completion: str, pool: bool = False) 
     out = parse_completion(raw_completion) or {}
     evidence, fix = [], ""
     if rules:
-        evidence = [e for e in (out.get("evidence") or []) if isinstance(e, str) and e.strip() and norm(e) in ad][:3]
-        fix = out.get("fix") if isinstance(out.get("fix"), str) else ""
+        evidence = [neutralise(e) for e in (out.get("evidence") or []) if isinstance(e, str) and e.strip()]
+        evidence = [e for e in evidence if norm(e) in ad][:3]
+        fix = neutralise(out.get("fix")) if isinstance(out.get("fix"), str) else ""
         extra = [ph for ph in promoted if not any(ph in e for e in evidence)]
         evidence = evidence[: max(1, 3 - len(extra))] + extra
     completion = json.dumps({"verdict": verdict_from_rules(rules), "rules": rules, "conditions": conds,

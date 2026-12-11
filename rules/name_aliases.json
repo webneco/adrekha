@@ -1,0 +1,273 @@
+{
+ "doctor_clinic": {
+  "Aarunya Hospital": [
+   "आरुण्य",
+   "आरुण्या"
+  ],
+  "Arovita Hospital": [
+   "अरोविटा",
+   "आरओविता",
+   "आरोविता"
+  ],
+  "Ayuvanta Multispeciality Hospital": [
+   "आयुवंत",
+   "आयुवंता"
+  ],
+  "Balveda Children's Hospital": [
+   "बलवेदा",
+   "बालवेद",
+   "बालवेदा"
+  ],
+  "Cardionest Heart Clinic": [
+   "कार्डियोनेस्ट"
+  ],
+  "Dermalune Skin Clinic": [
+   "डर्मलून",
+   "डर्मालून"
+  ],
+  "Drishtika Eye Hospital": [
+   "दृष्टिका"
+  ],
+  "Entora ENT Clinic": [
+   "एंटोरा"
+  ],
+  "Femivara Women's Hospital": [
+   "फेमिवरा",
+   "फेमिवारा"
+  ],
+  "Fertivana IVF Centre": [
+   "फर्टिवाना"
+  ],
+  "Gastrovia Digestive Centre": [
+   "गास्ट्रोविया",
+   "गैस्ट्रोविया"
+  ],
+  "Kuntala Hair Clinic": [
+   "कुंतला"
+  ],
+  "Matrisha Maternity Home": [
+   "मातृशा",
+   "मात्रिशा"
+  ],
+  "Medhansh Clinic": [
+   "मेद्रांश",
+   "मेधंश",
+   "मेधांश",
+   "मेधान्श",
+   "मेधान्स"
+  ],
+  "Neuravya Neuro Centre": [
+   "नुराव्या",
+   "न्युराव्या",
+   "न्यूरव्या",
+   "न्यूरेव्या"
+  ],
+  "Nirvaya Eye Centre": [
+   "निरवया",
+   "निरवाया",
+   "निर्वय",
+   "निर्वाय",
+   "निर्वाया",
+   "निर्वेय"
+  ],
+  "Ojasvita Polyclinic": [
+   "ओजसविता",
+   "ओजस्विता"
+  ],
+  "Orthonexa Bone and Joint Centre": [
+   "ऑर्थोनेक्सा",
+   "ओर्थोनेक्सा"
+  ],
+  "Pulmora Chest Clinic": [
+   "पल्मोरा",
+   "पुलमोरा",
+   "पुल्मोरा"
+  ],
+  "Swarnayu Clinic": [
+   "स्वरणायु",
+   "स्वर्णयु",
+   "स्वर्णायु"
+  ],
+  "Swasthika Nursing Home": [
+   "स्वस्तिका",
+   "स्वास्तिका",
+   "स्वास्थिका"
+  ],
+  "Tejovita Hospital": [
+   "तेजोविता"
+  ],
+  "Vitanshi Diagnostics": [
+   "विटंशी",
+   "विटांशी",
+   "वितांशी",
+   "वितानशी",
+   "वितान्शी"
+  ],
+  "Zenora Heart Institute": [
+   "ज़ेनोरा",
+   "जेनोरा"
+  ]
+ },
+ "drug": {
+  "Arjunaya": [
+   "अर्जुनाया"
+  ],
+  "Ashvita": [
+   "अश्विता",
+   "आश्विता"
+  ],
+  "Ayuzest": [
+   "आयुज़ेस्ट",
+   "आयुजेस्ट"
+  ],
+  "Brahmora": [
+   "ब्रह्मोरा"
+  ],
+  "Giloyka": [
+   "गिलोका"
+  ],
+  "Guduchya": [
+   "गुडूचिया"
+  ],
+  "Haridrix": [
+   "हरिद्रिक्स"
+  ],
+  "Jivantra": [
+   "जिवनत्रा"
+  ],
+  "Kesharya": [
+   "केशर्या",
+   "केसर्या"
+  ],
+  "Neemora": [
+   "नीमोरा"
+  ],
+  "Punarva": [
+   "पुनर्व"
+  ],
+  "Rasayu": [
+   "रसायु",
+   "रासायु"
+  ],
+  "Sattvora": [
+   "सत्तोरा",
+   "सत्त्वोरा"
+  ],
+  "Shatavira": [
+   "शताविरा"
+  ],
+  "Triphlona": [
+   "त्रिफलोना",
+   "त्रिफ्लोना"
+  ],
+  "Tulsara": [
+   "तुलसरा"
+  ],
+  "Vasakya": [
+   "वसक्या"
+  ],
+  "Vedomix": [
+   "वेदोमिक्स"
+  ],
+  "Yashtika": [
+   "यशतिका",
+   "यश्तिका"
+  ]
+ },
+ "food_supplement": {
+  "Amlavita": [
+   "आमलविटा"
+  ],
+  "Chaivora": [
+   "चाइवोरा"
+  ],
+  "Fitzora": [
+   "फिटज़ोरा"
+  ],
+  "Ghritam": [
+   "घृतम",
+   "घृताम"
+  ],
+  "Greenova": [
+   "ग्रीनोवा"
+  ],
+  "Honivia": [
+   "होनिविया"
+  ],
+  "Juvora": [
+   "जुवोरा"
+  ],
+  "Nutrivaya": [
+   "न्यूट्रिवाया"
+  ],
+  "Oatsara": [
+   "ओटसरा"
+  ],
+  "Poshtika": [
+   "पॉश्टिका",
+   "पोशतिका",
+   "पोष्टिका"
+  ],
+  "Proteva": [
+   "प्रोटेवा"
+  ],
+  "Sattuva": [
+   "सत्तूवा"
+  ],
+  "Vitanza": [
+   "विटांजा",
+   "विटान्ज़ा"
+  ]
+ },
+ "healer": {
+  "Divyalok Jyotish Kendra": [
+   "दिव्यलोक ज्योतिष"
+  ],
+  "Kalpataru Puja Bhandar": [
+   "कलपातरु पूजा",
+   "कल्पतरू पूजा",
+   "कालपतरु पूजा",
+   "कालपतरू पूजा",
+   "काळपतरू पूजा",
+   "कल्पतरु पूजा"
+  ],
+  "Mangalmay Rudraksha Kendra": [
+   "मंगलमय रुद्राक्ष"
+  ],
+  "Siddhavani Sadhana Kendra": [
+   "सिद्धवाणि साधना",
+   "सिद्धवाणी साधना",
+   "सिद्धवानी साधना"
+  ],
+  "Tejomay Yantra Bhandar": [
+   "तेजोमय यंत्र"
+  ]
+ },
+ "extra": {
+  "Dermisol": [
+   "डर्मिसोल"
+  ],
+  "Flexora": [
+   "फ्लेक्सोरा"
+  ],
+  "Glucoryl": [
+   "ग्लूकोरिल"
+  ],
+  "Nutrabon": [
+   "न्यूट्राबॉन"
+  ],
+  "Orthocush": [
+   "ऑर्थोकश"
+  ],
+  "Respivent": [
+   "रेस्पीवेंट"
+  ],
+  "Sleepora": [
+   "स्लीपोरा"
+  ],
+  "Vitamorph": [
+   "विटामॉर्फ"
+  ]
+ },
+ "_note": "Devanagari spellings of the invented pool names that the generator produced in Hindi ads. Candidates come from scripts/names.py --review and every entry was read by hand. Ordinary Hindi words that only resemble a pool name (स्वास्थ्य, स्वादिष्ट, शतावरी, गिलोय, दृष्टि, करवाना and similar) are left out on purpose. Healer names need the first two words."
+}

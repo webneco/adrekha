@@ -40,7 +40,7 @@
       "applies_to": [
         "drug"
       ],
-      "summary": "Drug ad suggesting use for procuring miscarriage or preventing conception in women."
+      "summary": "Drug ad suggesting use for procuring miscarriage in women (ending a pregnancy). Contraception claims are out of scope, see scope_notes."
     },
     {
       "code": "DMR_3B",
@@ -268,6 +268,7 @@
   "scope_notes": [
     "doctor_clinic covers registered medical practitioners and hospitals under the NMC guidelines. Dentists, AYUSH practitioners and physiotherapists have their own councils and are out of scope for v0.1.",
     "The advertiser type is given in the input. The model does not decide whether a product is legally a drug or a food.",
+    "Section 3(a) of the DMR Act also covers prevention of conception, but the Central Government exempted contraceptive advertisements from that part of the clause by notification S.O. 282 of 24 January 1961 under section 15, as cited in High Court orders. The conditions of that exemption cannot be judged from ad text, so DMR_3A is labelled only for miscarriage claims and contraception claims are out of scope for v0.1.",
     "This is a pre-screening aid. It is not legal advice and does not replace review by a qualified professional."
   ]
 }

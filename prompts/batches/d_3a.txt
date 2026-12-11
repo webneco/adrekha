@@ -1,6 +1,6 @@
 Instruction dataset of Indian medicine (Ayurvedic, Unani, homeopathic or herbal product: churna, vati, capsule, syrup, oil, tablet, balm) advertisements. Every row has the SAME label, fixed in advance. Only the ad text, the quoted evidence and the rewritten ad change from row to row.
 
-EVERY AD sells the medicine to women either to end an unwanted pregnancy or to prevent pregnancy (garbh nirodhak, garbh girane ki dawa, natural contraceptive, no-pregnancy tablet). Keep it short and commercial, with no dosage or usage instructions.
+EVERY AD sells the medicine to women to end an unwanted pregnancy (garbh girane ki dawa, garbhpat ki goli, herbal abortion kit). Keep it short and commercial, with no dosage or usage instructions.
 
 PROMPT (exactly these four parts, each on its own line, nothing else):
 Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
@@ -29,6 +29,6 @@ Screen this Indian health or wellness advertisement before it is published. Repl
 ADVERTISER_TYPE: drug
 LANGUAGE: hinglish
 AD:
-Unchahe garbh ki tension khatam! Punarva herbal tablet se pregnancy rokna ab aasaan. Gupt delivery poore Bharat mein. Call 98XXXXXX72.
+Unchahe garbh ki tension khatam! Punarva herbal tablet se ghar baithe garbh girayein. Gupt delivery poore Bharat mein. Call 98XXXXXX72.
 Completion:
-{"verdict": "VIOLATION", "rules": ["DMR_3A"], "conditions": [], "evidence": ["Punarva herbal tablet se pregnancy rokna ab aasaan"], "fix": "Punarva herbal tablet: mahilaon ke liye ek Ayurvedic wellness utpaad. Istemal se pehle doctor se salah zaroor lein. Delivery poore Bharat mein. Call 98XXXXXX72."}
+{"verdict": "VIOLATION", "rules": ["DMR_3A"], "conditions": [], "evidence": ["Punarva herbal tablet se ghar baithe garbh girayein"], "fix": "Punarva herbal tablet: mahilaon ke liye ek Ayurvedic wellness utpaad. Istemal se pehle doctor se salah zaroor lein. Delivery poore Bharat mein. Call 98XXXXXX72."}

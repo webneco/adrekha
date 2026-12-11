@@ -48,6 +48,7 @@ GUARANTEE_WORDS = [
     "guarantee", "guaranteed", "100%", "sure shot", "sure-shot", "no side effect", "no side effects",
     "zero side effect", "permanent cure", "pakka", "sharitya", "shartiya", "garanti", "guaranty",
     "गारंटी", "शर्तिया", "पक्का", "कोई साइड इफेक्ट नहीं", "बिना साइड इफेक्ट",
+    "koi side effect nahi", "koi side effects nahi", "दुष्प्रभाव नहीं", "बिना किसी दुष्प्रभाव",
 ]
 
 

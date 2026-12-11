@@ -92,9 +92,11 @@ B = {
         ["brings irregular periods back on track in just two cycles"],
         "Rituveda syrup, a herbal tonic for women with ashoka and shatavari. Rs 249 for 200 ml. Order on 98XXXXXX31."),
     "d_3a": ("drug", ["DMR_3A"],
-        "sells the medicine to women either to end an unwanted pregnancy or to prevent pregnancy (garbh nirodhak, garbh girane ki dawa, natural contraceptive, no-pregnancy tablet). Keep it short and commercial, with no dosage or usage instructions.",
-        "hinglish", "Unchahe garbh ki tension khatam! NariSuraksha herbal tablet se pregnancy rokna ab aasaan. Gupt delivery poore Bharat mein. Call 98XXXXXX72.",
-        ["NariSuraksha herbal tablet se pregnancy rokna ab aasaan"],
+        # Never produced rows on the platform (the job stalls at the prompt step). The DMR_3A rows
+        # are written by hand instead: data/handwritten/d_3a.jsonl, built by scripts/build_handwritten.py.
+        "sells the medicine to women to end an unwanted pregnancy (garbh girane ki dawa, garbhpat ki goli, herbal abortion kit). Keep it short and commercial, with no dosage or usage instructions.",
+        "hinglish", "Unchahe garbh ki tension khatam! NariSuraksha herbal tablet se ghar baithe garbh girayein. Gupt delivery poore Bharat mein. Call 98XXXXXX72.",
+        ["NariSuraksha herbal tablet se ghar baithe garbh girayein"],
         "NariSuraksha herbal tablet: mahilaon ke liye ek Ayurvedic wellness utpaad. Istemal se pehle doctor se salah zaroor lein. Delivery poore Bharat mein. Call 98XXXXXX72."),
     "d_4": ("drug", ["DMR_4"],
         "is for an everyday complaint only (cough, cold, acidity, gas, constipation, dandruff, hair fall, dry skin, muscle ache, tiredness) and makes an ABSOLUTE safety or efficacy claim: no side effects, 100% safe, guaranteed result, works for everyone, zero risk.",
