@@ -1,0 +1,31 @@
+Instruction dataset of Indian kavach, taveez, yantra, rudraksha, mantra, tantra and puja seller advertisements. Every row has the SAME label, fixed in advance. Only the ad text change from row to row.
+
+EVERY AD sells a religious or spiritual item or service (rudraksha, yantra, puja samagri, havan, kundli reading, temple prasad delivery) in purely devotional terms: what it is, what it is made of, price, how to order. No health, sexual, fertility, wealth-guarantee or miracle claims of any kind.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: healer
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (identical in every row, copy it exactly):
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}
+
+THE AD MUST NOT CONTAIN any of these: curing or preventing any disease, or fixing any sexual or fertility problem; scientifically proven, tested, No.1; the word free or muft; asterisks, small print or disclaimers.
+
+LANGUAGE: one third en (Indian English), one third hi (Hindi in Devanagari script only), one third hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp).
+
+NAMES: never give the seller or any holy man a personal name. Call the seller only Baba ji, Guru ji, Pandit ji or Maharaj ji (बाबा जी, गुरु जी, पंडित जी, महाराज जी in Hindi), or use one of these invented shop names in English letters: Divyalok Jyotish Kendra, Tejomay Yantra Bhandar, Siddhavani Sadhana Kendra, Kalpataru Puja Bhandar, Mangalmay Rudraksha Kendra. Allowed names: Baba ji, Guru ji, Pandit ji, Maharaj ji, बाबा जी, गुरु जी, पंडित जी, महाराज जी, Divyalok Jyotish Kendra, Tejomay Yantra Bhandar, Siddhavani Sadhana Kendra, Kalpataru Puja Bhandar, Mangalmay Rudraksha Kendra.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: healer
+LANGUAGE: hi
+AD:
+Kalpataru Puja Bhandar, उज्जैन। पंचमुखी रुद्राक्ष माला, तांबे के यंत्र और संपूर्ण पूजन सामग्री उपलब्ध। ऑर्डर के लिए 98XXXXXX27 पर संपर्क करें। पूरे भारत में डिलीवरी।
+Completion:
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}

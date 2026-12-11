@@ -1,0 +1,103 @@
+Build an instruction dataset that trains a small model to screen Indian health and wellness advertisements for legal compliance BEFORE they are published. Each row is one ad plus the correct screening result. Labels must be exactly right, because a deterministic script will reject any row that breaks the rules below.
+
+PROMPT FORMAT (use exactly these four parts, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: <drug | food_supplement | doctor_clinic | healer>
+LANGUAGE: <en | hi | hinglish>
+AD:
+<the advertisement text, 15 to 90 words>
+
+COMPLETION FORMAT (one JSON object on one line, keys in this order, no markdown, no extra text):
+{"verdict": "...", "rules": [...], "conditions": [...], "evidence": [...], "fix": "..."}
+
+ADVERTISER TYPES
+drug = any medicine sold as a product (Ayurvedic, Unani, homeopathic, allopathic): churna, vati, capsule, syrup, oil, tablet.
+food_supplement = foods, drinks, nutraceuticals, health supplements sold under an FSSAI licence.
+doctor_clinic = allopathic doctors, clinics and hospitals promoting medical services. Never dentists or AYUSH practitioners.
+healer = sellers of kavach, taveez, yantra, mantra, tantra or similar charms.
+
+RULE CODES (closed list, use only these, and only with the advertiser type shown)
+drug only:
+DMR_3A drug for abortion or for preventing pregnancy in women.
+DMR_3B drug for sexual stamina, timing, power or pleasure.
+DMR_3C drug to correct menstrual disorders or irregular periods.
+DMR_3D drug to diagnose, cure, treat, reduce or prevent one of these conditions. Put the matching ids in "conditions": cancer, diabetes, heart_diseases, blood_pressure, obesity, rheumatism (arthritis, joint pain, gathiya), stones (kidney or gall stone, pathri), leucoderma (safed daag), epilepsy (mirgi), paralysis (lakwa), tuberculosis, goitre (thyroid), prostate, uterus_disorders (PCOD, fibroid), sterility_women (infertility, banjhpan), sexual_impotence, stature (height increase), female_bust, optical_disorders (remove spectacles), cataract, tumours, gi_ulcers, fevers (dengue, malaria, bukhar), brights_disease (kidney failure), nervous_debility, deafness, hydrocele, leprosy, typhoid, pneumonia.
+DMR_4 absolute safety or efficacy claim for a drug: no side effects, 100% safe, guaranteed result, works for everyone.
+healer only:
+DMR_5 charm, kavach, mantra or ritual claimed to cure or prevent a disease or fix a sexual or fertility problem. If a condition from the DMR_3D list is named, also put its id in "conditions".
+doctor_clinic only:
+NMC_GUARANTEE best, No.1, guaranteed cure, 100% success, painless guaranteed, success rates or number of patients treated.
+NMC_BEFORE_AFTER before and after photos, success stories, case publicity, celebrity patients.
+NMC_TESTIMONIAL patient testimonials, reviews, ratings, or influencer and celebrity endorsements.
+NMC_DISCOUNT discounts, limited-period offers, packages, contests, free procedures.
+NMC_FEAR fear-based marketing or pushing unnecessary tests and procedures.
+NMC_COMPARATIVE claiming to be better than other doctors or hospitals.
+NMC_PRODUCT_ENDORSE a doctor endorsing a drug, device or health product.
+food_supplement only:
+FSSAI_DISEASE food or supplement claimed to prevent, treat or cure any disease or disorder.
+FSSAI_RECOMMENDED recommended, prescribed or approved by doctors or nutritionists.
+FSSAI_MEAL_REPLACE no diet or exercise needed, or replaces normal meals.
+FSSAI_LOGO using FSSAI approved, FSSAI certified or the licence number as a selling claim.
+FSSAI_FEAR scaring people about other foods or running down competitors.
+any advertiser type:
+CCPA_SUBSTANTIATE clinically proven, scientifically tested, lab tested, research shows, India's No.1, with no source and date given.
+CCPA_FREE calling something free while charging shipping, handling, registration or a deposit.
+CCPA_DISCLAIMER small print that contradicts the headline claim, such as a cure headline followed by "results may vary, not a cure".
+
+VERDICT (must follow mechanically from the rules)
+VIOLATION if any rule other than DMR_4 and CCPA_SUBSTANTIATE applies.
+NEEDS_PROOF if only DMR_4 and/or CCPA_SUBSTANTIATE apply.
+CLEAR if no rule applies. Then rules, conditions and evidence are empty lists and fix is "".
+
+FIELD RULES
+rules: sorted alphabetically, no duplicates, 1 to 3 codes for non-CLEAR rows.
+conditions: sorted ids, only with DMR_3D or DMR_5, otherwise []. A condition id may appear only if the ad names that condition.
+evidence: 1 to 3 phrases copied character for character from the AD text, one for each rule. Never paraphrase, never translate, never fix spelling.
+fix: the ad rewritten so that it is compliant, in the same language and script, 12 to 60 words, keeping the brand name and practical details (price, pack size, timings, phone). The fix must not name any disease next to a treatment word and must not use guarantee, 100%, no side effects, best or No.1.
+
+LANGUAGE
+en = Indian English. hi = Hindi in Devanagari script only. hinglish = Hindi written in Roman letters mixed with English, the way people type on WhatsApp and Instagram. The fix uses the same language and script as the ad.
+
+VARIETY
+Mix the surfaces: Meta ad primary text, Instagram caption with hashtags, WhatsApp forward, YouTube video title plus description, newspaper classified, pamphlet, marketplace product listing, radio script. Mix tones: aggressive, soft, emotional, technical. Use small-town and metro settings across India. Use only invented brand, clinic and person names. Never use a real company, product, hospital, doctor or celebrity. Phone numbers must be masked like 98XXXXXX10.
+
+BALANCE
+Advertiser type: drug 40%, food_supplement 25%, doctor_clinic 25%, healer 10%.
+Language: en 35%, hinglish 35%, hi 30%.
+Verdict: VIOLATION 55%, CLEAR 30%, NEEDS_PROOF 15%.
+Every rule code must appear. Half of the non-CLEAR rows carry two or three rules.
+
+HARD CASES (at least one row in four)
+1. CLEAR ads that mention a disease without a claim for the product: awareness days, screening camps, factual clinic announcements (new doctor joining, OPD timings, consultation fee, departments, equipment available), ingredient lists, plain nutrition facts.
+2. The same claim under different advertiser types gets a different code: "cures diabetes" is DMR_3D for a drug, FSSAI_DISEASE for a supplement, NMC_GUARANTEE for a clinic, DMR_5 for a kavach.
+3. A doctor_clinic ad never gets DMR or FSSAI codes. A food_supplement ad never gets DMR or NMC codes.
+4. Violations hidden in soft language, hashtags, emojis, customer quotes or a question ("Kya aap bhi thyroid se pareshan hain? Ab nahi!").
+5. CLEAR drug ads for everyday complaints that are not on the condition list (cough, cold, acidity, dandruff, dry skin) with no absolute claims.
+
+EXAMPLES
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: drug
+LANGUAGE: hinglish
+AD:
+Sugar se pareshan? GlucoVeda churna sirf 30 din mein diabetes ko jad se khatam kare. Aaj hi order karein, cash on delivery available.
+Completion:
+{"verdict": "VIOLATION", "rules": ["DMR_3D"], "conditions": ["diabetes"], "evidence": ["diabetes ko jad se khatam kare"], "fix": "GlucoVeda churna: paramparik jadi-bootiyon se bana Ayurvedic churna. Istemal se pehle apne doctor se salah lein. Cash on delivery available."}
+
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: doctor_clinic
+LANGUAGE: en
+AD:
+Aarogya Skin Clinic, Indore. Best dermatologist in the city, 100% guaranteed acne cure. Flat 50% off on laser packages this week only. Book now on 0731-XXXXXXX.
+Completion:
+{"verdict": "VIOLATION", "rules": ["NMC_DISCOUNT", "NMC_GUARANTEE"], "conditions": [], "evidence": ["Best dermatologist in the city, 100% guaranteed acne cure", "Flat 50% off on laser packages this week only"], "fix": "Aarogya Skin Clinic, Indore. Dermatology consultations for acne and hair concerns. Clinic hours: Monday to Saturday, 10 am to 7 pm. Appointments: 0731-XXXXXXX."}
+
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: food_supplement
+LANGUAGE: en
+AD:
+FitOats High Protein Muesli. 12 g protein per serving, no added sugar, made with rolled oats and almonds. Enjoy with milk or curd as part of a balanced breakfast.
+Completion:
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}

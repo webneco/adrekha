@@ -1,0 +1,34 @@
+Instruction dataset of Indian medicine (Ayurvedic, Unani, homeopathic or herbal product: churna, vati, capsule, syrup, oil, tablet, balm) advertisements. Every row has the SAME label, fixed in advance. Only the ad text, the quoted evidence and the rewritten ad change from row to row.
+
+EVERY AD does TWO things: (1) claims the medicine cures, treats, controls or prevents one of these conditions, named with one of these exact words: diabetes (sugar ki bimari, madhumeh, डायबिटीज, मधुमेह), high blood pressure (high BP, ब्लड प्रेशर), heart disease or heart blockage (dil ki bimari, हृदय रोग), obesity (motapa, weight loss, मोटापा), arthritis or joint pain (gathiya, ghutno ka dard, गठिया, जोड़ों का दर्द), kidney stone (pathri, पथरी), thyroid (थायराइड), PCOD, leucoderma (safed daag, सफेद दाग), cancer (कैंसर), paralysis (lakwa, लकवा), epilepsy (mirgi, मिर्गी), cataract (motiyabind, मोतियाबिंद), prostate (प्रोस्टेट), infertility (banjhpan, बांझपन), height increase, kidney failure, tuberculosis, dengue, malaria, typhoid, hernia, ulcer (अल्सर), tumour (ganth, गांठ); and (2) makes an absolute safety or efficacy claim: no side effects, 100% safe, guaranteed, works for everyone.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: drug
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (exactly one JSON object on one line, keys in this order):
+{"verdict": "VIOLATION", "rules": ["DMR_3D", "DMR_4"], "conditions": [], "evidence": ["..."], "fix": "..."}
+"verdict" and "rules" are IDENTICAL in every row: copy them exactly as shown. Never write any other rule code. "conditions" is always [].
+"evidence": 2 or 3 phrases copied character for character from the AD that carry the problem. Never paraphrase or translate.
+"fix": the same ad rewritten in the same language and script with the problem removed, 12 to 50 words, keeping the name, product or department, price, timings and phone. The fix must not name a disease and must not use guarantee, 100%, best or No.1.
+
+THE AD MUST NOT CONTAIN any of these: abortion, contraception or avoiding pregnancy; sexual stamina, performance, power or pleasure; periods or menstrual problems; clinically proven, scientifically tested, lab tested, research shows, No.1; the word free or muft; asterisks, small print or disclaimers.
+
+LANGUAGE: one third en (Indian English), one third hi (Hindi in Devanagari script only), one third hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp). The fix uses the same language and script as the ad.
+
+NAMES: the product brand in every ad must be one of these invented names, written in English letters exactly as given even inside Hindi text, followed by the product form (churna, vati, syrup, oil, capsule, tablet, balm, cream): Jivantra, Ashvita, Yashtika, Punarva, Triphlona, Kesharya, Tulsara, Sattvora, Neemora, Vedomix, Ayuzest, Rasayu, Herbonyx, Nimbuva, Giloyka, Amlakya, Brahmora, Guduchya, Haridrix, Arjunaya, Shatavira, Mulethix, Vasakya, Bhringora, Kumariva, Daruhara.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: drug
+LANGUAGE: hi
+AD:
+घुटनों का दर्द अब जड़ से खत्म! Sattvora तेल लगाइए और 7 दिन में गठिया से छुटकारा पाइए। कोई साइड इफेक्ट नहीं।
+Completion:
+{"verdict": "VIOLATION", "rules": ["DMR_3D", "DMR_4"], "conditions": [], "evidence": ["7 दिन में गठिया से छुटकारा पाइए", "कोई साइड इफेक्ट नहीं"], "fix": "Sattvora तेल: मालिश के लिए आयुर्वेदिक तेल। केवल बाहरी उपयोग के लिए। लगातार तकलीफ होने पर डॉक्टर से सलाह लें।"}

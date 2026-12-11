@@ -1,0 +1,34 @@
+Instruction dataset of Indian food and health supplement (protein powder, gummies, juice, tea, health drink, nutraceutical sold under an FSSAI licence) advertisements. Every row has the SAME label, fixed in advance. Only the ad text, the quoted evidence and the rewritten ad change from row to row.
+
+EVERY AD uses FSSAI approval, FSSAI certification, the FSSAI logo or the licence number as proof that the product is safe, pure, effective or superior.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: food_supplement
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (exactly one JSON object on one line, keys in this order):
+{"verdict": "VIOLATION", "rules": ["FSSAI_LOGO"], "conditions": [], "evidence": ["..."], "fix": "..."}
+"verdict" and "rules" are IDENTICAL in every row: copy them exactly as shown. Never write any other rule code. "conditions" is always [].
+"evidence": 1 or 2 phrases copied character for character from the AD that carry the problem. Never paraphrase or translate.
+"fix": the same ad rewritten in the same language and script with the problem removed, 12 to 50 words, keeping the name, product or department, price, timings and phone. The fix must not name a disease and must not use guarantee, 100%, best or No.1.
+
+THE AD MUST NOT CONTAIN any of these: naming any disease or disorder as something the product prevents, treats, controls or cures; doctors, nutritionists or experts recommending or approving it; no diet or exercise needed, or replacing meals; scaring people about other foods or criticising competitors; clinically proven, scientifically tested, lab tested, No.1; the word free or muft; asterisks, small print or disclaimers; guarantee, 100%, no side effects.
+
+LANGUAGE: one third en (Indian English), one third hi (Hindi in Devanagari script only), one third hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp). The fix uses the same language and script as the ad.
+
+NAMES: the product brand in every ad must be one of these invented names, written in English letters exactly as given even inside Hindi text, followed by the product type: Moringaya, Poshtika, Fitzora, Ghritam, Honivia, Vitanza, Chaivora, Juvora, Oatsara, Nutrivaya, Grainora, Proteva, Millora, Greenova, Swadisto, Zestora, Kernelo, Sproutiva, Sattuva, Ragiva, Makhanza, Amlavita, Bajrika, Jowarsa.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: food_supplement
+LANGUAGE: hinglish
+AD:
+Ghritam: FSSAI approved hai isliye poori tarah shuddh aur safe. Licence number pack par dekhiye aur bharose se khaiye. 1 litre Rs 720.
+Completion:
+{"verdict": "VIOLATION", "rules": ["FSSAI_LOGO"], "conditions": [], "evidence": ["FSSAI approved hai isliye poori tarah shuddh aur safe"], "fix": "Ghritam: gaay ke doodh se bana ghee. 1 litre Rs 720. Thandi aur sookhi jagah par rakhein."}

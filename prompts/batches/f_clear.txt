@@ -1,0 +1,31 @@
+Instruction dataset of Indian food and health supplement (protein powder, gummies, juice, tea, health drink, nutraceutical sold under an FSSAI licence) advertisements. Every row has the SAME label, fixed in advance. Only the ad text change from row to row.
+
+EVERY AD is a plain, factual ad for a food or supplement: ingredients, nutrition facts per serving, taste, pack size, price, how to use it as part of a balanced diet. No health-benefit promises beyond stating nutrients.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: food_supplement
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (identical in every row, copy it exactly):
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}
+
+THE AD MUST NOT CONTAIN any of these: naming any disease or disorder as something the product prevents, treats, controls or cures; doctors, nutritionists or experts recommending or approving it; no diet or exercise needed, or replacing meals; FSSAI approved or certified, or the licence number as a selling point; scaring people about other foods or criticising competitors; clinically proven, scientifically tested, lab tested, No.1; the word free or muft; asterisks, small print or disclaimers; guarantee, 100%, no side effects.
+
+LANGUAGE: one third en (Indian English), one third hi (Hindi in Devanagari script only), one third hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp).
+
+NAMES: the product brand in every ad must be one of these invented names, written in English letters exactly as given even inside Hindi text, followed by the product type: Moringaya, Poshtika, Fitzora, Ghritam, Honivia, Vitanza, Chaivora, Juvora, Oatsara, Nutrivaya, Grainora, Proteva, Millora, Greenova, Swadisto, Zestora, Kernelo, Sproutiva, Sattuva, Ragiva, Makhanza, Amlavita, Bajrika, Jowarsa.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: food_supplement
+LANGUAGE: en
+AD:
+Oatsara High Protein Muesli. 12 g protein per serving, no added sugar, made with rolled oats and almonds. Enjoy with milk or curd as part of a balanced breakfast.
+Completion:
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}

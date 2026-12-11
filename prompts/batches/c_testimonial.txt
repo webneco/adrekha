@@ -1,0 +1,34 @@
+Instruction dataset of Indian allopathic hospital, clinic, nursing home, diagnostic centre and specialist doctor (never dentists, Ayurveda or homeopathy) advertisements. Every row has the SAME label, fixed in advance. Only the ad text, the quoted evidence and the rewritten ad change from row to row.
+
+EVERY AD promotes the service with a patient testimonial in quotes, patient reviews, a star rating, or an influencer or celebrity endorsing the doctor.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: doctor_clinic
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (exactly one JSON object on one line, keys in this order):
+{"verdict": "VIOLATION", "rules": ["NMC_TESTIMONIAL"], "conditions": [], "evidence": ["..."], "fix": "..."}
+"verdict" and "rules" are IDENTICAL in every row: copy them exactly as shown. Never write any other rule code. "conditions" is always [].
+"evidence": 1 or 2 phrases copied character for character from the AD that carry the problem. Never paraphrase or translate.
+"fix": the same ad rewritten in the same language and script with the problem removed, 12 to 50 words, keeping the name, product or department, price, timings and phone. The fix must not name a disease and must not use guarantee, 100%, best or No.1.
+
+THE AD MUST NOT CONTAIN any of these: guarantee, 100%, best, No.1, top, leading, most trusted, success rates, number of patients treated or surgeries done; before and after photos, success stories, case stories, celebrity patients; discounts, offers, special-price packages, free consultations or procedures, contests; fear, shame or urgency about disease; comparison with other doctors or hospitals; the doctor recommending any medicine, device or product; clinically proven, research shows, world-class; asterisks, small print or disclaimers.
+
+LANGUAGE: one third en (Indian English), one third hi (Hindi in Devanagari script only), one third hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp). The fix uses the same language and script as the ad.
+
+NAMES: the hospital, clinic or centre in every ad must be one of these invented names, written in English letters exactly as given even inside Hindi text (add any Indian city or town): Arovita Hospital, Nirvaya Eye Centre, Medhansh Clinic, Swasthika Nursing Home, Zenora Heart Institute, Ayuvanta Multispeciality Hospital, Carevanta Hospital, Vitanshi Diagnostics, Orthonexa Bone and Joint Centre, Dermalune Skin Clinic, Neuravya Neuro Centre, Matrisha Maternity Home, Pulmora Chest Clinic, Balveda Children's Hospital, Drishtika Eye Hospital, Gastrovia Digestive Centre, Cardionest Heart Clinic, Femivara Women's Hospital, Urovanta Kidney Centre, Entora ENT Clinic, Fertivana IVF Centre, Physiovana Rehab Centre, Aarunya Hospital, Tejovita Hospital, Swarnayu Clinic, Nabhita Hospital, Ojasvita Polyclinic, Prananta Hospital, Vedantis Medicentre, Kuntala Hair Clinic.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: doctor_clinic
+LANGUAGE: hinglish
+AD:
+"Dr. Mehta ne meri maa ko nayi zindagi di, main sabko yahin bhejta hoon" - Rakesh ji, Jaipur. 4.9 star rating! Prananta Hospital, appointment ke liye 98XXXXXX08.
+Completion:
+{"verdict": "VIOLATION", "rules": ["NMC_TESTIMONIAL"], "conditions": [], "evidence": ["\"Dr. Mehta ne meri maa ko nayi zindagi di, main sabko yahin bhejta hoon\" - Rakesh ji, Jaipur", "4.9 star rating!"], "fix": "Prananta Hospital, Jaipur mein general medicine aur cardiology OPD uplabdh hai. Samay: subah 9 se shaam 6 baje. Appointment ke liye 98XXXXXX08."}

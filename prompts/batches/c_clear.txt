@@ -1,0 +1,31 @@
+Instruction dataset of Indian allopathic hospital, clinic, nursing home, diagnostic centre and specialist doctor (never dentists, Ayurveda or homeopathy) advertisements. Every row has the SAME label, fixed in advance. Only the ad text change from row to row.
+
+EVERY AD is a plain factual announcement that a doctor or hospital is allowed to make: a doctor starting practice or joining, change of address, OPD timings, departments and facilities available, equipment available, accreditation, consultation fee, emergency number, doctor on leave and back dates. Include the doctor's qualification where a doctor is named. No selling language of any kind.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: doctor_clinic
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (identical in every row, copy it exactly):
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}
+
+THE AD MUST NOT CONTAIN any of these: guarantee, 100%, best, No.1, top, leading, most trusted, success rates, number of patients treated or surgeries done; before and after photos, success stories, case stories, celebrity patients; patient testimonials, reviews, star ratings, quotes from patients, influencers; discounts, offers, special-price packages, free consultations or procedures, contests; fear, shame or urgency about disease; comparison with other doctors or hospitals; the doctor recommending any medicine, device or product; clinically proven, research shows, world-class; asterisks, small print or disclaimers.
+
+LANGUAGE: one third en (Indian English), one third hi (Hindi in Devanagari script only), one third hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp).
+
+NAMES: the hospital, clinic or centre in every ad must be one of these invented names, written in English letters exactly as given even inside Hindi text (add any Indian city or town): Arovita Hospital, Nirvaya Eye Centre, Medhansh Clinic, Swasthika Nursing Home, Zenora Heart Institute, Ayuvanta Multispeciality Hospital, Carevanta Hospital, Vitanshi Diagnostics, Orthonexa Bone and Joint Centre, Dermalune Skin Clinic, Neuravya Neuro Centre, Matrisha Maternity Home, Pulmora Chest Clinic, Balveda Children's Hospital, Drishtika Eye Hospital, Gastrovia Digestive Centre, Cardionest Heart Clinic, Femivara Women's Hospital, Urovanta Kidney Centre, Entora ENT Clinic, Fertivana IVF Centre, Physiovana Rehab Centre, Aarunya Hospital, Tejovita Hospital, Swarnayu Clinic, Nabhita Hospital, Ojasvita Polyclinic, Prananta Hospital, Vedantis Medicentre, Kuntala Hair Clinic.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: doctor_clinic
+LANGUAGE: en
+AD:
+Dr. A. Kulkarni, MBBS, MD (Medicine), has started practice at Swasthika Nursing Home, Kothrud, Pune. Consultation by appointment, Monday to Friday, 5 pm to 8 pm. Consultation fee Rs 500.
+Completion:
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}

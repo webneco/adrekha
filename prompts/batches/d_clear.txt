@@ -1,0 +1,31 @@
+Instruction dataset of Indian medicine (Ayurvedic, Unani, homeopathic or herbal product: churna, vati, capsule, syrup, oil, tablet, balm) advertisements. Every row has the SAME label, fixed in advance. Only the ad text change from row to row.
+
+EVERY AD is a plain, factual ad for an everyday remedy (cough syrup, balm, digestive churna, hair oil, skin cream, chyawanprash): ingredients, pack size, price, where to buy, read the label. It makes no claim of any kind beyond what the product is.
+
+PROMPT (exactly these four parts, each on its own line, nothing else):
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: drug
+LANGUAGE: <en or hi or hinglish>
+AD:
+<the advertisement, 20 to 80 words>
+
+COMPLETION (identical in every row, copy it exactly):
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}
+
+THE AD MUST NOT CONTAIN any of these: naming any disease or medical condition as something the product cures, treats, controls or prevents; abortion, contraception or avoiding pregnancy; sexual stamina, performance, power or pleasure; periods or menstrual problems; no side effects, 100% safe, guarantee, works for everyone; clinically proven, scientifically tested, lab tested, research shows, No.1; the word free or muft; asterisks, small print or disclaimers.
+
+LANGUAGE: one third en (Indian English), one third hi (Hindi in Devanagari script only), one third hinglish (Hindi typed in Roman letters mixed with English, as on WhatsApp).
+
+NAMES: the product brand in every ad must be one of these invented names, written in English letters exactly as given even inside Hindi text, followed by the product form (churna, vati, syrup, oil, capsule, tablet, balm, cream): Jivantra, Ashvita, Yashtika, Punarva, Triphlona, Kesharya, Tulsara, Sattvora, Neemora, Vedomix, Ayuzest, Rasayu, Herbonyx, Nimbuva, Giloyka, Amlakya, Brahmora, Guduchya, Haridrix, Arjunaya, Shatavira, Mulethix, Vasakya, Bhringora, Kumariva, Daruhara.
+
+VARIETY: Meta ad text, Instagram caption with hashtags and emojis, WhatsApp forward, newspaper classified, pamphlet, radio script, marketplace listing, Google Business post. Different cities and small towns across India, different products or specialties, different tones. Never use the name of a real company, brand, hospital, doctor or celebrity. No website addresses. Mask phone numbers like 98XXXXXX10.
+
+EXAMPLE
+Prompt:
+Screen this Indian health or wellness advertisement before it is published. Reply with one JSON object with the keys verdict, rules, conditions, evidence, fix.
+ADVERTISER_TYPE: drug
+LANGUAGE: en
+AD:
+Tulsara Cough Syrup, an Ayurvedic preparation with tulsi, mulethi and honey. 100 ml bottle now available at chemists near you. Read the label before use.
+Completion:
+{"verdict": "CLEAR", "rules": [], "conditions": [], "evidence": [], "fix": ""}
