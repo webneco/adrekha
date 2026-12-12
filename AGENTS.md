@@ -94,7 +94,8 @@ Scope decisions already taken, do not reverse them without the owner:
 | `scripts/score.py` | Model-free scorer, with `--breakdown` per language and advertiser type. |
 | `scripts/build_notebook.py` | Rebuilds the code and test bundle inside a scoring notebook and sets its config. |
 | `notebooks/adrekha_eval_final_v2.ipynb` | Self-contained Kaggle notebook that scores both baselines and the tuned model. Also the template for `build_notebook.py`. |
-| `data/handwritten/` | Hand-written rows and their source modules. |
+| `data/handwritten/` | Hand-written rows and their source modules, including `challenge_source.py`. |
+| `data/challenge/challenge.jsonl` | Challenge set: 60 ads written directly, test only. Built by `build_handwritten.py`. Never copy it into `data/clean_v2/` and never train on it. |
 | `data/final_v2/` | Dataset v2: train, dev, test and build statistics. This is the released dataset. |
 | `data/held_out_names.json` | The advertiser names reserved for dev and test. Fixed across dataset versions. |
 | `LICENSE` | Apache-2.0, confirmed by the owner. |
@@ -183,7 +184,7 @@ Export:
 What it is used for: scoring on a free GPU, and the public release of the model, the dataset and a reproducible notebook.
 
 - Existing notebooks, both private: `adrekha-tuned-eval` (current, source `notebooks/adrekha_eval_final_v2.ipynb`) and `adrekha-base-eval` (pilot only, not to be published).
-- Two public models exist. `adaption_adrekha_train_v2` is the release candidate trained on dataset v2. The older `adaption_indian_health_ad_compliance` is the pilot adapter trained on pilot data: delete it once the final model is confirmed. Both are attached to the scoring notebook, which selects the adapter by `ADAPTER_MATCH`.
+- One public model exists: `adaption_adrekha_train_v2`, the release model trained on dataset v2. The pilot model `adaption_indian_health_ad_compliance` was deleted on 12 December 2026 on the owner's word. If a notebook still lists it as an input, remove that input before a run.
 - Quota: 30 GPU hours per week. A full scoring run takes 25 to 45 minutes.
 
 Running a notebook:
@@ -201,7 +202,7 @@ Running a notebook:
 What it is used for: the base model download and the public release of the final model and dataset.
 
 - Base model: `Qwen/Qwen3.5-4B`. It needs the main branch of `transformers`.
-- Nothing has been published under the owner's account yet. The owner's token is stored inside Adaption for the Hugging Face Export. Never ask for it and never print it.
+- The release model was exported from Adaption on 12 December 2026 on the owner's word. The export created the public repository `iadityavikram/adaption_adrekha_train_v2`. The agreed name is `iadityavikram/adrekha`: rename it in the repository settings. The owner's token is stored inside Adaption for the Hugging Face Export. Never ask for it and never print it.
 - At release, with the owner's go-ahead: the final LoRA adapter as a model repository with a model card, and dataset v2 as a dataset repository with a dataset card. Repository names confirmed by the owner on 12 December 2026: `iadityavikram/adrekha` for the model and `iadityavikram/adrekha-ads` for the dataset. Licence: Apache-2.0.
 - The model card must state: the base model and its licence, the training data version, the exact scores with both baselines, the per-language breakdown, the known limits from section 5, that the rule list is a developer's reading of public texts, and that the model is a pre-screening aid and not legal advice.
 - The dataset card must state: how rows were generated and labelled, that every name is invented and any resemblance is coincidental, the hand-written parts, the held-out-names split, and the Adaptive Data label finding.
@@ -226,6 +227,7 @@ Done:
 - Pilot dataset v1 and a pilot training run with scores.
 - Adaptive Data label check, with and without a blueprint.
 - Real-name measures, Devanagari name aliases, the `DMR_3A` correction and 50 hand-written rows for it.
+- Challenge set of 60 ads in `data/challenge/challenge.jsonl`: 42 violations, 3 needs-proof, 15 clear, all 21 rules, held-out test names only, no near-copy of a training row.
 - Dataset v2 built in `data/final_v2/`: 2,925 train, 190 dev, 512 test rows, same held-out names as v1, near-duplicate filter applied. Every row validates, no public figures, no name shared between splits. 53 of 54 Schedule conditions are covered. `menstrual_flow` never appears as a condition because menstrual claims are labelled with rule `DMR_3C`. Thin conditions: gangrene 3 rows, lupus 1, pleurisy 4, sexual_impotence 4.
 
 In progress:
@@ -233,17 +235,16 @@ In progress:
 - Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
 - Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) finished on 12 December.
 - The first training run on v2 (launched 12:05 IST) produced a nearly untrained model: the config the platform kept is the default it had offered (rank 16, 1 epoch, learning rate 0.00001, about 20 steps, loss 0.9), not the edited one. Its platform win rate (base 69, adapted 31) is higher than that of the well-trained run A (85 to 15). Do not release that model.
-- The second run on v2 (launched 13:50 IST, recipe set on the recipe page and typed into the confirm screen) finished and is properly trained. Model `adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab`: the search kept rank 32, alpha 64, 4 epochs, learning rate 0.00015, dropout 0.05; about 80 steps, loss from about 1.2 to about 0.2. Platform win rate base 83, adapted 17. This is the release candidate. It was exported to Kaggle (public) on 12 December on the owner's word: `https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e`. It is not on Hugging Face yet. It was scored on the v2 test set (512 rows) in version 4 of the private notebook `adrekha-tuned-eval` (source `notebooks/adrekha_eval_final_v2.ipynb`). Strict score: base with short prompt 0.2, base with rulebook 60.0, tuned 90.0. Verdict accuracy 0.4, 91.4, 97.3. Rules exact 0.2, 61.9, 91.4. False flags on clean ads 0.0, 12.5, 1.0. All metrics and the breakdown are in `results/final_v2_scores.json`. The test set comes from the same generator as the training data, so these are in-distribution numbers: say so wherever they are quoted. The other model on that dataset, ending `e6a671a4`, is the untrained one: never export it.
+- The second run on v2 (launched 13:50 IST, recipe set on the recipe page and typed into the confirm screen) finished and is properly trained. Model `adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab`: the search kept rank 32, alpha 64, 4 epochs, learning rate 0.00015, dropout 0.05; about 80 steps, loss from about 1.2 to about 0.2. Platform win rate base 83, adapted 17. This is the release candidate. It was exported to Kaggle (public) on 12 December on the owner's word: `https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e`. It was exported to Hugging Face (public) the same day. It was scored on the v2 test set (512 rows) in version 4 of the private notebook `adrekha-tuned-eval` (source `notebooks/adrekha_eval_final_v2.ipynb`). Strict score: base with short prompt 0.2, base with rulebook 60.0, tuned 90.0. Verdict accuracy 0.4, 91.4, 97.3. Rules exact 0.2, 61.9, 91.4. False flags on clean ads 0.0, 12.5, 1.0. All metrics and the breakdown are in `results/final_v2_scores.json`. The test set comes from the same generator as the training data, so these are in-distribution numbers: say so wherever they are quoted. The other model on that dataset, ending `e6a671a4`, is the untrained one: never export it.
 - Run B on the four-pass v1 set is dropped: run A already trained with batch size 8, so repeating rows is not needed.
 
 Next, in order:
 
-1. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
-2. Score the challenge set with the same notebook (`python scripts/build_notebook.py --test <challenge file>`).
-3. Export the v2 model to Hugging Face with the owner's go-ahead.
-4. Visualize audit with one documented finding that changed the data.
-5. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence file (Apache-2.0, done).
-6. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
+1. Score the challenge set (`data/challenge/challenge.jsonl`, 60 ads, built on 12 December) with the same notebook: `python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb --out build/adrekha_eval_challenge.ipynb --test data/challenge/challenge.jsonl --run-base --adapter-match adre`. Save the result as `results/challenge_scores.json`. Quote it with its limits: 60 rows, written on the project side with the rule list in view, no independent labeller.
+2. Rename the Hugging Face model repository to `iadityavikram/adrekha` and add the model card.
+3. Visualize audit with one documented finding that changed the data.
+4. Release: dataset on Hugging Face (`iadityavikram/adrekha-ads`) and Kaggle, model card, dataset card, public notebook, README rewrite. The owner approved these on 12 December ("Do all"). The final HackCulture submit and making this repository public still need his word at the time.
+5. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
 
 ## 12. When you are unsure
 
