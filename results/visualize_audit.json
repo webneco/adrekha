@@ -1,0 +1,40 @@
+{
+ "_source": {
+  "tool": "Adaption Visualize",
+  "dataset": "adrekha_train_v2, adapted version (2,925 rows)",
+  "question": "How do verdicts change across original and enhanced completions?",
+  "date": "12 December 2026",
+  "chart": "docs/visualize_verdict_shift.png",
+  "note": "These figures are the platform's own reading of the enhanced completions. They were not re-measured with scripts/check_adapted.py. The original verdict counts match data/final_v2/stats.json exactly (522 clear, 230 needs proof, 2,173 violation)."
+ },
+ "original_clear": {
+  "rows": 522,
+  "stay_clear": 79,
+  "to_needs_proof": 274,
+  "to_rejection": 169,
+  "stay_clear_pct": 15.1,
+  "to_needs_proof_pct": 52.5,
+  "to_rejection_pct": 32.4
+ },
+ "original_needs_proof": {
+  "rows": 230,
+  "to_rejection": 167,
+  "to_rejection_pct": 72.6,
+  "to_clear": 0
+ },
+ "original_violation": {
+  "rows": 2173,
+  "stay_rejection": 2100,
+  "stay_rejection_pct": 96.6,
+  "to_needs_proof": 73,
+  "to_clear": 0
+ },
+ "all_rows": {
+  "rows": 2925,
+  "verdict_family_changed": 683,
+  "verdict_family_changed_pct": 23.4,
+  "unchanged": 2242,
+  "unchanged_pct": 76.6
+ },
+ "decision": "Train on the Original completion column, never on the Enhanced completion column. Training on the enhanced column would have taught the model to flag about 85 percent of the clean ads."
+}

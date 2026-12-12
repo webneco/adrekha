@@ -1,17 +1,29 @@
 # AdRekha
 
-A small open-weight model that screens Indian health and wellness advertisements before they are published. It reads an ad and returns a verdict, the rule codes that fire, the offending phrases quoted verbatim, and a compliant rewrite.
+AdRekha is a small open-weight model that screens Indian health and wellness advertisements before they are published. It reads one ad and returns a verdict, the rule codes that apply, the Schedule conditions named, the offending phrases quoted from the ad, and a compliant rewrite.
 
-Entry for the Adaptive Intelligence Challenge (Adaption x HackCulture, December 2026). Status: work in progress.
+It is a LoRA adapter on `Qwen/Qwen3.5-4B`, trained with Adaption AutoScientist on a dataset built for this task. It is an entry for the Adaptive Intelligence Challenge (Adaption x HackCulture, December 2026).
 
-This is a pre-screening aid. It is not legal advice.
+This is a pre-screening aid. It is not legal advice. The rule list is a developer's reading of public texts and has not been reviewed by a lawyer.
+
+| | |
+|---|---|
+| Model, Hugging Face | https://huggingface.co/iadityavikram/adrekha |
+| Model, Kaggle | https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e |
+| Dataset, Hugging Face | https://huggingface.co/datasets/iadityavikram/adrekha-ads |
+| Scoring notebook | `notebooks/adrekha_eval_final_v2.ipynb` |
+| Model card | `cards/model_card.md` |
+| Dataset card | `cards/dataset_card.md` |
 
 ## Why
 
-- In the first half of 2025-26, ASCI examined 332 healthcare ads and about 82% of them breached the Drugs and Magic Remedies Act.
-- Between April and September 2026, ASCI found 1,563 ads on Meta platforms that broke its code.
-- Pre-approval of Ayurvedic drug ads (Rule 170) has been dropped, so advertisers and agencies now self-certify.
-- The National Medical Commission issued new advertising guidelines for doctors and hospitals on 6 October 2026. No base model has seen them.
+- In the first half of 2025-26 the Advertising Standards Council of India (ASCI) examined 332 healthcare ads, and about 82% of them breached the Drugs and Magic Remedies Act.
+- ASCI's annual report for 2025-26 lists products that breach that Act among the five most violative sectors, with 274 cases.
+- Between April and September 2026 ASCI found 2,173 ads that broke its code. 1,563 of them ran on Meta platforms.
+- Prior approval of Ayurvedic, Siddha and Unani drug ads (Rule 170 of the Drugs Rules) was omitted by a notification of 1 July 2024, so advertisers and agencies have to check their own copy.
+- The National Medical Commission issued advertising guidelines for doctors and hospitals on 6 October 2026.
+
+A small agency that writes ads for a clinic, a supplement brand or an Ayurvedic product has no cheap way to check copy against these four sets of rules in English, Hindi and Hinglish. A 4B model that runs on one consumer GPU can do a first pass.
 
 ## Task
 
@@ -25,56 +37,125 @@ AD:
 <ad text>
 ```
 
-Output (one JSON object):
+Output, one JSON object with the keys in this order:
 
 | key | meaning |
 |---|---|
-| verdict | VIOLATION, NEEDS_PROOF or CLEAR. Follows mechanically from the rules. |
-| rules | Sorted codes from the closed list in `rules/rules.json` (21 codes in v0.1). |
-| conditions | Schedule condition ids from `rules/schedule.json`, only with DMR_3D or DMR_5. |
-| evidence | Phrases copied character for character from the ad. |
-| fix | The ad rewritten to be compliant, in the same language and script. |
+| `verdict` | `VIOLATION`, `NEEDS_PROOF` or `CLEAR`. It follows from the rules: any prohibited rule gives `VIOLATION`, otherwise any substantiation rule gives `NEEDS_PROOF`. |
+| `rules` | Sorted codes from the closed list of 21 in `rules/rules.json`. |
+| `conditions` | Ids from the 54 Schedule conditions in `rules/schedule.json`, only with `DMR_3D` or `DMR_5`. |
+| `evidence` | Phrases copied character for character from the ad. |
+| `fix` | The ad rewritten to be compliant, in the same language and script. |
 
-## Rule sources
+Rule sources, all public government texts:
 
-Only public government texts are used. Clause mappings are in `rules/rules.json`.
-
-1. Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954, sections 3, 4, 5 and the 54-entry Schedule.
-2. NMC Guidelines on Ethical Advertising and Public Communication, 6 October 2026.
+1. Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954: sections 3, 4, 5 and the Schedule.
+2. National Medical Commission advertising guidelines of 6 October 2026.
 3. Food Safety and Standards (Advertising and Claims) Regulations, 2018.
-4. CCPA Guidelines for Prevention of Misleading Advertisements, 2022.
+4. Central Consumer Protection Authority guidelines on misleading advertisements, 2022.
 
-## How quality is controlled
+## Results
 
-No model is used as a judge anywhere.
+Three systems are scored on the same file by `scripts/score.py`. No model is used as a judge. The strict score needs the verdict, the exact rule set and the evidence to be right in the same row.
 
-- `adrekha/core.py` validates every training row: layout, closed rule list, rule versus advertiser type, verdict derived from rules, condition named in the ad, evidence is a verbatim span, script matches the language, and the rewrite passes a lexicon linter.
-- `scripts/validate_rows.py` filters an Adaption export and prints why rows were dropped.
-- `scripts/score.py` scores predictions: verdict accuracy and macro F1, false-flag rate on clean ads, miss rate, rule-code F1, condition F1, verbatim evidence rate, rewrite pass rate, and a strict score that needs verdict, rules and evidence all right.
-- `tests/test_core.py` covers the validator, linter and scorer.
+### Test set of dataset v2, 512 ads
 
-## Pipeline
+| metric | base model, short prompt | base model, full rulebook prompt | AdRekha, short prompt |
+|---|---|---|---|
+| strict score | 0.2 | 60.0 | 90.0 |
+| valid JSON | 0.4 | 99.2 | 100.0 |
+| verdict accuracy | 0.4 | 91.4 | 97.3 |
+| verdict macro F1 | 0.003 | 0.680 | 0.919 |
+| clean ads wrongly flagged | 0.0 | 12.5 | 1.0 |
+| flagged ads missed | 99.5 | 1.7 | 0.7 |
+| exact rule set | 0.2 | 61.9 | 91.4 |
+| rule micro F1 | 0.007 | 0.799 | 0.957 |
+| condition F1 | 0.000 | 0.589 | 0.840 |
+| evidence copied verbatim | 0.5 | 96.4 | 98.1 |
+| evidence hits the gold span | 0.5 | 95.4 | 97.4 |
+| rewrite passes the linter | 0.2 | 92.1 | 97.8 |
 
-1. Invent a Dataset (Adaption) with the specification in `prompts/invent_pilot.txt`.
-2. Validate in code, drop bad rows, regenerate the weak rule codes.
-3. Forge the four source texts into rule-grounded rows. Blueprint for policy rules. Expand for more languages.
-4. Visualize audit of label, language and advertiser balance. Record what it changed.
-5. AutoScientist: instruction tuning on Qwen/Qwen3.5-4B.
-6. Evaluate base versus tuned on two test sets that never touch Adaption: a synthetic held-out set and a set of real ad claims from publicly reported cases.
-7. Release weights and dataset on Hugging Face and Kaggle with model card, dataset card and a reproducible notebook.
+All values are percentages except the F1 scores. The full file is `results/final_v2_scores.json`.
 
-## Run
+How to read this table:
+
+- The advertiser names in the test set were held out of training, and near-copies of training ads were removed. The test ads still come from the same generator as the training ads. These are in-distribution numbers.
+- The fair baseline is the middle column: the same base model given the whole rulebook in its prompt. The base model with the short prompt does not know the output format at all.
+- Strict score of the tuned model by advertiser type: doctor or clinic 95.7, healer 94.4, drug 88.6, food or supplement 83.7. By language: Hindi 93.3, Hinglish 90.2, English 87.7.
+- Where the tuned model is worse than the rulebook baseline: it wrongly flags 2.9% of clean doctor and clinic ads against 0.0%, 2.6% of clean English ads against 0.0%, and it misses 2.6% of flagged food and supplement ads against 1.7%.
+
+### Challenge set, 60 ads
+
+<!-- challenge-results -->
+60 ads written directly for testing, in styles the generator rarely produced: wall-painting shorthand, teleshopping, classifieds and influencer captions. They follow claim patterns that ASCI and the CCPA report often, they use only the advertiser names held out for test, and none is a near-copy of a training row. The dataset card describes how they were written and their limits.
+
+The scoring run for this set (both baselines and the adapter) was queued on Kaggle on 12 December 2026. Its numbers will be recorded in `results/challenge_scores.json` and added here. Until then no result on this set is claimed.
+<!-- /challenge-results -->
+
+### Earlier pilot
+
+On a pilot test set of 284 rows the first adapter was worse than the rulebook baseline: 45.1 strict against 55.3. That adapter was undertrained (about 20 optimiser steps). The pilot data predates the real-name checks below and is not released. Only its scores are kept, in `results/pilot_v0_scores.json`.
+
+## Dataset
+
+Dataset v2 has 2,925 training rows, 190 dev rows and 512 test rows. The dataset card in `cards/dataset_card.md` has the details. In short:
+
+- Rows were generated with Adaption "Invent a Dataset", one job of 120 rows per fixed label, from the specifications that `scripts/make_batches.py` writes.
+- Labels come from code, not from a model. `scripts/relabel.py` assigns the rules from the job's fixed label and from wording patterns, derives the conditions from the lexicon, and drops every row that fails `validate_row` in `adrekha/core.py`.
+- No real people, companies or institutions. Every advertiser name is a coined name from a fixed pool. Rows that name a public figure or a known brand are dropped, and titled full names are reduced to title and surname.
+- 50 rows for abortion claims (rule `DMR_3A`) were written directly, because the platform did not generate them.
+- Whole advertiser names are held out for dev and test, so the test set uses names the model never saw.
+- The challenge set in `data/challenge/` is test only.
+
+## How the Adaption tools were used
+
+**Invent a Dataset.** All generated rows. One job per label keeps the label known in advance, so code can check each row against it.
+
+**Adaptive Data.** It was run on the training split, and its effect on the labels was measured with `scripts/check_adapted.py`. Without a blueprint, 0.0% of rows kept their full label set. With an output-contract blueprint the verdict stayed inside the closed set on 100% of rows, but the full label set survived on only 16.2% (`results/adaptive_data_label_check.json`, measured on the pilot data). For a task whose labels are fixed by rule, the enhanced completions could not be used as training targets. The adapter is trained on the original completions.
+
+**Visualize.** The audit question was how verdicts change between original and enhanced completions on the adapted v2 training set. Visualize reported that only 79 of the 522 clean rows (15.1%) stay clean after enhancement, while 274 move to needs-proof and 169 to rejection. Violations are stable: 2,100 of 2,173 stay violations. Training on the enhanced column would have taught the model to flag about 85% of clean ads. This confirmed the choice of the original column for dataset v2. The figures are the platform's own reading and are recorded in `results/visualize_audit.json`.
+
+![Verdict shift between original and enhanced completions](docs/visualize_verdict_shift.png)
+
+**AutoScientist.** Instruction tuning of Qwen3.5 4B with LoRA, on the "Original completion" column with both augmentation settings at 0. Two runs on dataset v2:
+
+- The first run kept the platform's default recipe (rank 16, 1 epoch, learning rate 0.00001, about 20 steps). The result was a nearly untrained adapter. It was not released.
+- The second run kept rank 32, alpha 64, 4 epochs, learning rate 0.00015 and dropout 0.05. The loss fell from about 1.2 to about 0.2. This is the released adapter.
+
+The platform's own win rate was higher for the untrained adapter (31) than for the released one (17). Models were therefore chosen by `scripts/score.py` on the held-out test set, never by the platform win rate.
+
+## Reproduce
+
+Core code needs only the Python standard library, version 3.11 or newer.
 
 ```
-python scripts/make_seeds.py
 python tests/test_core.py
-python scripts/validate_rows.py data/pilot.csv --out data/pilot.valid.jsonl
-python scripts/score.py --gold data/test.jsonl --pred preds_base.jsonl --pred preds_tuned.jsonl
+python scripts/make_batches.py
+python scripts/build_handwritten.py
+python scripts/score.py --gold data/final_v2/test.jsonl --pred <predictions>.jsonl --breakdown
 ```
 
-## Known limits of v0.1
+To score the models, open `notebooks/adrekha_eval_final_v2.ipynb` on Kaggle with a T4 x2 GPU and Internet on, attach the Kaggle model above as an input, and run all cells. The notebook carries the code and the test file, downloads the base model, runs both baselines and the adapter, and prints every metric. To score another file:
 
-- The rule list is a draft read from the public texts on 11 December 2026 and still needs review by a domain expert.
-- `doctor_clinic` covers allopathic doctors and hospitals only.
+```
+python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb --out <notebook> --test <file> --run-base --adapter-match adre
+```
+
+Two details matter when loading the adapter. Load the base model with `AutoModelForImageTextToText`: with the text-only class the LoRA weights do not attach and the output equals the base model. Turn thinking off in the chat template (`enable_thinking=False`): with thinking on, the model does not return valid JSON.
+
+## Limits
+
+- The rule list is a developer's reading of the four public texts. It has not been reviewed by a lawyer.
+- The main test set is in-distribution, as explained above. The challenge set is small and was written on the project side.
+- `doctor_clinic` covers allopathic doctors and hospitals under the NMC guidelines. Dentists, AYUSH practitioners and physiotherapists are out of scope.
 - The advertiser type is given in the input. The model does not decide whether a product is legally a drug or a food.
-- The linter is a word list. It catches obvious repeats of a claim in the rewrite, not every paraphrase.
+- `DMR_3A` covers miscarriage claims only. Contraceptive advertisements are exempt from that clause by notification S.O. 282 of 1961 and are out of scope.
+- Conditions are found with a word list in English, Hinglish and Hindi. A condition named in other words is missed. Four conditions have very few training rows: gangrene, lupus, pleurisy and sexual impotence.
+- The rewrite check is a word list. It catches a repeated claim, not every paraphrase of one.
+- Text only. No images, audio or video.
+
+## Licence
+
+Apache-2.0, see `LICENSE`. The base model `Qwen/Qwen3.5-4B` is also Apache-2.0.
+
+Author: Aditya Vikram Singh, Webneco Infotech.

@@ -99,7 +99,9 @@ Scope decisions already taken, do not reverse them without the owner:
 | `data/final_v2/` | Dataset v2: train, dev, test and build statistics. This is the released dataset. |
 | `data/held_out_names.json` | The advertiser names reserved for dev and test. Fixed across dataset versions. |
 | `LICENSE` | Apache-2.0, confirmed by the owner. |
-| `results/` | Measured results that the README and cards quote. |
+| `results/` | Measured results that the README and cards quote. `visualize_audit.json` holds figures reported by the platform, not measured by our code. |
+| `cards/model_card.md`, `cards/dataset_card.md` | Sources of the Hugging Face cards. After an edit, upload the file as `README.md` to the matching Hugging Face repository. |
+| `docs/` | Images used by the README. |
 | `tests/test_core.py` | Tests for the validator, linter and scorer. |
 
 Ignored and never committed: `build/`, `data/raw/`, `data/clean/`, `data/clean_v2/`, `data/adapted/`, `data/final/`, `data/jobs.json`, zip files. Raw platform exports can contain real names, which is why they stay out of git.
@@ -202,7 +204,9 @@ Running a notebook:
 What it is used for: the base model download and the public release of the final model and dataset.
 
 - Base model: `Qwen/Qwen3.5-4B`. It needs the main branch of `transformers`.
-- The release model was exported from Adaption on 12 December 2026 on the owner's word. The export created the public repository `iadityavikram/adaption_adrekha_train_v2`. The agreed name is `iadityavikram/adrekha`: rename it in the repository settings. The owner's token is stored inside Adaption for the Hugging Face Export. Never ask for it and never print it.
+- Public model repository: `iadityavikram/adrekha`. It was exported from Adaption on 12 December 2026 on the owner's word as `adaption_adrekha_train_v2` and renamed the same day (the old name redirects). Its README is `cards/model_card.md`.
+- Public dataset repository: `iadityavikram/adrekha-ads`, published on 12 December 2026 on the owner's word. It holds `train.jsonl`, `dev.jsonl`, `test.jsonl`, `challenge.jsonl`, `rules.json`, `schedule.json`, `stats.json` and `cards/dataset_card.md` as README. Files are uploaded through the web page (Files, Add file, Upload files), at most 3.8 MB per upload with the browser tool.
+- The owner's token is stored inside Adaption for the Hugging Face Export. Never ask for it and never print it.
 - At release, with the owner's go-ahead: the final LoRA adapter as a model repository with a model card, and dataset v2 as a dataset repository with a dataset card. Repository names confirmed by the owner on 12 December 2026: `iadityavikram/adrekha` for the model and `iadityavikram/adrekha-ads` for the dataset. Licence: Apache-2.0.
 - The model card must state: the base model and its licence, the training data version, the exact scores with both baselines, the per-language breakdown, the known limits from section 5, that the rule list is a developer's reading of public texts, and that the model is a pre-screening aid and not legal advice.
 - The dataset card must state: how rows were generated and labelled, that every name is invented and any resemblance is coincidental, the hand-written parts, the held-out-names split, and the Adaptive Data label finding.
@@ -227,6 +231,8 @@ Done:
 - Pilot dataset v1 and a pilot training run with scores.
 - Adaptive Data label check, with and without a blueprint.
 - Real-name measures, Devanagari name aliases, the `DMR_3A` correction and 50 hand-written rows for it.
+- Visualize audit on the adapted v2 training set, recorded in `results/visualize_audit.json` with the chart in `docs/`: 15.1% of clean rows stay clean in the enhanced completions. It confirmed training on the original completions.
+- README rewrite, model card and dataset card (12 December).
 - Challenge set of 60 ads in `data/challenge/challenge.jsonl`: 42 violations, 3 needs-proof, 15 clear, all 21 rules, held-out test names only, no near-copy of a training row.
 - Dataset v2 built in `data/final_v2/`: 2,925 train, 190 dev, 512 test rows, same held-out names as v1, near-duplicate filter applied. Every row validates, no public figures, no name shared between splits. 53 of 54 Schedule conditions are covered. `menstrual_flow` never appears as a condition because menstrual claims are labelled with rule `DMR_3C`. Thin conditions: gangrene 3 rows, lupus 1, pleurisy 4, sexual_impotence 4.
 
@@ -240,11 +246,10 @@ In progress:
 
 Next, in order:
 
-1. Score the challenge set (`data/challenge/challenge.jsonl`, 60 ads, built on 12 December) with the same notebook: `python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb --out build/adrekha_eval_challenge.ipynb --test data/challenge/challenge.jsonl --run-base --adapter-match adre`. Save the result as `results/challenge_scores.json`. Quote it with its limits: 60 rows, written on the project side with the rule list in view, no independent labeller.
-2. Rename the Hugging Face model repository to `iadityavikram/adrekha` and add the model card.
-3. Visualize audit with one documented finding that changed the data.
-4. Release: dataset on Hugging Face (`iadityavikram/adrekha-ads`) and Kaggle, model card, dataset card, public notebook, README rewrite. The owner approved these on 12 December ("Do all"). The final HackCulture submit and making this repository public still need his word at the time.
-5. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
+1. Read the challenge scores. The run is version 5 of the private Kaggle notebook `adrekha-tuned-eval` (built with `python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb --out build/adrekha_eval_challenge.ipynb --test data/challenge/challenge.jsonl --run-base --adapter-match adre`). It was queued at about 18:20 IST on 12 December and had not started 25 minutes later. When it is done, copy every metric and the breakdown into `results/challenge_scores.json`, then replace the text between the `<!-- challenge-results -->` markers in `README.md` and `cards/model_card.md` with the table, whatever the numbers are, and upload the model card again. Quote the scores with their limits: 60 rows, written on the project side with the rule list in view, no independent labeller.
+2. Kaggle release: a public dataset with the same files as the Hugging Face dataset, and a public copy of the scoring notebook for the v2 test set (no pilot data). The owner approved both on 12 December ("Do all").
+3. Submission text for HackCulture. The final submit and making this repository public still need the owner's word at the time.
+4. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
 
 ## 12. When you are unsure
 
