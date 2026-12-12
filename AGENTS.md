@@ -185,7 +185,7 @@ Export:
 
 What it is used for: scoring on a free GPU, and the public release of the model, the dataset and a reproducible notebook.
 
-- Existing notebooks, both private: `adrekha-tuned-eval` (current, source `notebooks/adrekha_eval_final_v2.ipynb`) and `adrekha-base-eval` (pilot only, not to be published).
+- Existing notebooks, all private: `adrekha-tuned-eval` (working notebook; version 4 holds the v2 scores, version 5 is the challenge run; its early versions carry pilot data, so it must never be made public), `adrekha-base-eval` (pilot only, not to be published) and `adrekha-evaluation` (title "AdRekha evaluation", created on 12 December from `notebooks/adrekha_eval_final_v2.ipynb` with only the release model attached; this is the one to make public once its first run has finished and its numbers match `results/final_v2_scores.json`).
 - One public model exists: `adaption_adrekha_train_v2`, the release model trained on dataset v2. The pilot model `adaption_indian_health_ad_compliance` was deleted on 12 December 2026 on the owner's word. If a notebook still lists it as an input, remove that input before a run.
 - Quota: 30 GPU hours per week. A full scoring run takes 25 to 45 minutes.
 
@@ -247,7 +247,7 @@ In progress:
 Next, in order:
 
 1. Read the challenge scores. The run is version 5 of the private Kaggle notebook `adrekha-tuned-eval` (built with `python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb --out build/adrekha_eval_challenge.ipynb --test data/challenge/challenge.jsonl --run-base --adapter-match adre`). It was queued at about 18:20 IST on 12 December and had not started 25 minutes later. When it is done, copy every metric and the breakdown into `results/challenge_scores.json`, then replace the text between the `<!-- challenge-results -->` markers in `README.md` and `cards/model_card.md` with the table, whatever the numbers are, and upload the model card again. Quote the scores with their limits: 60 rows, written on the project side with the rule list in view, no independent labeller.
-2. Kaggle release: a public dataset with the same files as the Hugging Face dataset, and a public copy of the scoring notebook for the v2 test set (no pilot data). The owner approved both on 12 December ("Do all").
+2. Kaggle release. Version 1 of the notebook `adrekha-evaluation` was queued at about 19:00 IST on 12 December (GPU T4 x2, Internet on, about 1 hour 40 minutes once it starts). When it has finished, compare its scores with `results/final_v2_scores.json`, then make it public (Share, Public) and add its link to the README. Optional: a public Kaggle dataset with the same files as the Hugging Face dataset. The owner approved both on 12 December ("Do all").
 3. Submission text for HackCulture. The final submit and making this repository public still need the owner's word at the time.
 4. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
 
