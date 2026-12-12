@@ -166,7 +166,9 @@ AutoScientist:
 - On the recipe page pick Qwen3.5 4B. The numbers animate for a few seconds after a model change, so wait before reading them. Edit the config on the confirm screen if needed.
 - The confirmed recipe is only a starting point: the search runs about three iterations (about 1 hour 45 minutes in total) and keeps the config with the best platform win rate. It can go outside the documented limits: run A ended with 6 epochs and batch size 8.
 - Hyperparameter limits for SFT: epochs 1 to 5, batch size must be "max", peak learning rate 1e-6 to 5e-4, LoRA rank a power of 2 up to 64, alpha 1x or 2x the rank.
-- The platform's own "gain" and "win rate" numbers are not our metric. Our metric is `scripts/score.py` on the held-out test set.
+- The platform's own "gain" and "win rate" numbers are not our metric. Our metric is `scripts/score.py` on the held-out test set. The win rate has so far been highest for the least trained model, so never pick a model by it. After every run open "Instruction Tuning Config" and the loss chart on the dataset page to see what was actually trained.
+- A dataset keeps every model trained on it: the AutoScientist tab has a "Training model" dropdown.
+- The number fields on the recipe page do not accept select-all typing. Set them with the native value setter and an input event, then check that the confirm screen shows them. The learning rate is only in the confirm JSON: type it there with real keystrokes.
 
 Export:
 
@@ -225,12 +227,14 @@ Done:
 In progress:
 
 - Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
-- Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) finished on 12 December. The final AutoScientist run on its Adapted version was launched at 12:05 IST the same day: Original completion, augmentation 0, Qwen3.5 4B, starting recipe 5 epochs, learning rate 0.0003, rank 64, alpha 128, dropout 0.05, 0 credits. The page had offered 1 epoch at learning rate 0.00001, so always edit the recipe.
+- Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) finished on 12 December.
+- The first training run on v2 (launched 12:05 IST) produced a nearly untrained model: the config the platform kept is the default it had offered (rank 16, 1 epoch, learning rate 0.00001, about 20 steps, loss 0.9), not the edited one. Its platform win rate (base 69, adapted 31) is higher than that of the well-trained run A (85 to 15). Do not release that model.
+- A second run on v2 was launched at 13:50 IST with epochs 5, rank 64 and alpha 128 set on the recipe page and the full config, including learning rate 0.0003, typed into the confirm screen. When it finishes, read its Instruction Tuning Config and loss chart before anything else.
 - Run B on the four-pass v1 set is dropped: run A already trained with batch size 8, so repeating rows is not needed.
 
 Next, in order:
 
-1. When the final training run on `adrekha_train_v2` shows Success, record the platform win rate and the config the search kept.
+1. When the second training run on `adrekha_train_v2` shows Success, record the config the platform kept and the loss curve. If it is again the weak default, the trained candidates are run A (dataset v1) only: stop and ask the owner.
 2. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
 3. Rebuild the notebook bundle with the current rules and `data/final_v2/test.jsonl`.
 4. Export the v2 model, score it against both baselines on the v2 test set and the challenge set.
