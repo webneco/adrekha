@@ -109,16 +109,33 @@ def main() -> int:
     ap.add_argument("--gold", type=Path, required=True)
     ap.add_argument("--pred", type=Path, action="append", required=True)
     ap.add_argument("--json", type=Path, help="also write the results to this file")
+    ap.add_argument("--breakdown", action="store_true", help="also score each language and each advertiser type")
     args = ap.parse_args()
     gold = load(args.gold)
-    results = {p.stem: score(gold, load(p)) for p in args.pred}
-    if args.json:
-        args.json.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    preds = {p.stem: load(p) for p in args.pred}
+    results = {name: score(gold, rows) for name, rows in preds.items()}
     keys = list(next(iter(results.values())))
     width = max(len(k) for k in keys)
     print(" " * width, *[f"{name:>16}" for name in results])
     for k in keys:
         print(f"{k:<{width}}", *[f"{str(r[k]):>16}" for r in results.values()])
+    if args.breakdown:
+        groups: dict[str, list[dict]] = collections.defaultdict(list)
+        for g in gold:
+            gp = parse_prompt(g["prompt"])
+            groups[f"language={gp.language}"].append(g)
+            groups[f"advertiser={gp.advertiser_type}"].append(g)
+        shown = ["n", "strict_pct", "verdict_accuracy_pct", "rules_exact_pct", "false_flag_pct_of_clear", "missed_pct_of_flagged"]
+        breakdown = {name: {grp: {k: v for k, v in score(rows, pred).items() if k in shown}
+                            for grp, rows in sorted(groups.items())} for name, pred in preds.items()}
+        for grp in sorted(groups):
+            print(f"\n{grp}  (n={len(groups[grp])})")
+            for k in shown[1:]:
+                print(f"  {k:<{width}}", *[f"{str(breakdown[name][grp][k]):>16}" for name in preds])
+        for name in results:
+            results[name]["breakdown"] = breakdown[name]
+    if args.json:
+        args.json.write_text(json.dumps(results, indent=2), encoding="utf-8")
     return 0
 
 
