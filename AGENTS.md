@@ -229,12 +229,12 @@ In progress:
 - Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
 - Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) finished on 12 December.
 - The first training run on v2 (launched 12:05 IST) produced a nearly untrained model: the config the platform kept is the default it had offered (rank 16, 1 epoch, learning rate 0.00001, about 20 steps, loss 0.9), not the edited one. Its platform win rate (base 69, adapted 31) is higher than that of the well-trained run A (85 to 15). Do not release that model.
-- A second run on v2 was launched at 13:50 IST with epochs 5, rank 64 and alpha 128 set on the recipe page and the full config, including learning rate 0.0003, typed into the confirm screen. When it finishes, read its Instruction Tuning Config and loss chart before anything else.
+- The second run on v2 (launched 13:50 IST, recipe set on the recipe page and typed into the confirm screen) finished and is properly trained. Model `adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab`: the search kept rank 32, alpha 64, 4 epochs, learning rate 0.00015, dropout 0.05; about 80 steps, loss from about 1.2 to about 0.2. Platform win rate base 83, adapted 17. This is the release candidate. It is not exported and not scored yet. The other model on that dataset, ending `e6a671a4`, is the untrained one: never export it.
 - Run B on the four-pass v1 set is dropped: run A already trained with batch size 8, so repeating rows is not needed.
 
 Next, in order:
 
-1. When the second training run on `adrekha_train_v2` shows Success, record the config the platform kept and the loss curve. If it is again the weak default, the trained candidates are run A (dataset v1) only: stop and ask the owner.
+1. With the owner's go-ahead, export model `...2649f9ab` to Kaggle. Check the Training model dropdown shows that name before exporting.
 2. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
 3. Rebuild the notebook bundle with the current rules and `data/final_v2/test.jsonl`.
 4. Export the v2 model, score it against both baselines on the v2 test set and the challenge set.
