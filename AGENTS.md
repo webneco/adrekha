@@ -91,7 +91,8 @@ Scope decisions already taken, do not reverse them without the owner:
 | `scripts/assemble.py` | Held-out-names split into train, dev and test. |
 | `scripts/check_adapted.py` | Measures whether Adaptive Data kept the labels. |
 | `scripts/predict.py` | GPU prediction script used inside the Kaggle notebooks. |
-| `scripts/score.py` | Model-free scorer. |
+| `scripts/score.py` | Model-free scorer, with `--breakdown` per language and advertiser type. |
+| `scripts/build_notebook.py` | Rebuilds the code and test bundle inside a scoring notebook and sets its config. |
 | `notebooks/` | Self-contained Kaggle notebooks for baseline and tuned scoring. |
 | `data/handwritten/` | Hand-written rows and their source modules. |
 | `data/final_v2/` | Dataset v2: train, dev, test and build statistics. This is the release candidate. |
@@ -180,7 +181,7 @@ Export:
 What it is used for: scoring on a free GPU, and the public release of the model, the dataset and a reproducible notebook.
 
 - Existing notebooks, both private: `adrekha-base-eval` and `adrekha-tuned-eval`. Their sources are in `notebooks/`.
-- One public model exists: the pilot adapter exported from Adaption. It was trained on pilot data and is to be deleted or replaced once the final model is out.
+- Two public models exist. `adaption_adrekha_train_v2` is the release candidate trained on dataset v2. The older `adaption_indian_health_ad_compliance` is the pilot adapter trained on pilot data: delete it once the final model is confirmed. Both are attached to the scoring notebook, which selects the adapter by `ADAPTER_MATCH`.
 - Quota: 30 GPU hours per week. A full scoring run takes 25 to 45 minutes.
 
 Running a notebook:
@@ -190,7 +191,7 @@ Running a notebook:
 - Attach the exported model as an input. The notebook finds the adapter itself (`ADAPTER = "auto"` looks for the first `adapter_config.json` under `/kaggle/input`).
 - Config cell: `BASE`, `TEST`, `ADAPTER`, `RUN_BASE`, `THINK_PROBE`, `LIMIT`, `BATCH`. Set `RUN_BASE = True` once per test file to get both baselines on it.
 - Save Version, Save and Run All, with GPU. Read results from the version's log (Show Versions, View logs).
-- The notebooks carry the code and test files as a bundle inside the notebook. After any change to `adrekha/`, `rules/` or the test files, rebuild the bundle before scoring, or the notebook scores with stale rules.
+- The notebooks carry the code and test files as a bundle inside the notebook. After any change to `adrekha/`, `rules/` or the test files, rebuild it with `scripts/build_notebook.py` before scoring, or the notebook scores with stale rules.
 - A notebook stays private until the owner asks for the public one. The public notebook must not contain dataset v1.
 
 ### 9.3 Hugging Face (account `iadityavikram`)
@@ -229,15 +230,15 @@ In progress:
 - Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
 - Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) finished on 12 December.
 - The first training run on v2 (launched 12:05 IST) produced a nearly untrained model: the config the platform kept is the default it had offered (rank 16, 1 epoch, learning rate 0.00001, about 20 steps, loss 0.9), not the edited one. Its platform win rate (base 69, adapted 31) is higher than that of the well-trained run A (85 to 15). Do not release that model.
-- The second run on v2 (launched 13:50 IST, recipe set on the recipe page and typed into the confirm screen) finished and is properly trained. Model `adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab`: the search kept rank 32, alpha 64, 4 epochs, learning rate 0.00015, dropout 0.05; about 80 steps, loss from about 1.2 to about 0.2. Platform win rate base 83, adapted 17. This is the release candidate. It is not exported and not scored yet. The other model on that dataset, ending `e6a671a4`, is the untrained one: never export it.
+- The second run on v2 (launched 13:50 IST, recipe set on the recipe page and typed into the confirm screen) finished and is properly trained. Model `adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab`: the search kept rank 32, alpha 64, 4 epochs, learning rate 0.00015, dropout 0.05; about 80 steps, loss from about 1.2 to about 0.2. Platform win rate base 83, adapted 17. This is the release candidate. It was exported to Kaggle (public) on 12 December on the owner's word: `https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e`. It is not on Hugging Face yet. Scoring on the v2 test set with both baselines was started at 15:38 IST as version 4 of the private notebook `adrekha-tuned-eval` (source `notebooks/adrekha_eval_final_v2.ipynb`) and takes about 2 hours. The other model on that dataset, ending `e6a671a4`, is the untrained one: never export it.
 - Run B on the four-pass v1 set is dropped: run A already trained with batch size 8, so repeating rows is not needed.
 
 Next, in order:
 
-1. With the owner's go-ahead, export model `...2649f9ab` to Kaggle. Check the Training model dropdown shows that name before exporting.
+1. Read the scores from version 4 of the Kaggle notebook `adrekha-tuned-eval` (Show Versions, View logs), save them under `results/`, and report every metric with the breakdown.
 2. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
-3. Rebuild the notebook bundle with the current rules and `data/final_v2/test.jsonl`.
-4. Export the v2 model, score it against both baselines on the v2 test set and the challenge set.
+3. Score the challenge set with the same notebook (`python scripts/build_notebook.py --test <challenge file>`).
+4. Export the v2 model to Hugging Face with the owner's go-ahead.
 5. Visualize audit with one documented finding that changed the data.
 6. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence (Apache-2.0 is proposed, the owner has not confirmed it).
 7. Remove dataset v1 from the repository history before the repository is made public. This needs the owner's go-ahead. Remove `HANDOVER.md` at the same time: it is a private handover note for a model taking the project over.
