@@ -212,6 +212,7 @@ What it is used for: the base model download and the public release of the final
 - Load the model with `AutoModelForImageTextToText` first. With the text-only class the LoRA weights do not attach and the output silently equals the base model. `predict.py` checks that the adapter tensors are non-zero and uses the adapter's own tokenizer and chat template.
 - Report every metric the scorer prints, including false flags on clean ads and missed violations, plus a per-language and per-advertiser breakdown.
 - Pilot result on 284 rows, for context only: rulebook baseline 55.3 strict, first tuned adapter 45.1 strict. That adapter was undertrained.
+- Final result on the 512-row v2 test set: rulebook baseline 60.0 strict, tuned 90.0 strict. See `results/final_v2_scores.json`.
 
 ## 11. Status on 12 December 2026 and next steps
 
@@ -230,18 +231,17 @@ In progress:
 - Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
 - Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) finished on 12 December.
 - The first training run on v2 (launched 12:05 IST) produced a nearly untrained model: the config the platform kept is the default it had offered (rank 16, 1 epoch, learning rate 0.00001, about 20 steps, loss 0.9), not the edited one. Its platform win rate (base 69, adapted 31) is higher than that of the well-trained run A (85 to 15). Do not release that model.
-- The second run on v2 (launched 13:50 IST, recipe set on the recipe page and typed into the confirm screen) finished and is properly trained. Model `adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab`: the search kept rank 32, alpha 64, 4 epochs, learning rate 0.00015, dropout 0.05; about 80 steps, loss from about 1.2 to about 0.2. Platform win rate base 83, adapted 17. This is the release candidate. It was exported to Kaggle (public) on 12 December on the owner's word: `https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e`. It is not on Hugging Face yet. Scoring on the v2 test set with both baselines was started at 15:38 IST as version 4 of the private notebook `adrekha-tuned-eval` (source `notebooks/adrekha_eval_final_v2.ipynb`) and takes about 2 hours. The other model on that dataset, ending `e6a671a4`, is the untrained one: never export it.
+- The second run on v2 (launched 13:50 IST, recipe set on the recipe page and typed into the confirm screen) finished and is properly trained. Model `adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab`: the search kept rank 32, alpha 64, 4 epochs, learning rate 0.00015, dropout 0.05; about 80 steps, loss from about 1.2 to about 0.2. Platform win rate base 83, adapted 17. This is the release candidate. It was exported to Kaggle (public) on 12 December on the owner's word: `https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e`. It is not on Hugging Face yet. It was scored on the v2 test set (512 rows) in version 4 of the private notebook `adrekha-tuned-eval` (source `notebooks/adrekha_eval_final_v2.ipynb`). Strict score: base with short prompt 0.2, base with rulebook 60.0, tuned 90.0. Verdict accuracy 0.4, 91.4, 97.3. Rules exact 0.2, 61.9, 91.4. False flags on clean ads 0.0, 12.5, 1.0. All metrics and the breakdown are in `results/final_v2_scores.json`. The test set comes from the same generator as the training data, so these are in-distribution numbers: say so wherever they are quoted. The other model on that dataset, ending `e6a671a4`, is the untrained one: never export it.
 - Run B on the four-pass v1 set is dropped: run A already trained with batch size 8, so repeating rows is not needed.
 
 Next, in order:
 
-1. Read the scores from version 4 of the Kaggle notebook `adrekha-tuned-eval` (Show Versions, View logs), save them under `results/`, and report every metric with the breakdown.
-2. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
-3. Score the challenge set with the same notebook (`python scripts/build_notebook.py --test <challenge file>`).
-4. Export the v2 model to Hugging Face with the owner's go-ahead.
-5. Visualize audit with one documented finding that changed the data.
-6. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence (Apache-2.0 is proposed, the owner has not confirmed it).
-7. Remove dataset v1 from the repository history before the repository is made public. This needs the owner's go-ahead. Remove `HANDOVER.md` at the same time: it is a private handover note for a model taking the project over.
+1. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
+2. Score the challenge set with the same notebook (`python scripts/build_notebook.py --test <challenge file>`).
+3. Export the v2 model to Hugging Face with the owner's go-ahead.
+4. Visualize audit with one documented finding that changed the data.
+5. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence (Apache-2.0 is proposed, the owner has not confirmed it).
+6. Remove dataset v1 from the repository history before the repository is made public. This needs the owner's go-ahead. Remove `HANDOVER.md` at the same time: it is a private handover note for a model taking the project over.
 
 ## 12. When you are unsure
 
