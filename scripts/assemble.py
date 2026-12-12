@@ -10,13 +10,13 @@ Rows whose names fall in two different splits are dropped. Rows without a pool
 name (early jobs that ran before the pools existed) can only go to train and are
 marked provisional; pass --pooled-only to leave them out.
 
-With --held the dev and test names are read from an earlier build's stats.json
+With --held the dev and test names are read from data/held_out_names.json (or an earlier build's stats.json)
 instead of being chosen again, so two dataset versions share the same held-out
 names. With --near-dup (default 0.5) a dev or test row is dropped when it is a
 near-copy of a training row once names and numbers are masked.
 
 Usage: python scripts/assemble.py [--pooled-only] [--src data/clean_v2]
-                                  [--held data/final_v1/stats.json] [--out data/final_v2]
+                                  [--held data/held_out_names.json] [--out data/final_v2]
 """
 from __future__ import annotations
 

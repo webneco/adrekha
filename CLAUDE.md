@@ -22,7 +22,7 @@ The points below are the ones most often broken. They repeat `AGENTS.md`, they d
 
 - No real people, companies or institutions in any row, spec, example or test.
 - Labels come from code. No model acts as a judge.
-- `data/final_v1/` and `data/pilot_v0/` are pilot data: never publish them, never rebuild them.
+- The pilot datasets are not in this repository. Never add them back and never publish them.
 - Never commit anything from the ignored folders listed in `AGENTS.md` section 6.
 
 ## Publishing and spending
@@ -36,7 +36,7 @@ The points below are the ones most often broken. They repeat `AGENTS.md`, they d
 - `AGENTS.md` section 9 has one part per platform: what it is used for, the accounts, the costs, the steps and the traps. Read it before you open any of the three.
 - In AutoScientist always train on "Original completion" with both augmentation fields at 0.
 - Every export from Adaption is public on the Free plan, so every export needs the owner's go-ahead in this session.
-- Kaggle notebooks stay private until the owner asks for the public one. Dataset v1 goes to neither Kaggle nor Hugging Face.
+- Kaggle notebooks stay private until the owner asks for the public one. Pilot data goes to neither Kaggle nor Hugging Face.
 
 ## Style
 

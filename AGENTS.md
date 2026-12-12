@@ -20,7 +20,7 @@ This is a pre-screening aid. It is not legal advice. Never write anything that p
 1. **No real people, companies or institutions in the data.** Every advertiser name comes from the pools of coined names in `scripts/make_batches.py` (`POOLS`, `EXTRA_POOL`). A row that names a public figure or a real brand is dropped. Titled full names are reduced to title and surname by `scripts/persons.py`. Never weaken these checks, and never add a real name to a spec, an example or a test.
 2. **Labels come from code, never from a model's opinion.** Verdict, rules and conditions are assigned by `scripts/relabel.py` and checked by `adrekha/core.py`. No model is used as a judge anywhere, in data building or in scoring. Do not add one.
 3. **Every row passes `validate_row`.** If a change makes rows fail, fix the cause. Do not loosen the validator to make numbers look better.
-4. **Dataset v1 (`data/final_v1/`, `data/pilot_v0/`) is a pilot set and must never be published.** It predates the real-name checks. Do not copy it into a release, a dataset card, a notebook bundle for public use, or any upload. Do not rebuild it or overwrite it either: reported pilot numbers depend on it.
+4. **The pilot datasets (v0 and v1) are not in this repository and must never be published.** They predate the real-name checks. Do not add them back, and do not put them into a release, a dataset card, a notebook bundle or any upload. Only their scores are kept, in `results/pilot_v0_scores.json`.
 5. **Never put secrets in the repository or in a prompt.** No API keys, tokens, passwords or cookies. The owner enters credentials himself. Do not ask him to paste them into a chat.
 6. **Nothing goes public without the owner saying so in the current session.** That covers making this repository public, exporting a model or dataset to Kaggle or Hugging Face, publishing a notebook, and submitting the entry. Do not change the Adaption plan or buy anything.
 7. **Do not upload real client ad copy or any private data to Adaption or anywhere else.**
@@ -33,8 +33,8 @@ This is a pre-screening aid. It is not legal advice. Never write anything that p
 - Never commit as an AI agent or tool. Do not add `Co-Authored-By`, `Claude-Session`, "Generated with" or any other attribution line or trailer to a commit message, a pull request, a file header or a README.
 - Do not sign commits with a key that is not the owner's. If the environment signs by default, turn signing off for this repository.
 - Commit messages: short imperative subject, a plain body that says what changed and why. No em dashes.
-- Do not force push or rewrite history unless the owner asks for it in the current session.
-- The repository is private. Keep it private.
+- Do not force push or rewrite history unless the owner asks for it in the current session. The history was rewritten once, on 12 December 2026, to remove the pilot data.
+- The repository is private until the owner makes it public.
 - Before every commit: `python tests/test_core.py` must print `ok` for every test, and `git status` must show no file from the ignored folders.
 
 ## 4. Writing style
@@ -93,10 +93,11 @@ Scope decisions already taken, do not reverse them without the owner:
 | `scripts/predict.py` | GPU prediction script used inside the Kaggle notebooks. |
 | `scripts/score.py` | Model-free scorer, with `--breakdown` per language and advertiser type. |
 | `scripts/build_notebook.py` | Rebuilds the code and test bundle inside a scoring notebook and sets its config. |
-| `notebooks/` | Self-contained Kaggle notebooks for baseline and tuned scoring. |
+| `notebooks/adrekha_eval_final_v2.ipynb` | Self-contained Kaggle notebook that scores both baselines and the tuned model. Also the template for `build_notebook.py`. |
 | `data/handwritten/` | Hand-written rows and their source modules. |
-| `data/final_v2/` | Dataset v2: train, dev, test and build statistics. This is the release candidate. |
-| `data/final_v1/`, `data/pilot_v0/` | Pilot data. Frozen. Never published. |
+| `data/final_v2/` | Dataset v2: train, dev, test and build statistics. This is the released dataset. |
+| `data/held_out_names.json` | The advertiser names reserved for dev and test. Fixed across dataset versions. |
+| `LICENSE` | Apache-2.0, confirmed by the owner. |
 | `results/` | Measured results that the README and cards quote. |
 | `tests/test_core.py` | Tests for the validator, linter and scorer. |
 
@@ -111,7 +112,8 @@ python tests/test_core.py                      # must pass before every commit
 python scripts/make_batches.py                 # rebuild specs, must print "0 issues"
 python scripts/relabel.py <batch> data/raw/<file>.jsonl --pool --out data/clean_v2/<file>.jsonl
 python scripts/build_handwritten.py            # then copy data/handwritten/hw_*.jsonl into data/clean_v2/
-python scripts/assemble.py --pooled-only --src data/clean_v2 --held data/final_v1/stats.json --out data/final_v2
+python scripts/assemble.py --pooled-only --src data/clean_v2 --held data/held_out_names.json --out data/final_v2
+python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb --out <notebook> --test <test file> --run-base --adapter-match adre
 python scripts/check_adapted.py <adapted export>.jsonl --name <name> --json results/adaptive_data_label_check.json
 python scripts/score.py --gold <test>.jsonl --pred <preds>.jsonl [--json out.json]
 ```
@@ -123,7 +125,7 @@ The batch id for a raw file is its file name without the `_v<number>` suffix. Al
 1. One Adaption "Invent a Dataset" job per fixed label, 120 rows each, from the spec in `prompts/batches/<batch>.txt`.
 2. Download the export, keep it in `data/raw/`, run `relabel.py --pool`. The script drops rows with a web address, a real name, a name outside the pools, wording that the label does not cover, or a failed validation. It adds `DMR_4` and `CCPA_SUBSTANTIATE` when the ad contains the matching wording.
 3. Hand-written rows cover labels the platform would not generate.
-4. `assemble.py` holds out whole advertiser names for dev and test, so the test set contains names the model never saw. Keep the same held-out names as v1 when building v2: dev uses Pulmora Chest Clinic, Ayuzest, Herbonyx, Vitanza, Kalpataru Puja Bhandar; test uses Gastrovia Digestive Centre, Matrisha Maternity Home, Orthonexa Bone and Joint Centre, Guduchya, Kesharya, Vedomix, Greenova, Honivia, Juvora, Proteva, Maharaj ji, Mangalmay Rudraksha Kendra.
+4. `assemble.py` holds out whole advertiser names for dev and test, so the test set contains names the model never saw. The held-out names are fixed in `data/held_out_names.json`: dev uses Pulmora Chest Clinic, Ayuzest, Herbonyx, Vitanza, Kalpataru Puja Bhandar; test uses Gastrovia Digestive Centre, Matrisha Maternity Home, Orthonexa Bone and Joint Centre, Guduchya, Kesharya, Vedomix, Greenova, Honivia, Juvora, Proteva, Maharaj ji, Mangalmay Rudraksha Kendra.
 5. Remove test rows that are near-duplicates of a training row after masking names and numbers (Jaccard on 4-word shingles of 0.5 or more).
 
 When you add a term to the lexicon or change a guard, all rows must be re-derived from the raw files, because labels depend on the lexicon.
@@ -141,7 +143,7 @@ What it is used for: generating rows (Invent a Dataset), Adaptive Data, AutoScie
 - Plan: Free. About 440 credits were left on 12 December 2026. Do not upgrade.
 - Kaggle and Hugging Face are already connected inside Adaption by the owner. Do not reconnect or replace those connections.
 - Pages: dashboard `/app/dashboard`, a dataset `/app/dataset/<id>` (tabs `?tab=share` for download and export, `?tab=finetune` for AutoScientist), generation `/app/invent`, upload `/app/new-dataset/adapt?tab=file`, Visualize `/app/chat/visualize`.
-- Datasets that matter: `indian_health_ad_compliance` (pilot v0, has the pilot model), `adrekha_train_v1` and `adrekha_train_v1_x4` (dataset v1, pilot only). The many `indian_*_ad_compliance` entries are the 120-row generation jobs. Drafts that never launched cost nothing, leave them alone.
+- Datasets that matter: `adrekha_train_v2` (dataset v2, holds the released model). `indian_health_ad_compliance`, `adrekha_train_v1` and `adrekha_train_v1_x4` are pilot data: never export anything from them. The many `indian_*_ad_compliance` entries are the 120-row generation jobs. Drafts that never launched cost nothing, leave them alone.
 
 Costs:
 
@@ -180,7 +182,7 @@ Export:
 
 What it is used for: scoring on a free GPU, and the public release of the model, the dataset and a reproducible notebook.
 
-- Existing notebooks, both private: `adrekha-base-eval` and `adrekha-tuned-eval`. Their sources are in `notebooks/`.
+- Existing notebooks, both private: `adrekha-tuned-eval` (current, source `notebooks/adrekha_eval_final_v2.ipynb`) and `adrekha-base-eval` (pilot only, not to be published).
 - Two public models exist. `adaption_adrekha_train_v2` is the release candidate trained on dataset v2. The older `adaption_indian_health_ad_compliance` is the pilot adapter trained on pilot data: delete it once the final model is confirmed. Both are attached to the scoring notebook, which selects the adapter by `ADAPTER_MATCH`.
 - Quota: 30 GPU hours per week. A full scoring run takes 25 to 45 minutes.
 
@@ -192,7 +194,7 @@ Running a notebook:
 - Config cell: `BASE`, `TEST`, `ADAPTER`, `RUN_BASE`, `THINK_PROBE`, `LIMIT`, `BATCH`. Set `RUN_BASE = True` once per test file to get both baselines on it.
 - Save Version, Save and Run All, with GPU. Read results from the version's log (Show Versions, View logs).
 - The notebooks carry the code and test files as a bundle inside the notebook. After any change to `adrekha/`, `rules/` or the test files, rebuild it with `scripts/build_notebook.py` before scoring, or the notebook scores with stale rules.
-- A notebook stays private until the owner asks for the public one. The public notebook must not contain dataset v1.
+- A notebook stays private until the owner asks for the public one. The public notebook must not contain pilot data.
 
 ### 9.3 Hugging Face (account `iadityavikram`)
 
@@ -200,10 +202,10 @@ What it is used for: the base model download and the public release of the final
 
 - Base model: `Qwen/Qwen3.5-4B`. It needs the main branch of `transformers`.
 - Nothing has been published under the owner's account yet. The owner's token is stored inside Adaption for the Hugging Face Export. Never ask for it and never print it.
-- At release, with the owner's go-ahead: the final LoRA adapter as a model repository with a model card, and dataset v2 as a dataset repository with a dataset card. Proposed repository names, not yet confirmed by the owner: `iadityavikram/adrekha` for the model and `iadityavikram/adrekha-ads` for the dataset. Ask before creating either.
+- At release, with the owner's go-ahead: the final LoRA adapter as a model repository with a model card, and dataset v2 as a dataset repository with a dataset card. Repository names confirmed by the owner on 12 December 2026: `iadityavikram/adrekha` for the model and `iadityavikram/adrekha-ads` for the dataset. Licence: Apache-2.0.
 - The model card must state: the base model and its licence, the training data version, the exact scores with both baselines, the per-language breakdown, the known limits from section 5, that the rule list is a developer's reading of public texts, and that the model is a pre-screening aid and not legal advice.
 - The dataset card must state: how rows were generated and labelled, that every name is invented and any resemblance is coincidental, the hand-written parts, the held-out-names split, and the Adaptive Data label finding.
-- Dataset v1 never goes to Hugging Face or Kaggle.
+- The pilot datasets never go to Hugging Face or Kaggle.
 
 ## 10. Evaluation protocol
 
@@ -240,8 +242,8 @@ Next, in order:
 2. Score the challenge set with the same notebook (`python scripts/build_notebook.py --test <challenge file>`).
 3. Export the v2 model to Hugging Face with the owner's go-ahead.
 4. Visualize audit with one documented finding that changed the data.
-5. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence (Apache-2.0 is proposed, the owner has not confirmed it).
-6. Remove dataset v1 from the repository history before the repository is made public. This needs the owner's go-ahead. Remove `HANDOVER.md` at the same time: it is a private handover note for a model taking the project over.
+5. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence file (Apache-2.0, done).
+6. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
 
 ## 12. When you are unsure
 

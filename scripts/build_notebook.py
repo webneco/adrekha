@@ -6,7 +6,7 @@ After any change to those files the bundle must be rebuilt, or the notebook
 scores with stale rules. This script does that and sets the config cell.
 
 Usage:
-    python scripts/build_notebook.py --template notebooks/adrekha_tuned_eval_v2.ipynb \
+    python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb \
         --out notebooks/adrekha_eval_final_v2.ipynb --test data/final_v2/test.jsonl --run-base
 """
 from __future__ import annotations

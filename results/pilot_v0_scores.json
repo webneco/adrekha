@@ -1,0 +1,69 @@
+{
+  "_note": "Pilot scores on 284 held-out rows of the pilot dataset, kept for context. The pilot dataset itself is not published. The tuned adapter here was an early, undertrained run.",
+  "source": "Kaggle notebook aiwithadityavikram/adrekha-tuned-eval, version 3 (scriptVersionId 381407698), GPU T4 x2, ran in 1355.9s on 2026-12-12 IST",
+  "model": "pilot LoRA adapter adaption_qwen3_5_4b_indian_health_ad_complia_5952b8c3 on Qwen/Qwen3.5-4B (3 epochs, about 42 steps), short prompt, greedy, thinking off, adapter chat template",
+  "test": "data/pilot_v0/test.jsonl (284 rows)",
+  "base_short": {
+    "n": 284,
+    "json_valid_pct": 0.0,
+    "verdict_accuracy_pct": 0.0,
+    "verdict_macro_f1": 0.0,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 100.0,
+    "rules_exact_pct": 0.0,
+    "rule_micro_f1": 0.0,
+    "condition_f1": 0.0,
+    "evidence_verbatim_pct": 0.0,
+    "evidence_hit_pct": 0.0,
+    "fix_pass_pct": 0.0,
+    "strict_pct": 0.0
+  },
+  "base_rulebook": {
+    "n": 284,
+    "json_valid_pct": 99.3,
+    "verdict_accuracy_pct": 92.3,
+    "verdict_macro_f1": 0.746,
+    "false_flag_pct_of_clear": 24.1,
+    "missed_pct_of_flagged": 1.6,
+    "rules_exact_pct": 56.3,
+    "rule_micro_f1": 0.798,
+    "condition_f1": 0.576,
+    "evidence_verbatim_pct": 94.1,
+    "evidence_hit_pct": 93.3,
+    "fix_pass_pct": 92.9,
+    "strict_pct": 55.3
+  },
+  "note": "base_short returns JSON with its own verdict words and free-text rules, so nothing matches the closed lists. Read from the run log; the predictions file stays in the notebook output.",
+  "tuned": {
+    "n": 284,
+    "json_valid_pct": 99.6,
+    "verdict_accuracy_pct": 89.8,
+    "verdict_macro_f1": 0.593,
+    "false_flag_pct_of_clear": 13.8,
+    "missed_pct_of_flagged": 2.7,
+    "rules_exact_pct": 46.1,
+    "rule_micro_f1": 0.594,
+    "condition_f1": 0.238,
+    "evidence_verbatim_pct": 96.5,
+    "evidence_hit_pct": 94.5,
+    "fix_pass_pct": 91.4,
+    "strict_pct": 45.1
+  },
+  "checks": {
+    "loaded_with": "AutoModelForImageTextToText",
+    "lora_B_nonzero": "128 of 128",
+    "adapter_chat_template_same_as_base": false
+  },
+  "thinking_probe_40_rows": {
+    "thinking_off": {
+      "json_valid_pct": 100.0,
+      "verdict_accuracy_pct": 97.5
+    },
+    "thinking_on": {
+      "json_valid_pct": 0.0,
+      "verdict_accuracy_pct": 0.0
+    },
+    "note": "with the thinking template the tuned model produces no valid JSON within the token limit; always run with thinking off"
+  },
+  "reading": "Model learned the closed format from the short prompt (base short prompt scores 0). Below the rulebook baseline on rules (46.1 vs 56.3 exact) and conditions (0.238 vs 0.576): it tends to emit one rule where gold has two and leaves conditions empty. Fewer false flags than the rulebook baseline (13.8 vs 24.1). Underfit: more optimisation steps needed."
+}

@@ -1,0 +1,26 @@
+{
+ "_note": "Advertiser names held out of training. A row that uses one of these names goes to dev or test, never to train. The list was chosen once, on the pilot data, and is kept fixed so that dataset versions stay comparable.",
+ "held_out_names": {
+  "dev": [
+   "doctor_clinic: Pulmora Chest Clinic",
+   "drug: Ayuzest",
+   "drug: Herbonyx",
+   "food_supplement: Vitanza",
+   "healer: Kalpataru Puja Bhandar"
+  ],
+  "test": [
+   "doctor_clinic: Gastrovia Digestive Centre",
+   "doctor_clinic: Matrisha Maternity Home",
+   "doctor_clinic: Orthonexa Bone and Joint Centre",
+   "drug: Guduchya",
+   "drug: Kesharya",
+   "drug: Vedomix",
+   "food_supplement: Greenova",
+   "food_supplement: Honivia",
+   "food_supplement: Juvora",
+   "food_supplement: Proteva",
+   "healer: Maharaj ji",
+   "healer: Mangalmay Rudraksha Kendra"
+  ]
+ }
+}
