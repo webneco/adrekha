@@ -40,6 +40,7 @@ def main() -> int:
     ap.add_argument("--test", action="append", required=True, help="test file to bundle; the first one is scored")
     ap.add_argument("--run-base", action="store_true", help="also run the two base-model passes")
     ap.add_argument("--think-probe", type=int, default=0)
+    ap.add_argument("--adapter-match", default="", help="part of the adapter path, when several models are attached")
     args = ap.parse_args()
 
     nb = json.loads(Path(args.template).read_text(encoding="utf-8"))
@@ -50,7 +51,17 @@ def main() -> int:
             src = re.sub(r'TEST = "[^"]*".*', f'TEST = "{args.test[0]}"', src)
             src = re.sub(r"RUN_BASE = \w+", f"RUN_BASE = {args.run_base}", src)
             src = re.sub(r"THINK_PROBE = \d+", f"THINK_PROBE = {args.think_probe}", src)
+            if "ADAPTER_MATCH" not in src:
+                src = src.rstrip("\n") + '\nADAPTER_MATCH = ""   # part of the adapter path, needed when several models are attached\n'
+            src = re.sub(r'ADAPTER_MATCH = "[^"]*"', f'ADAPTER_MATCH = "{args.adapter_match}"', src)
             done["config"] = True
+        elif "hits = sorted(glob.glob(" in src and "ADAPTER_MATCH" not in src:
+            src = src.replace(
+                '    assert hits, "no adapter_config.json under /kaggle/input: attach the exported model as an input"\n',
+                '    assert hits, "no adapter_config.json under /kaggle/input: attach the exported model as an input"\n'
+                '    print("adapters found:", hits)\n'
+                '    hits = [h for h in hits if ADAPTER_MATCH in h]\n'
+                '    assert len(hits) == 1, "set ADAPTER_MATCH so that exactly one adapter is selected"\n')
         elif 'BUNDLE = """' in src:
             head, rest = src.split('BUNDLE = """', 1)
             tail = rest.split('"""', 1)[1]
