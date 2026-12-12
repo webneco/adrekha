@@ -225,12 +225,12 @@ Done:
 In progress:
 
 - Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
-- Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) was launched at 10:00 IST on 12 December with deduplication, checklist and the output-contract blueprint. AutoScientist on v2 starts when it finishes.
+- Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) finished on 12 December. The final AutoScientist run on its Adapted version was launched at 12:05 IST the same day: Original completion, augmentation 0, Qwen3.5 4B, starting recipe 5 epochs, learning rate 0.0003, rank 64, alpha 128, dropout 0.05, 0 credits. The page had offered 1 epoch at learning rate 0.00001, so always edit the recipe.
 - Run B on the four-pass v1 set is dropped: run A already trained with batch size 8, so repeating rows is not needed.
 
 Next, in order:
 
-1. When Adaptive Data on `adrekha_train_v2` shows Success, start AutoScientist on its Adapted version: Original completion, augmentation 0, Qwen3.5 4B, starting recipe 5 epochs, learning rate 0.0003, rank 64, alpha 128, dropout 0.05, total 0 credits.
+1. When the final training run on `adrekha_train_v2` shows Success, record the platform win rate and the config the search kept.
 2. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
 3. Rebuild the notebook bundle with the current rules and `data/final_v2/test.jsonl`.
 4. Export the v2 model, score it against both baselines on the v2 test set and the challenge set.
