@@ -10,7 +10,13 @@ Rows whose names fall in two different splits are dropped. Rows without a pool
 name (early jobs that ran before the pools existed) can only go to train and are
 marked provisional; pass --pooled-only to leave them out.
 
-Usage: python scripts/assemble.py [--pooled-only] [--out data/final]
+With --held the dev and test names are read from an earlier build's stats.json
+instead of being chosen again, so two dataset versions share the same held-out
+names. With --near-dup (default 0.5) a dev or test row is dropped when it is a
+near-copy of a training row once names and numbers are masked.
+
+Usage: python scripts/assemble.py [--pooled-only] [--src data/clean_v2]
+                                  [--held data/final_v1/stats.json] [--out data/final_v2]
 """
 from __future__ import annotations
 
@@ -28,8 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from adrekha.core import norm, parse_completion, parse_prompt, validate_row  # noqa: E402
-from make_batches import POOLS  # noqa: E402
-from names import pool_names  # noqa: E402
+from make_batches import EXTRA_POOL, POOLS  # noqa: E402
+from names import _ALIASES, pool_names  # noqa: E402
 
 TEST_SHARE, DEV_SHARE = 0.11, 0.05
 SEEDS = 400
@@ -43,9 +49,48 @@ def names_in(adv: str, ad: str) -> list[str]:
     return pool_names(adv, ad)
 
 
-def load(pooled_only: bool) -> tuple[list[dict], collections.Counter]:
+_MASK_NAMES = sorted({n for v in POOLS.values() for n in v} | {n for v in EXTRA_POOL.values() for n in v}
+                     | {sp for table in _ALIASES.values() if isinstance(table, dict) for v in table.values() for sp in v},
+                     key=len, reverse=True)
+_MASK_RE = re.compile("|".join(re.escape(n) for n in _MASK_NAMES), re.I)
+
+
+def shingles(ad: str, k: int = 4) -> set[str]:
+    """4-word shingles of the ad with names, phone numbers and other numbers masked."""
+    t = _MASK_RE.sub("NAME", ad)
+    t = re.sub(r"\d[\dXx]{5,}", "PHONE", t)
+    t = re.sub(r"\d+", "N", t)
+    words = re.sub(r"[\W_]+", " ", norm(t).lower()).split()
+    return {" ".join(words[i:i + k]) for i in range(max(1, len(words) - k + 1))}
+
+
+def drop_near_duplicates(parts: dict[str, list[dict]], threshold: float) -> int:
+    """Remove dev and test rows whose masked text is a near-copy of a training row."""
+    index: dict[str, list[int]] = collections.defaultdict(list)
+    train_sh = []
+    for i, r in enumerate(parts["train"]):
+        sh = shingles(parse_prompt(r["prompt"]).ad)
+        train_sh.append(sh)
+        for x in sh:
+            index[x].append(i)
+    dropped = 0
+    for split in ("dev", "test"):
+        keep = []
+        for r in parts[split]:
+            sh = shingles(parse_prompt(r["prompt"]).ad)
+            hits = collections.Counter(i for x in sh for i in index.get(x, ()))
+            best = max((n / len(sh | train_sh[i]) for i, n in hits.items()), default=0.0)
+            if best >= threshold:
+                dropped += 1
+            else:
+                keep.append(r)
+        parts[split] = keep
+    return dropped
+
+
+def load(pooled_only: bool, src: Path) -> tuple[list[dict], collections.Counter]:
     rows, seen, drops = [], set(), collections.Counter()
-    for path in sorted(glob.glob(str(ROOT / "data" / "clean" / "*.jsonl"))):
+    for path in sorted(glob.glob(str(src / "*.jsonl"))):
         batch = Path(path).stem
         for line in open(path, encoding="utf-8"):
             if not line.strip():
@@ -126,18 +171,29 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pooled-only", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "data" / "final"))
+    ap.add_argument("--src", default=str(ROOT / "data" / "clean"), help="folder with validated .jsonl files")
+    ap.add_argument("--held", default=None, help="stats.json of an earlier build: reuse its dev and test names")
+    ap.add_argument("--near-dup", type=float, default=0.5, help="Jaccard threshold, 0 turns the filter off")
     args = ap.parse_args()
 
-    rows, drops = load(args.pooled_only)
-    best = None
-    for seed in range(SEEDS):
-        held = pick_names(rows, seed)
+    rows, drops = load(args.pooled_only, Path(args.src))
+    if args.held:
+        prev = json.loads(Path(args.held).read_text(encoding="utf-8"))["held_out_names"]
+        held = {tuple(item.split(": ", 1)): split for split in ("dev", "test") for item in prev[split]}
         parts, mixed = split_rows(rows, held)
-        q = quality(parts)
-        if best is None or q > best[0]:
-            best = (q, seed, held, parts, mixed)
-    q, seed, held, parts, mixed = best
+        q, seed = quality(parts), 0
+    else:
+        best = None
+        for seed in range(SEEDS):
+            held = pick_names(rows, seed)
+            parts, mixed = split_rows(rows, held)
+            q = quality(parts)
+            if best is None or q > best[0]:
+                best = (q, seed, held, parts, mixed)
+        q, seed, held, parts, mixed = best
     drops["names fall in two splits"] = mixed
+    if args.near_dup > 0:
+        drops["dev or test row is a near-copy of a training row"] = drop_near_duplicates(parts, args.near_dup)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -155,7 +211,8 @@ def main() -> int:
     rule_cover = sorted({code for r in parts["train"] for code in r["rules"]})
     stats = {
         "build": "pooled-only" if args.pooled_only else "all validated rows (early jobs without name pools are train only)",
-        "seed": seed, "dropped": dict(drops),
+        "seed": seed, "source": str(Path(args.src).name), "held_names_from": args.held, "near_dup_threshold": args.near_dup,
+        "dropped": dict(drops),
         "held_out_names": {s: sorted(f"{a}: {n}" for (a, n), v in held.items() if v == s) for s in ("dev", "test")},
         "rules_in_train": rule_cover,
         "splits": {name: {"rows": len(part), "provisional_rows": sum(1 for r in part if not r["pooled"]),

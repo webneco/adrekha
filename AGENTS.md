@@ -94,6 +94,7 @@ Scope decisions already taken, do not reverse them without the owner:
 | `scripts/score.py` | Model-free scorer. |
 | `notebooks/` | Self-contained Kaggle notebooks for baseline and tuned scoring. |
 | `data/handwritten/` | Hand-written rows and their source modules. |
+| `data/final_v2/` | Dataset v2: train, dev, test and build statistics. This is the release candidate. |
 | `data/final_v1/`, `data/pilot_v0/` | Pilot data. Frozen. Never published. |
 | `results/` | Measured results that the README and cards quote. |
 | `tests/test_core.py` | Tests for the validator, linter and scorer. |
@@ -109,7 +110,7 @@ python tests/test_core.py                      # must pass before every commit
 python scripts/make_batches.py                 # rebuild specs, must print "0 issues"
 python scripts/relabel.py <batch> data/raw/<file>.jsonl --pool --out data/clean_v2/<file>.jsonl
 python scripts/build_handwritten.py            # then copy data/handwritten/hw_*.jsonl into data/clean_v2/
-python scripts/assemble.py --pooled-only --out <new folder>
+python scripts/assemble.py --pooled-only --src data/clean_v2 --held data/final_v1/stats.json --out data/final_v2
 python scripts/check_adapted.py <adapted export>.jsonl --name <name> --json results/adaptive_data_label_check.json
 python scripts/score.py --gold <test>.jsonl --pred <preds>.jsonl [--json out.json]
 ```
@@ -136,7 +137,7 @@ How they fit together: data is generated and trained on **Adaption**, the traine
 
 What it is used for: generating rows (Invent a Dataset), Adaptive Data, AutoScientist training, Visualize, and exporting models.
 
-- Plan: Free. About 470 credits were left on 12 December 2026. Do not upgrade.
+- Plan: Free. About 440 credits were left on 12 December 2026. Do not upgrade.
 - Kaggle and Hugging Face are already connected inside Adaption by the owner. Do not reconnect or replace those connections.
 - Pages: dashboard `/app/dashboard`, a dataset `/app/dataset/<id>` (tabs `?tab=share` for download and export, `?tab=finetune` for AutoScientist), generation `/app/invent`, upload `/app/new-dataset/adapt?tab=file`, Visualize `/app/chat/visualize`.
 - Datasets that matter: `indian_health_ad_compliance` (pilot v0, has the pilot model), `adrekha_train_v1` and `adrekha_train_v1_x4` (dataset v1, pilot only). The many `indian_*_ad_compliance` entries are the 120-row generation jobs. Drafts that never launched cost nothing, leave them alone.
@@ -219,20 +220,20 @@ Done:
 - Pilot dataset v1 and a pilot training run with scores.
 - Adaptive Data label check, with and without a blueprint.
 - Real-name measures, Devanagari name aliases, the `DMR_3A` correction and 50 hand-written rows for it.
-- Dataset v2 pool re-derived from raw: 3,219 valid rows, 39 of 54 Schedule conditions covered.
+- Dataset v2 built in `data/final_v2/`: 2,925 train, 190 dev, 512 test rows, same held-out names as v1, near-duplicate filter applied. Every row validates, no public figures, no name shared between splits. 53 of 54 Schedule conditions are covered. `menstrual_flow` never appears as a condition because menstrual claims are labelled with rule `DMR_3C`. Thin conditions: gangrene 3 rows, lupus 1, pleurisy 4, sexual_impotence 4.
 
 In progress:
 
 - Training run A on dataset v1 finished on 12 December. The search kept rank 64, alpha 128, 6 epochs, batch size 8 and learning rate 0.0003, far more optimiser steps than the pilot. Platform win rate: base 85, adapted 15. It is not exported and not scored yet, both wait for the owner.
-- Five coverage jobs for the Schedule conditions that are missing or thin. They were launched together so that no further generation round is needed. All five were still generating at 05:20 IST on 12 December.
-- Adaptive Data on the four-pass set was still running at the same time, so run B has not started.
+- Adaptive Data on `adrekha_train_v2` (the v2 train split, 2,925 rows) was launched at 10:00 IST on 12 December with deduplication, checklist and the output-contract blueprint. AutoScientist on v2 starts when it finishes.
+- Run B on the four-pass v1 set is dropped: run A already trained with batch size 8, so repeating rows is not needed.
 
 Next, in order:
 
-1. Download the five coverage jobs, rebuild `data/clean_v2/`, and check that every Schedule condition has at least 5 rows.
+1. When Adaptive Data on `adrekha_train_v2` shows Success, start AutoScientist on its Adapted version: Original completion, augmentation 0, Qwen3.5 4B, starting recipe 5 epochs, learning rate 0.0003, rank 64, alpha 128, dropout 0.05, total 0 credits.
 2. Write the hand-written challenge set: about 60 ads modelled on publicly reported cases, coined names only, test only, never used for training.
-3. Point `assemble.py` at `data/clean_v2/`, keep the v1 held-out names, apply the near-duplicate filter, write `data/final_v2/`.
-4. Run Adaptive Data and AutoScientist on v2, export, score against both baselines on the v2 test set and the challenge set.
+3. Rebuild the notebook bundle with the current rules and `data/final_v2/test.jsonl`.
+4. Export the v2 model, score it against both baselines on the v2 test set and the challenge set.
 5. Visualize audit with one documented finding that changed the data.
 6. Release: model and dataset on Hugging Face and Kaggle, model card, dataset card, public notebook, README rewrite, licence (Apache-2.0 is proposed, the owner has not confirmed it).
 7. Remove dataset v1 from the repository history before the repository is made public. This needs the owner's go-ahead. Remove `HANDOVER.md` at the same time: it is a private handover note for a model taking the project over.
