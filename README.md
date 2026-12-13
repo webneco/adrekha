@@ -160,6 +160,8 @@ python scripts/build_handwritten.py
 python scripts/score.py --gold data/final_v2/test.jsonl --pred <predictions>.jsonl --breakdown
 ```
 
+The raw platform exports are not published, because unfiltered rows can contain real names. The released files start from the cleaned dataset in `data/final_v2/`, so `scripts/relabel.py` and `scripts/assemble.py` document how it was built but cannot be re-run from this repository alone.
+
 To score the models, open `notebooks/adrekha_eval_final_v2.ipynb` on Kaggle with a T4 x2 GPU and Internet on, attach the Kaggle model above as an input, and run all cells. The notebook carries the code and the test file, downloads the base model, runs both baselines and the adapter, and prints every metric. To score another file:
 
 ```

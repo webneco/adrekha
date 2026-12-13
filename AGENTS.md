@@ -34,7 +34,7 @@ This is a pre-screening aid. It is not legal advice. Never write anything that p
 - Do not sign commits with a key that is not the owner's. If the environment signs by default, turn signing off for this repository.
 - Commit messages: short imperative subject, a plain body that says what changed and why. No em dashes.
 - Do not force push or rewrite history unless the owner asks for it in the current session. The history was rewritten once, on 12 December 2026, to remove the pilot data.
-- The repository is private until the owner makes it public.
+- The repository is public since 13 December 2026. The owner deleted the old private repository and pushed the clean history to a new one with the same name, so every push is now a publication: check `git status` and the diff before each one.
 - Before every commit: `python tests/test_core.py` must print `ok` for every test, and `git status` must show no file from the ignored folders.
 
 ## 4. Writing style
@@ -187,7 +187,7 @@ What it is used for: scoring on a free GPU, and the public release of the model,
 
 - Public notebook: `adrekha-evaluation` (https://www.kaggle.com/code/aiwithadityavikram/adrekha-evaluation), made public on 13 December 2026 on the owner's word. Version 1 holds the v2 scores that the README and cards quote.
 - Private notebooks: `adrekha-tuned-eval` (working notebook; version 4 holds the v2 scores, version 5 is the challenge run; its early versions carry pilot data, so it must never be made public), and `adrekha-base-eval` (pilot only, not to be published).
-- One public model exists: `adaption_adrekha_train_v2`, the release model trained on dataset v2. The pilot model `adaption_indian_health_ad_compliance` was deleted on 12 December 2026 on the owner's word. If a notebook still lists it as an input, remove that input before a run.
+- One public model exists: `adaption_adrekha_train_v2`, the release model trained on dataset v2. Its Model Details text is the body of `cards/model_card.md` (pasted on 13 December, update it when the card changes) and its variation licence is set to Apache 2.0. The pilot model `adaption_indian_health_ad_compliance` was deleted on 12 December 2026 on the owner's word. If a notebook still lists it as an input, remove that input before a run.
 - Quota: 30 GPU hours per week. A full scoring run of the v2 test set with both baselines takes about 1 hour 35 minutes, the challenge set about 17 minutes. On 12 December both runs waited many hours in Kaggle's GPU queue before they started. Queued time does not use quota.
 
 Running a notebook:
@@ -249,9 +249,8 @@ In progress:
 
 Next, in order:
 
-1. Submission text for HackCulture. The final submit and making this repository public still need the owner's word at the time.
+1. Submission on HackCulture: idea description, Kaggle link, Hugging Face link, repository, resources. The final submit needs the owner's word at the time, it cannot be changed afterwards.
 2. Optional: a public Kaggle dataset with the same files as the Hugging Face dataset.
-3. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
 
 ## 12. When you are unsure
 
