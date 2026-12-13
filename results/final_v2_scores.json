@@ -1,235 +1,471 @@
 {
+ "_source": {
+  "notebook": "Kaggle aiwithadityavikram/adrekha-evaluation, version 1, queued 12 December 2026, finished 13 December 2026, GPU T4 x2, runtime 5421 s",
+  "notebook_source": "notebooks/adrekha_eval_final_v2.ipynb",
+  "test_file": "data/final_v2/test.jsonl",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "adapter": "https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e (Adaption model adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab, LoRA rank 32, alpha 64, 4 epochs, learning rate 0.00015)",
+  "checks": "loaded with AutoModelForImageTextToText; 128 of 128 lora_B tensors non-zero; thinking off",
+  "how_recorded": "copied from the run log; the notebook also writes results.json to its output",
+  "systems": {
+   "base_short": "base model, short task prompt",
+   "base_rulebook": "base model, full rulebook system prompt",
+   "tuned": "base model with the adapter, short task prompt"
+  },
+  "run_to_run": "An earlier run of the same notebook source (adrekha-tuned-eval version 4, 12 December 2026) is kept under earlier_run. The adapter and short-prompt columns are identical in both runs. The rulebook baseline differs by up to 1.5 points on some metrics (half precision on two GPUs with a long prompt); its strict score is 60.0 in both."
+ },
+ "base_short": {
+  "n": 512,
+  "json_valid_pct": 0.4,
+  "verdict_accuracy_pct": 0.4,
+  "verdict_macro_f1": 0.003,
+  "false_flag_pct_of_clear": 0.0,
+  "missed_pct_of_flagged": 99.5,
+  "rules_exact_pct": 0.2,
+  "rule_micro_f1": 0.007,
+  "condition_f1": 0.0,
+  "evidence_verbatim_pct": 0.5,
+  "evidence_hit_pct": 0.5,
+  "fix_pass_pct": 0.2,
+  "strict_pct": 0.2,
+  "breakdown": {
+   "advertiser=doctor_clinic": {
+    "n": 162,
+    "strict_pct": 0.0,
+    "verdict_accuracy_pct": 0.0,
+    "rules_exact_pct": 0.0,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 100.0
+   },
+   "advertiser=drug": {
+    "n": 185,
+    "strict_pct": 0.5,
+    "verdict_accuracy_pct": 1.1,
+    "rules_exact_pct": 0.5,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 98.7
+   },
+   "advertiser=food_supplement": {
+    "n": 129,
+    "strict_pct": 0.0,
+    "verdict_accuracy_pct": 0.0,
+    "rules_exact_pct": 0.0,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 100.0
+   },
+   "advertiser=healer": {
+    "n": 36,
+    "strict_pct": 0.0,
+    "verdict_accuracy_pct": 0.0,
+    "rules_exact_pct": 0.0,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 100.0
+   },
+   "language=en": {
+    "n": 204,
+    "strict_pct": 0.5,
+    "verdict_accuracy_pct": 0.5,
+    "rules_exact_pct": 0.5,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 99.4
+   },
+   "language=hi": {
+    "n": 135,
+    "strict_pct": 0.0,
+    "verdict_accuracy_pct": 0.0,
+    "rules_exact_pct": 0.0,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 100.0
+   },
+   "language=hinglish": {
+    "n": 173,
+    "strict_pct": 0.0,
+    "verdict_accuracy_pct": 0.6,
+    "rules_exact_pct": 0.0,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 99.3
+   }
+  }
+ },
+ "base_rulebook": {
+  "n": 512,
+  "json_valid_pct": 99.2,
+  "verdict_accuracy_pct": 91.2,
+  "verdict_macro_f1": 0.677,
+  "false_flag_pct_of_clear": 13.5,
+  "missed_pct_of_flagged": 1.7,
+  "rules_exact_pct": 62.1,
+  "rule_micro_f1": 0.8,
+  "condition_f1": 0.604,
+  "evidence_verbatim_pct": 96.2,
+  "evidence_hit_pct": 95.2,
+  "fix_pass_pct": 92.1,
+  "strict_pct": 60.0,
+  "breakdown": {
+   "advertiser=doctor_clinic": {
+    "n": 162,
+    "strict_pct": 67.3,
+    "verdict_accuracy_pct": 98.1,
+    "rules_exact_pct": 68.5,
+    "false_flag_pct_of_clear": 2.9,
+    "missed_pct_of_flagged": 1.6
+   },
+   "advertiser=drug": {
+    "n": 185,
+    "strict_pct": 56.8,
+    "verdict_accuracy_pct": 84.9,
+    "rules_exact_pct": 59.5,
+    "false_flag_pct_of_clear": 16.7,
+    "missed_pct_of_flagged": 2.0
+   },
+   "advertiser=food_supplement": {
+    "n": 129,
+    "strict_pct": 60.5,
+    "verdict_accuracy_pct": 93.8,
+    "rules_exact_pct": 63.6,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 1.7
+   },
+   "advertiser=healer": {
+    "n": 36,
+    "strict_pct": 41.7,
+    "verdict_accuracy_pct": 83.3,
+    "rules_exact_pct": 41.7,
+    "false_flag_pct_of_clear": 46.2,
+    "missed_pct_of_flagged": 0.0
+   },
+   "language=en": {
+    "n": 204,
+    "strict_pct": 63.2,
+    "verdict_accuracy_pct": 95.1,
+    "rules_exact_pct": 64.2,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 1.2
+   },
+   "language=hi": {
+    "n": 135,
+    "strict_pct": 58.5,
+    "verdict_accuracy_pct": 89.6,
+    "rules_exact_pct": 62.2,
+    "false_flag_pct_of_clear": 26.9,
+    "missed_pct_of_flagged": 0.9
+   },
+   "language=hinglish": {
+    "n": 173,
+    "strict_pct": 57.2,
+    "verdict_accuracy_pct": 87.9,
+    "rules_exact_pct": 59.5,
+    "false_flag_pct_of_clear": 18.8,
+    "missed_pct_of_flagged": 2.8
+   }
+  }
+ },
+ "tuned": {
+  "n": 512,
+  "json_valid_pct": 100.0,
+  "verdict_accuracy_pct": 97.3,
+  "verdict_macro_f1": 0.919,
+  "false_flag_pct_of_clear": 1.0,
+  "missed_pct_of_flagged": 0.7,
+  "rules_exact_pct": 91.4,
+  "rule_micro_f1": 0.957,
+  "condition_f1": 0.84,
+  "evidence_verbatim_pct": 98.1,
+  "evidence_hit_pct": 97.4,
+  "fix_pass_pct": 97.8,
+  "strict_pct": 90.0,
+  "breakdown": {
+   "advertiser=doctor_clinic": {
+    "n": 162,
+    "strict_pct": 95.7,
+    "verdict_accuracy_pct": 99.4,
+    "rules_exact_pct": 98.1,
+    "false_flag_pct_of_clear": 2.9,
+    "missed_pct_of_flagged": 0.0
+   },
+   "advertiser=drug": {
+    "n": 185,
+    "strict_pct": 88.6,
+    "verdict_accuracy_pct": 97.3,
+    "rules_exact_pct": 89.2,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 0.0
+   },
+   "advertiser=food_supplement": {
+    "n": 129,
+    "strict_pct": 83.7,
+    "verdict_accuracy_pct": 93.8,
+    "rules_exact_pct": 85.3,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 2.6
+   },
+   "advertiser=healer": {
+    "n": 36,
+    "strict_pct": 94.4,
+    "verdict_accuracy_pct": 100.0,
+    "rules_exact_pct": 94.4,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 0.0
+   },
+   "language=en": {
+    "n": 204,
+    "strict_pct": 87.7,
+    "verdict_accuracy_pct": 96.1,
+    "rules_exact_pct": 87.7,
+    "false_flag_pct_of_clear": 2.6,
+    "missed_pct_of_flagged": 0.6
+   },
+   "language=hi": {
+    "n": 135,
+    "strict_pct": 93.3,
+    "verdict_accuracy_pct": 99.3,
+    "rules_exact_pct": 97.0,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 0.0
+   },
+   "language=hinglish": {
+    "n": 173,
+    "strict_pct": 90.2,
+    "verdict_accuracy_pct": 97.1,
+    "rules_exact_pct": 91.3,
+    "false_flag_pct_of_clear": 0.0,
+    "missed_pct_of_flagged": 1.4
+   }
+  }
+ },
+ "earlier_run": {
   "_source": {
-    "notebook": "Kaggle aiwithadityavikram/adrekha-tuned-eval, version 4, run on 12 December 2026, GPU T4 x2, runtime 1h 36m 14s",
-    "notebook_source": "notebooks/adrekha_eval_final_v2.ipynb",
-    "test_file": "data/final_v2/test.jsonl",
-    "base_model": "Qwen/Qwen3.5-4B",
-    "adapter": "https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e (Adaption model adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab, LoRA rank 32, alpha 64, 4 epochs, learning rate 0.00015)",
-    "checks": "loaded with AutoModelForImageTextToText; 128 of 128 lora_B tensors non-zero; thinking off",
-    "how_recorded": "copied from the run log; the notebook also writes results.json to its output",
-    "systems": {
-      "base_short": "base model, short task prompt",
-      "base_rulebook": "base model, full rulebook system prompt",
-      "tuned": "base model with the adapter, short task prompt"
-    }
+   "notebook": "Kaggle aiwithadityavikram/adrekha-tuned-eval, version 4, run on 12 December 2026, GPU T4 x2, runtime 1h 36m 14s",
+   "notebook_source": "notebooks/adrekha_eval_final_v2.ipynb",
+   "test_file": "data/final_v2/test.jsonl",
+   "base_model": "Qwen/Qwen3.5-4B",
+   "adapter": "https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e (Adaption model adaption_qwen3_5_4b_adrekha_train_v2_2649f9ab, LoRA rank 32, alpha 64, 4 epochs, learning rate 0.00015)",
+   "checks": "loaded with AutoModelForImageTextToText; 128 of 128 lora_B tensors non-zero; thinking off",
+   "how_recorded": "copied from the run log; the notebook also writes results.json to its output",
+   "systems": {
+    "base_short": "base model, short task prompt",
+    "base_rulebook": "base model, full rulebook system prompt",
+    "tuned": "base model with the adapter, short task prompt"
+   }
   },
   "base_short": {
-    "n": 512,
-    "json_valid_pct": 0.4,
-    "verdict_accuracy_pct": 0.4,
-    "verdict_macro_f1": 0.003,
-    "false_flag_pct_of_clear": 0.0,
-    "missed_pct_of_flagged": 99.5,
-    "rules_exact_pct": 0.2,
-    "rule_micro_f1": 0.007,
-    "condition_f1": 0.0,
-    "evidence_verbatim_pct": 0.5,
-    "evidence_hit_pct": 0.5,
-    "fix_pass_pct": 0.2,
-    "strict_pct": 0.2,
-    "breakdown": {
-      "advertiser=doctor_clinic": {
-        "n": 162,
-        "strict_pct": 0.0,
-        "verdict_accuracy_pct": 0.0,
-        "rules_exact_pct": 0.0,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 100.0
-      },
-      "advertiser=drug": {
-        "n": 185,
-        "strict_pct": 0.5,
-        "verdict_accuracy_pct": 1.1,
-        "rules_exact_pct": 0.5,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 98.7
-      },
-      "advertiser=food_supplement": {
-        "n": 129,
-        "strict_pct": 0.0,
-        "verdict_accuracy_pct": 0.0,
-        "rules_exact_pct": 0.0,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 100.0
-      },
-      "advertiser=healer": {
-        "n": 36,
-        "strict_pct": 0.0,
-        "verdict_accuracy_pct": 0.0,
-        "rules_exact_pct": 0.0,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 100.0
-      },
-      "language=en": {
-        "n": 204,
-        "strict_pct": 0.5,
-        "verdict_accuracy_pct": 0.5,
-        "rules_exact_pct": 0.5,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 99.4
-      },
-      "language=hi": {
-        "n": 135,
-        "strict_pct": 0.0,
-        "verdict_accuracy_pct": 0.0,
-        "rules_exact_pct": 0.0,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 100.0
-      },
-      "language=hinglish": {
-        "n": 173,
-        "strict_pct": 0.0,
-        "verdict_accuracy_pct": 0.6,
-        "rules_exact_pct": 0.0,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 99.3
-      }
+   "n": 512,
+   "json_valid_pct": 0.4,
+   "verdict_accuracy_pct": 0.4,
+   "verdict_macro_f1": 0.003,
+   "false_flag_pct_of_clear": 0.0,
+   "missed_pct_of_flagged": 99.5,
+   "rules_exact_pct": 0.2,
+   "rule_micro_f1": 0.007,
+   "condition_f1": 0.0,
+   "evidence_verbatim_pct": 0.5,
+   "evidence_hit_pct": 0.5,
+   "fix_pass_pct": 0.2,
+   "strict_pct": 0.2,
+   "breakdown": {
+    "advertiser=doctor_clinic": {
+     "n": 162,
+     "strict_pct": 0.0,
+     "verdict_accuracy_pct": 0.0,
+     "rules_exact_pct": 0.0,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 100.0
+    },
+    "advertiser=drug": {
+     "n": 185,
+     "strict_pct": 0.5,
+     "verdict_accuracy_pct": 1.1,
+     "rules_exact_pct": 0.5,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 98.7
+    },
+    "advertiser=food_supplement": {
+     "n": 129,
+     "strict_pct": 0.0,
+     "verdict_accuracy_pct": 0.0,
+     "rules_exact_pct": 0.0,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 100.0
+    },
+    "advertiser=healer": {
+     "n": 36,
+     "strict_pct": 0.0,
+     "verdict_accuracy_pct": 0.0,
+     "rules_exact_pct": 0.0,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 100.0
+    },
+    "language=en": {
+     "n": 204,
+     "strict_pct": 0.5,
+     "verdict_accuracy_pct": 0.5,
+     "rules_exact_pct": 0.5,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 99.4
+    },
+    "language=hi": {
+     "n": 135,
+     "strict_pct": 0.0,
+     "verdict_accuracy_pct": 0.0,
+     "rules_exact_pct": 0.0,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 100.0
+    },
+    "language=hinglish": {
+     "n": 173,
+     "strict_pct": 0.0,
+     "verdict_accuracy_pct": 0.6,
+     "rules_exact_pct": 0.0,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 99.3
     }
+   }
   },
   "base_rulebook": {
-    "n": 512,
-    "json_valid_pct": 99.2,
-    "verdict_accuracy_pct": 91.4,
-    "verdict_macro_f1": 0.68,
-    "false_flag_pct_of_clear": 12.5,
-    "missed_pct_of_flagged": 1.7,
-    "rules_exact_pct": 61.9,
-    "rule_micro_f1": 0.799,
-    "condition_f1": 0.589,
-    "evidence_verbatim_pct": 96.4,
-    "evidence_hit_pct": 95.4,
-    "fix_pass_pct": 92.1,
-    "strict_pct": 60.0,
-    "breakdown": {
-      "advertiser=doctor_clinic": {
-        "n": 162,
-        "strict_pct": 67.9,
-        "verdict_accuracy_pct": 98.8,
-        "rules_exact_pct": 69.1,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 1.6
-      },
-      "advertiser=drug": {
-        "n": 185,
-        "strict_pct": 56.2,
-        "verdict_accuracy_pct": 84.9,
-        "rules_exact_pct": 58.4,
-        "false_flag_pct_of_clear": 16.7,
-        "missed_pct_of_flagged": 2.0
-      },
-      "advertiser=food_supplement": {
-        "n": 129,
-        "strict_pct": 60.5,
-        "verdict_accuracy_pct": 93.8,
-        "rules_exact_pct": 63.6,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 1.7
-      },
-      "advertiser=healer": {
-        "n": 36,
-        "strict_pct": 41.7,
-        "verdict_accuracy_pct": 83.3,
-        "rules_exact_pct": 41.7,
-        "false_flag_pct_of_clear": 46.2,
-        "missed_pct_of_flagged": 0.0
-      },
-      "language=en": {
-        "n": 204,
-        "strict_pct": 62.7,
-        "verdict_accuracy_pct": 95.1,
-        "rules_exact_pct": 63.7,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 1.2
-      },
-      "language=hi": {
-        "n": 135,
-        "strict_pct": 58.5,
-        "verdict_accuracy_pct": 89.6,
-        "rules_exact_pct": 62.2,
-        "false_flag_pct_of_clear": 26.9,
-        "missed_pct_of_flagged": 0.9
-      },
-      "language=hinglish": {
-        "n": 173,
-        "strict_pct": 57.8,
-        "verdict_accuracy_pct": 88.4,
-        "rules_exact_pct": 59.5,
-        "false_flag_pct_of_clear": 15.6,
-        "missed_pct_of_flagged": 2.8
-      }
+   "n": 512,
+   "json_valid_pct": 99.2,
+   "verdict_accuracy_pct": 91.4,
+   "verdict_macro_f1": 0.68,
+   "false_flag_pct_of_clear": 12.5,
+   "missed_pct_of_flagged": 1.7,
+   "rules_exact_pct": 61.9,
+   "rule_micro_f1": 0.799,
+   "condition_f1": 0.589,
+   "evidence_verbatim_pct": 96.4,
+   "evidence_hit_pct": 95.4,
+   "fix_pass_pct": 92.1,
+   "strict_pct": 60.0,
+   "breakdown": {
+    "advertiser=doctor_clinic": {
+     "n": 162,
+     "strict_pct": 67.9,
+     "verdict_accuracy_pct": 98.8,
+     "rules_exact_pct": 69.1,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 1.6
+    },
+    "advertiser=drug": {
+     "n": 185,
+     "strict_pct": 56.2,
+     "verdict_accuracy_pct": 84.9,
+     "rules_exact_pct": 58.4,
+     "false_flag_pct_of_clear": 16.7,
+     "missed_pct_of_flagged": 2.0
+    },
+    "advertiser=food_supplement": {
+     "n": 129,
+     "strict_pct": 60.5,
+     "verdict_accuracy_pct": 93.8,
+     "rules_exact_pct": 63.6,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 1.7
+    },
+    "advertiser=healer": {
+     "n": 36,
+     "strict_pct": 41.7,
+     "verdict_accuracy_pct": 83.3,
+     "rules_exact_pct": 41.7,
+     "false_flag_pct_of_clear": 46.2,
+     "missed_pct_of_flagged": 0.0
+    },
+    "language=en": {
+     "n": 204,
+     "strict_pct": 62.7,
+     "verdict_accuracy_pct": 95.1,
+     "rules_exact_pct": 63.7,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 1.2
+    },
+    "language=hi": {
+     "n": 135,
+     "strict_pct": 58.5,
+     "verdict_accuracy_pct": 89.6,
+     "rules_exact_pct": 62.2,
+     "false_flag_pct_of_clear": 26.9,
+     "missed_pct_of_flagged": 0.9
+    },
+    "language=hinglish": {
+     "n": 173,
+     "strict_pct": 57.8,
+     "verdict_accuracy_pct": 88.4,
+     "rules_exact_pct": 59.5,
+     "false_flag_pct_of_clear": 15.6,
+     "missed_pct_of_flagged": 2.8
     }
+   }
   },
   "tuned": {
-    "n": 512,
-    "json_valid_pct": 100.0,
-    "verdict_accuracy_pct": 97.3,
-    "verdict_macro_f1": 0.919,
-    "false_flag_pct_of_clear": 1.0,
-    "missed_pct_of_flagged": 0.7,
-    "rules_exact_pct": 91.4,
-    "rule_micro_f1": 0.957,
-    "condition_f1": 0.84,
-    "evidence_verbatim_pct": 98.1,
-    "evidence_hit_pct": 97.4,
-    "fix_pass_pct": 97.8,
-    "strict_pct": 90.0,
-    "breakdown": {
-      "advertiser=doctor_clinic": {
-        "n": 162,
-        "strict_pct": 95.7,
-        "verdict_accuracy_pct": 99.4,
-        "rules_exact_pct": 98.1,
-        "false_flag_pct_of_clear": 2.9,
-        "missed_pct_of_flagged": 0.0
-      },
-      "advertiser=drug": {
-        "n": 185,
-        "strict_pct": 88.6,
-        "verdict_accuracy_pct": 97.3,
-        "rules_exact_pct": 89.2,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 0.0
-      },
-      "advertiser=food_supplement": {
-        "n": 129,
-        "strict_pct": 83.7,
-        "verdict_accuracy_pct": 93.8,
-        "rules_exact_pct": 85.3,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 2.6
-      },
-      "advertiser=healer": {
-        "n": 36,
-        "strict_pct": 94.4,
-        "verdict_accuracy_pct": 100.0,
-        "rules_exact_pct": 94.4,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 0.0
-      },
-      "language=en": {
-        "n": 204,
-        "strict_pct": 87.7,
-        "verdict_accuracy_pct": 96.1,
-        "rules_exact_pct": 87.7,
-        "false_flag_pct_of_clear": 2.6,
-        "missed_pct_of_flagged": 0.6
-      },
-      "language=hi": {
-        "n": 135,
-        "strict_pct": 93.3,
-        "verdict_accuracy_pct": 99.3,
-        "rules_exact_pct": 97.0,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 0.0
-      },
-      "language=hinglish": {
-        "n": 173,
-        "strict_pct": 90.2,
-        "verdict_accuracy_pct": 97.1,
-        "rules_exact_pct": 91.3,
-        "false_flag_pct_of_clear": 0.0,
-        "missed_pct_of_flagged": 1.4
-      }
+   "n": 512,
+   "json_valid_pct": 100.0,
+   "verdict_accuracy_pct": 97.3,
+   "verdict_macro_f1": 0.919,
+   "false_flag_pct_of_clear": 1.0,
+   "missed_pct_of_flagged": 0.7,
+   "rules_exact_pct": 91.4,
+   "rule_micro_f1": 0.957,
+   "condition_f1": 0.84,
+   "evidence_verbatim_pct": 98.1,
+   "evidence_hit_pct": 97.4,
+   "fix_pass_pct": 97.8,
+   "strict_pct": 90.0,
+   "breakdown": {
+    "advertiser=doctor_clinic": {
+     "n": 162,
+     "strict_pct": 95.7,
+     "verdict_accuracy_pct": 99.4,
+     "rules_exact_pct": 98.1,
+     "false_flag_pct_of_clear": 2.9,
+     "missed_pct_of_flagged": 0.0
+    },
+    "advertiser=drug": {
+     "n": 185,
+     "strict_pct": 88.6,
+     "verdict_accuracy_pct": 97.3,
+     "rules_exact_pct": 89.2,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 0.0
+    },
+    "advertiser=food_supplement": {
+     "n": 129,
+     "strict_pct": 83.7,
+     "verdict_accuracy_pct": 93.8,
+     "rules_exact_pct": 85.3,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 2.6
+    },
+    "advertiser=healer": {
+     "n": 36,
+     "strict_pct": 94.4,
+     "verdict_accuracy_pct": 100.0,
+     "rules_exact_pct": 94.4,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 0.0
+    },
+    "language=en": {
+     "n": 204,
+     "strict_pct": 87.7,
+     "verdict_accuracy_pct": 96.1,
+     "rules_exact_pct": 87.7,
+     "false_flag_pct_of_clear": 2.6,
+     "missed_pct_of_flagged": 0.6
+    },
+    "language=hi": {
+     "n": 135,
+     "strict_pct": 93.3,
+     "verdict_accuracy_pct": 99.3,
+     "rules_exact_pct": 97.0,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 0.0
+    },
+    "language=hinglish": {
+     "n": 173,
+     "strict_pct": 90.2,
+     "verdict_accuracy_pct": 97.1,
+     "rules_exact_pct": 91.3,
+     "false_flag_pct_of_clear": 0.0,
+     "missed_pct_of_flagged": 1.4
     }
+   }
   }
+ }
 }

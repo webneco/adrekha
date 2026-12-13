@@ -119,15 +119,15 @@ Three systems are scored on the same file by a model-free scorer (`scripts/score
 |---|---|---|---|
 | strict score | 0.2 | 60.0 | 90.0 |
 | valid JSON | 0.4 | 99.2 | 100.0 |
-| verdict accuracy | 0.4 | 91.4 | 97.3 |
-| verdict macro F1 | 0.003 | 0.680 | 0.919 |
-| clean ads wrongly flagged | 0.0 | 12.5 | 1.0 |
+| verdict accuracy | 0.4 | 91.2 | 97.3 |
+| verdict macro F1 | 0.003 | 0.677 | 0.919 |
+| clean ads wrongly flagged | 0.0 | 13.5 | 1.0 |
 | flagged ads missed | 99.5 | 1.7 | 0.7 |
-| exact rule set | 0.2 | 61.9 | 91.4 |
-| rule micro F1 | 0.007 | 0.799 | 0.957 |
-| condition F1 | 0.000 | 0.589 | 0.840 |
-| evidence copied verbatim | 0.5 | 96.4 | 98.1 |
-| evidence hits the gold span | 0.5 | 95.4 | 97.4 |
+| exact rule set | 0.2 | 62.1 | 91.4 |
+| rule micro F1 | 0.007 | 0.800 | 0.957 |
+| condition F1 | 0.000 | 0.604 | 0.840 |
+| evidence copied verbatim | 0.5 | 96.2 | 98.1 |
+| evidence hits the gold span | 0.5 | 95.2 | 97.4 |
 | rewrite passes the linter | 0.2 | 92.1 | 97.8 |
 
 All values are percentages except the F1 scores.
@@ -136,11 +136,11 @@ Breakdown of the tuned model against the rulebook baseline:
 
 | slice | rows | strict, rulebook baseline | strict, AdRekha | clean ads wrongly flagged, baseline | clean ads wrongly flagged, AdRekha |
 |---|---|---|---|---|---|
-| English | 204 | 62.7 | 87.7 | 0.0 | 2.6 |
+| English | 204 | 63.2 | 87.7 | 0.0 | 2.6 |
 | Hindi | 135 | 58.5 | 93.3 | 26.9 | 0.0 |
-| Hinglish | 173 | 57.8 | 90.2 | 15.6 | 0.0 |
-| doctor or clinic | 162 | 67.9 | 95.7 | 0.0 | 2.9 |
-| drug | 185 | 56.2 | 88.6 | 16.7 | 0.0 |
+| Hinglish | 173 | 57.2 | 90.2 | 18.8 | 0.0 |
+| doctor or clinic | 162 | 67.3 | 95.7 | 2.9 | 2.9 |
+| drug | 185 | 56.8 | 88.6 | 16.7 | 0.0 |
 | food or supplement | 129 | 60.5 | 83.7 | 0.0 | 0.0 |
 | healer | 36 | 41.7 | 94.4 | 46.2 | 0.0 |
 
@@ -148,14 +148,38 @@ How to read these numbers:
 
 - The advertiser names in the test set were held out of training and near-copies of training ads were removed, but the test ads come from the same generator as the training ads. These are in-distribution numbers.
 - The fair baseline is the base model with the full rulebook in its prompt. The base model with the short prompt does not know the output format.
-- The tuned model is worse than the rulebook baseline in three places: it wrongly flags 2.9% of clean doctor and clinic ads against 0.0%, 2.6% of clean English ads against 0.0%, and it misses 2.6% of flagged food and supplement ads against 1.7%.
+- Where the tuned model is worse than the rulebook baseline: it wrongly flags 2.6% of clean English ads against 0.0%, and it misses 2.6% of flagged food and supplement ads against 1.7%. On clean doctor and clinic ads both wrongly flag 2.9% in this run.
+- The same notebook was run twice. The adapter's numbers were identical. The rulebook baseline moved by up to 1.5 points on some metrics and kept the same strict score. The tables show the run of the public notebook: https://www.kaggle.com/code/aiwithadityavikram/adrekha-evaluation
 
 ### Challenge set, 60 ads
 
 <!-- challenge-results -->
-60 ads written directly for testing, in styles the generator rarely produced: wall-painting shorthand, teleshopping, classifieds and influencer captions. They follow claim patterns that ASCI and the CCPA report often, they use only the advertiser names held out for test, and none is a near-copy of a training row. The dataset card describes how they were written and their limits.
+60 ads written directly for testing, in styles the generator rarely produced: wall-painting shorthand, teleshopping, classifieds and influencer captions. They follow claim patterns that ASCI and the CCPA report often, they use only the advertiser names held out for test, and none is a near-copy of a training row.
 
-The scoring run for this set (both baselines and the adapter) was queued on Kaggle on 12 December 2026. Its numbers will be recorded in `results/challenge_scores.json` and added here. Until then no result on this set is claimed.
+| metric | base model, short prompt | base model, full rulebook prompt | AdRekha, short prompt |
+|---|---|---|---|
+| strict score | 0.0 | 68.3 | 86.7 |
+| valid JSON | 0.0 | 100.0 | 100.0 |
+| verdict accuracy | 0.0 | 95.0 | 100.0 |
+| verdict macro F1 | 0.000 | 0.781 | 1.000 |
+| clean ads wrongly flagged | 0.0 | 6.7 | 0.0 |
+| flagged ads missed | 100.0 | 0.0 | 0.0 |
+| exact rule set | 0.0 | 71.7 | 86.7 |
+| rule micro F1 | 0.000 | 0.828 | 0.906 |
+| condition F1 | 0.000 | 0.800 | 0.714 |
+| evidence copied verbatim | 0.0 | 100.0 | 100.0 |
+| evidence hits the gold span | 0.0 | 100.0 | 100.0 |
+| rewrite passes the linter | 0.0 | 77.8 | 100.0 |
+
+All values are percentages except the F1 scores. The full file is `results/challenge_scores.json`.
+
+How to read this table:
+
+- The set is small: one ad is 1.7 points. The adapter gets 52 of 60 ads fully right, the rulebook baseline 41.
+- The ads and their labels were written on the project side with the rule list in view. No independent person labelled them.
+- The adapter is worse than the rulebook baseline on one metric here: condition F1, 0.714 against 0.800.
+- Strict score of the adapter by advertiser type: food or supplement 93.3, healer 90.0, doctor or clinic 86.7, drug 80.0. By language: Hindi 89.5, English 87.0, Hinglish 83.3.
+- Compared with the main test set, the adapter drops from 90.0 to 86.7 strict and the rulebook baseline rises from 60.0 to 68.3. The gap between them is smaller on these ads than on generated ones.
 <!-- /challenge-results -->
 
 ## Training
@@ -173,7 +197,7 @@ The platform also reports a win rate against the base model on its own evaluatio
 ## Limits
 
 - Not legal advice. The rule list is a developer's reading of the four texts and has not been reviewed by a lawyer.
-- Evaluation is in-distribution apart from the small challenge set.
+- Evaluation is in-distribution apart from the challenge set, which has 60 ads written on the project side with no independent labeller.
 - `doctor_clinic` covers allopathic doctors and hospitals under the NMC guidelines. Dentists, AYUSH practitioners and physiotherapists are out of scope.
 - The advertiser type is given in the input. The model does not decide whether a product is legally a drug or a food.
 - `DMR_3A` covers miscarriage claims only. Contraceptive advertisements are exempt from that clause by notification S.O. 282 of 1961 and are out of scope.

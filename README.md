@@ -11,7 +11,8 @@ This is a pre-screening aid. It is not legal advice. The rule list is a develope
 | Model, Hugging Face | https://huggingface.co/iadityavikram/adrekha |
 | Model, Kaggle | https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e |
 | Dataset, Hugging Face | https://huggingface.co/datasets/iadityavikram/adrekha-ads |
-| Scoring notebook | `notebooks/adrekha_eval_final_v2.ipynb` |
+| Scoring notebook, Kaggle | https://www.kaggle.com/code/aiwithadityavikram/adrekha-evaluation |
+| Scoring notebook, source | `notebooks/adrekha_eval_final_v2.ipynb` |
 | Model card | `cards/model_card.md` |
 | Dataset card | `cards/dataset_card.md` |
 
@@ -64,15 +65,15 @@ Three systems are scored on the same file by `scripts/score.py`. No model is use
 |---|---|---|---|
 | strict score | 0.2 | 60.0 | 90.0 |
 | valid JSON | 0.4 | 99.2 | 100.0 |
-| verdict accuracy | 0.4 | 91.4 | 97.3 |
-| verdict macro F1 | 0.003 | 0.680 | 0.919 |
-| clean ads wrongly flagged | 0.0 | 12.5 | 1.0 |
+| verdict accuracy | 0.4 | 91.2 | 97.3 |
+| verdict macro F1 | 0.003 | 0.677 | 0.919 |
+| clean ads wrongly flagged | 0.0 | 13.5 | 1.0 |
 | flagged ads missed | 99.5 | 1.7 | 0.7 |
-| exact rule set | 0.2 | 61.9 | 91.4 |
-| rule micro F1 | 0.007 | 0.799 | 0.957 |
-| condition F1 | 0.000 | 0.589 | 0.840 |
-| evidence copied verbatim | 0.5 | 96.4 | 98.1 |
-| evidence hits the gold span | 0.5 | 95.4 | 97.4 |
+| exact rule set | 0.2 | 62.1 | 91.4 |
+| rule micro F1 | 0.007 | 0.800 | 0.957 |
+| condition F1 | 0.000 | 0.604 | 0.840 |
+| evidence copied verbatim | 0.5 | 96.2 | 98.1 |
+| evidence hits the gold span | 0.5 | 95.2 | 97.4 |
 | rewrite passes the linter | 0.2 | 92.1 | 97.8 |
 
 All values are percentages except the F1 scores. The full file is `results/final_v2_scores.json`.
@@ -82,14 +83,38 @@ How to read this table:
 - The advertiser names in the test set were held out of training, and near-copies of training ads were removed. The test ads still come from the same generator as the training ads. These are in-distribution numbers.
 - The fair baseline is the middle column: the same base model given the whole rulebook in its prompt. The base model with the short prompt does not know the output format at all.
 - Strict score of the tuned model by advertiser type: doctor or clinic 95.7, healer 94.4, drug 88.6, food or supplement 83.7. By language: Hindi 93.3, Hinglish 90.2, English 87.7.
-- Where the tuned model is worse than the rulebook baseline: it wrongly flags 2.9% of clean doctor and clinic ads against 0.0%, 2.6% of clean English ads against 0.0%, and it misses 2.6% of flagged food and supplement ads against 1.7%.
+- Where the tuned model is worse than the rulebook baseline: it wrongly flags 2.6% of clean English ads against 0.0%, and it misses 2.6% of flagged food and supplement ads against 1.7%. On clean doctor and clinic ads both wrongly flag 2.9% in this run.
+- The same notebook was run twice. The adapter's numbers were identical. The rulebook baseline moved by up to 1.5 points on some metrics and kept the same strict score. The table shows the run of the public notebook, and both runs are in the results file.
 
 ### Challenge set, 60 ads
 
 <!-- challenge-results -->
-60 ads written directly for testing, in styles the generator rarely produced: wall-painting shorthand, teleshopping, classifieds and influencer captions. They follow claim patterns that ASCI and the CCPA report often, they use only the advertiser names held out for test, and none is a near-copy of a training row. The dataset card describes how they were written and their limits.
+60 ads written directly for testing, in styles the generator rarely produced: wall-painting shorthand, teleshopping, classifieds and influencer captions. They follow claim patterns that ASCI and the CCPA report often, they use only the advertiser names held out for test, and none is a near-copy of a training row.
 
-The scoring run for this set (both baselines and the adapter) was queued on Kaggle on 12 December 2026. Its numbers will be recorded in `results/challenge_scores.json` and added here. Until then no result on this set is claimed.
+| metric | base model, short prompt | base model, full rulebook prompt | AdRekha, short prompt |
+|---|---|---|---|
+| strict score | 0.0 | 68.3 | 86.7 |
+| valid JSON | 0.0 | 100.0 | 100.0 |
+| verdict accuracy | 0.0 | 95.0 | 100.0 |
+| verdict macro F1 | 0.000 | 0.781 | 1.000 |
+| clean ads wrongly flagged | 0.0 | 6.7 | 0.0 |
+| flagged ads missed | 100.0 | 0.0 | 0.0 |
+| exact rule set | 0.0 | 71.7 | 86.7 |
+| rule micro F1 | 0.000 | 0.828 | 0.906 |
+| condition F1 | 0.000 | 0.800 | 0.714 |
+| evidence copied verbatim | 0.0 | 100.0 | 100.0 |
+| evidence hits the gold span | 0.0 | 100.0 | 100.0 |
+| rewrite passes the linter | 0.0 | 77.8 | 100.0 |
+
+All values are percentages except the F1 scores. The full file is `results/challenge_scores.json`.
+
+How to read this table:
+
+- The set is small: one ad is 1.7 points. The adapter gets 52 of 60 ads fully right, the rulebook baseline 41.
+- The ads and their labels were written on the project side with the rule list in view. No independent person labelled them.
+- The adapter is worse than the rulebook baseline on one metric here: condition F1, 0.714 against 0.800.
+- Strict score of the adapter by advertiser type: food or supplement 93.3, healer 90.0, doctor or clinic 86.7, drug 80.0. By language: Hindi 89.5, English 87.0, Hinglish 83.3.
+- Compared with the main test set, the adapter drops from 90.0 to 86.7 strict and the rulebook baseline rises from 60.0 to 68.3. The gap between them is smaller on these ads than on generated ones.
 <!-- /challenge-results -->
 
 ### Earlier pilot
@@ -146,7 +171,7 @@ Two details matter when loading the adapter. Load the base model with `AutoModel
 ## Limits
 
 - The rule list is a developer's reading of the four public texts. It has not been reviewed by a lawyer.
-- The main test set is in-distribution, as explained above. The challenge set is small and was written on the project side.
+- The main test set is in-distribution, as explained above. The challenge set is small and was written on the project side, with no independent labeller.
 - `doctor_clinic` covers allopathic doctors and hospitals under the NMC guidelines. Dentists, AYUSH practitioners and physiotherapists are out of scope.
 - The advertiser type is given in the input. The model does not decide whether a product is legally a drug or a food.
 - `DMR_3A` covers miscarriage claims only. Contraceptive advertisements are exempt from that clause by notification S.O. 282 of 1961 and are out of scope.

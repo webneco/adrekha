@@ -185,9 +185,10 @@ Export:
 
 What it is used for: scoring on a free GPU, and the public release of the model, the dataset and a reproducible notebook.
 
-- Existing notebooks, all private: `adrekha-tuned-eval` (working notebook; version 4 holds the v2 scores, version 5 is the challenge run; its early versions carry pilot data, so it must never be made public), `adrekha-base-eval` (pilot only, not to be published) and `adrekha-evaluation` (title "AdRekha evaluation", created on 12 December from `notebooks/adrekha_eval_final_v2.ipynb` with only the release model attached; this is the one to make public once its first run has finished and its numbers match `results/final_v2_scores.json`).
+- Public notebook: `adrekha-evaluation` (https://www.kaggle.com/code/aiwithadityavikram/adrekha-evaluation), made public on 13 December 2026 on the owner's word. Version 1 holds the v2 scores that the README and cards quote.
+- Private notebooks: `adrekha-tuned-eval` (working notebook; version 4 holds the v2 scores, version 5 is the challenge run; its early versions carry pilot data, so it must never be made public), and `adrekha-base-eval` (pilot only, not to be published).
 - One public model exists: `adaption_adrekha_train_v2`, the release model trained on dataset v2. The pilot model `adaption_indian_health_ad_compliance` was deleted on 12 December 2026 on the owner's word. If a notebook still lists it as an input, remove that input before a run.
-- Quota: 30 GPU hours per week. A full scoring run takes 25 to 45 minutes.
+- Quota: 30 GPU hours per week. A full scoring run of the v2 test set with both baselines takes about 1 hour 35 minutes, the challenge set about 17 minutes. On 12 December both runs waited many hours in Kaggle's GPU queue before they started. Queued time does not use quota.
 
 Running a notebook:
 
@@ -219,9 +220,10 @@ What it is used for: the base model download and the public release of the final
 - Load the model with `AutoModelForImageTextToText` first. With the text-only class the LoRA weights do not attach and the output silently equals the base model. `predict.py` checks that the adapter tensors are non-zero and uses the adapter's own tokenizer and chat template.
 - Report every metric the scorer prints, including false flags on clean ads and missed violations, plus a per-language and per-advertiser breakdown.
 - Pilot result on 284 rows, for context only: rulebook baseline 55.3 strict, first tuned adapter 45.1 strict. That adapter was undertrained.
-- Final result on the 512-row v2 test set: rulebook baseline 60.0 strict, tuned 90.0 strict. See `results/final_v2_scores.json`.
+- Final result on the 512-row v2 test set: rulebook baseline 60.0 strict, tuned 90.0 strict. See `results/final_v2_scores.json`. The notebook was run twice: the adapter's numbers were identical, the rulebook baseline moved by up to 1.5 points on some metrics. The quoted numbers are those of the public notebook, the earlier run is kept in the same file.
+- Challenge set, 60 ads: rulebook baseline 68.3 strict, tuned 86.7 strict. The tuned model is worse on condition F1 (0.714 against 0.800). See `results/challenge_scores.json`.
 
-## 11. Status on 12 December 2026 and next steps
+## 11. Status on 13 December 2026 and next steps
 
 Update this section whenever the state changes.
 
@@ -233,6 +235,7 @@ Done:
 - Real-name measures, Devanagari name aliases, the `DMR_3A` correction and 50 hand-written rows for it.
 - Visualize audit on the adapted v2 training set, recorded in `results/visualize_audit.json` with the chart in `docs/`: 15.1% of clean rows stay clean in the enhanced completions. It confirmed training on the original completions.
 - README rewrite, model card and dataset card (12 December).
+- Challenge set scored (13 December) and written into the README and the model card. Public Kaggle notebook released (13 December).
 - Challenge set of 60 ads in `data/challenge/challenge.jsonl`: 42 violations, 3 needs-proof, 15 clear, all 21 rules, held-out test names only, no near-copy of a training row.
 - Dataset v2 built in `data/final_v2/`: 2,925 train, 190 dev, 512 test rows, same held-out names as v1, near-duplicate filter applied. Every row validates, no public figures, no name shared between splits. 53 of 54 Schedule conditions are covered. `menstrual_flow` never appears as a condition because menstrual claims are labelled with rule `DMR_3C`. Thin conditions: gangrene 3 rows, lupus 1, pleurisy 4, sexual_impotence 4.
 
@@ -246,10 +249,9 @@ In progress:
 
 Next, in order:
 
-1. Read the challenge scores. The run is version 5 of the private Kaggle notebook `adrekha-tuned-eval` (built with `python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipynb --out build/adrekha_eval_challenge.ipynb --test data/challenge/challenge.jsonl --run-base --adapter-match adre`). It was queued at about 18:20 IST on 12 December and had not started 25 minutes later. When it is done, copy every metric and the breakdown into `results/challenge_scores.json`, then replace the text between the `<!-- challenge-results -->` markers in `README.md` and `cards/model_card.md` with the table, whatever the numbers are, and upload the model card again. Quote the scores with their limits: 60 rows, written on the project side with the rule list in view, no independent labeller.
-2. Kaggle release. Version 1 of the notebook `adrekha-evaluation` was queued at about 19:00 IST on 12 December (GPU T4 x2, Internet on, about 1 hour 40 minutes once it starts). When it has finished, compare its scores with `results/final_v2_scores.json`, then make it public (Share, Public) and add its link to the README. Optional: a public Kaggle dataset with the same files as the Hugging Face dataset. The owner approved both on 12 December ("Do all").
-3. Submission text for HackCulture. The final submit and making this repository public still need the owner's word at the time.
-4. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
+1. Submission text for HackCulture. The final submit and making this repository public still need the owner's word at the time.
+2. Optional: a public Kaggle dataset with the same files as the Hugging Face dataset.
+3. Before the repository is made public, the owner should know that commits removed by the history rewrite can stay reachable on GitHub by their old hash for some time. Deleting the repository and pushing the clean history to a new one with the same name removes that doubt.
 
 ## 12. When you are unsure
 
