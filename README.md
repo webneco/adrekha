@@ -16,6 +16,8 @@ This is a pre-screening aid. It is not legal advice. The rule list is a develope
 | Model card | `cards/model_card.md` |
 | Dataset card | `cards/dataset_card.md` |
 
+![Strict score of AdRekha and of the rulebook baseline on the main test set and the challenge set](docs/results_card.png)
+
 ## Why
 
 - In the first half of 2025-26 the Advertising Standards Council of India (ASCI) examined 332 healthcare ads, and about 82% of them breached the Drugs and Magic Remedies Act.
