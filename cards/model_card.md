@@ -24,7 +24,7 @@ tags:
 
 AdRekha screens Indian health and wellness advertisements before they are published. It reads one ad in English, Hindi or Hinglish and returns one JSON object: a verdict, the rule codes that apply, the Schedule conditions named, the offending phrases quoted from the ad, and a compliant rewrite.
 
-It is a LoRA adapter for `Qwen/Qwen3.5-4B` (Apache-2.0), trained with Adaption AutoScientist on the AdRekha dataset v2. It is an entry for the Adaptive Intelligence Challenge (Adaption x HackCulture, December 2026).
+It is a LoRA adapter for `Qwen/Qwen3.5-4B` (Apache-2.0), trained with Adaption AutoScientist on the AdRekha dataset v2.
 
 **This is a pre-screening aid. It is not legal advice.** The rule list is a developer's reading of public government texts and has not been reviewed by a lawyer. A CLEAR verdict does not mean an advertisement is lawful.
 
