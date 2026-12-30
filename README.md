@@ -7,7 +7,7 @@
 
 AdRekha is a small open-weight model that screens Indian health and wellness advertisements before they are published. It reads one ad and returns a verdict, the rule codes that apply, the Schedule conditions named, the offending phrases quoted from the ad, and a compliant rewrite.
 
-It is a LoRA adapter on `Qwen/Qwen3.5-4B`, trained with Adaption AutoScientist on a dataset built for this task. It is an entry for the Adaptive Intelligence Challenge (Adaption x HackCulture, December 2026).
+It is a LoRA adapter on `Qwen/Qwen3.5-4B`, trained with Adaption AutoScientist on a dataset built for this task.
 
 This is a pre-screening aid. It is not legal advice. The rule list is a developer's reading of public texts and has not been reviewed by a lawyer.
 
