@@ -46,7 +46,8 @@ def load_model(name: str, adapter: str | None, four_bit: bool):
     import transformers
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(name)
+    # The Mistral tokenizer files ship a wrong split pattern; transformers fixes it on request.
+    tok = AutoTokenizer.from_pretrained(name, **({"fix_mistral_regex": True} if "mistral" in name.lower() else {}))
     if adapter:
         # Use the tokenizer and chat template the adapter was trained with, when it ships them.
         try:
@@ -133,7 +134,8 @@ def main() -> int:
         for i in range(0, len(todo), args.batch_size):
             batch = todo[i: i + args.batch_size]
             texts = [render(tok, messages_for(r["prompt"], args.mode), args.thinking) for r in batch]
-            enc = tok(texts, return_tensors="pt", padding=True).to(model.device)
+            # The chat template already wrote the special tokens, so none are added here.
+            enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
             with torch.no_grad():
                 out = model.generate(**enc, max_new_tokens=args.max_new_tokens, do_sample=False,
                                      pad_token_id=tok.pad_token_id)

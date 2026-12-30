@@ -182,6 +182,29 @@ How to read this table:
 - Compared with the main test set, the adapter drops from 90.0 to 86.7 strict and the rulebook baseline rises from 60.0 to 68.3. The gap between them is smaller on these ads than on generated ones.
 <!-- /challenge-results -->
 
+### Comparison with other open models
+
+Four other open, ungated instruct models were run on the same two test files. Each one got the full rulebook in its prompt, with the same code and settings as the rulebook baseline above, on a Kaggle T4 x2 GPU. The base model row is that same baseline. AdRekha gets only the short prompt.
+
+| model | parameters | strict, test set | strict, challenge set | clean ads wrongly flagged, test set | flagged ads missed, test set |
+|---|---|---|---|---|---|
+| AdRekha | 4B + LoRA | 90.0 | 86.7 | 1.0 | 0.7 |
+| Qwen3.5 4B (base model) | 4B | 60.0 | 68.3 | 13.5 | 1.7 |
+| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | 8.0B | 66.4 | 61.7 | 0.0 | 15.1 |
+| [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 9.7B | 57.6 | 61.7 | 6.2 | 3.8 |
+| [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16) | 8.9B | 47.3 | 50.0 | 28.1 | 3.6 |
+| [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct) | 3.8B | 19.3 | 23.3 | 28.1 | 5.0 |
+
+All values are percentages. Lower is better for clean ads wrongly flagged and flagged ads missed. Every metric and slice is in `results/open_models_scores.json`, and the notebook is `notebooks/adrekha_compare_open_models.ipynb`.
+
+How to read this table:
+
+- AdRekha has the best strict score on both files. It was trained on ads from the same generator as the test set and the other models were not, so the challenge set is the fairer check. That set has only 60 ads, so one ad is 1.7 points.
+- With the rulebook prompt, Gemma 4 E4B beats AdRekha's own base model on the test set, 66.4 against 60.0. On the challenge set the base model is ahead of all four, with 68.3.
+- Gemma 4 E4B flagged no clean ads in either file, against 1.0% for AdRekha on the test set, but it missed 15.1% of the flagged ads there.
+- The Phi-4-mini and Ministral 3 model cards do not list Hindi as a supported language.
+- Each of the four models was run once. Llama and Gemma 3 were left out because their official downloads are gated.
+
 ## Training
 
 - Base model: `Qwen/Qwen3.5-4B`, Apache-2.0.
