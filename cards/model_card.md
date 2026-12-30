@@ -261,7 +261,7 @@ The platform also reports a win rate against the base model on its own evaluatio
 
 ## Licence
 
-Apache-2.0.
+Apache-2.0, see `LICENSE`. `NOTICE` has the attribution for the base model `Qwen/Qwen3.5-4B`, which is also Apache-2.0.
 
 Author: Aditya Vikram Singh, Webneco Infotech.
 

@@ -179,6 +179,22 @@ Dataset v2 has 2,925 training rows, 190 dev rows and 512 test rows. The dataset 
 
 The platform's own win rate was higher for the untrained adapter (31) than for the released one (17). Models were therefore chosen by `scripts/score.py` on the held-out test set, never by the platform win rate.
 
+## Install and use
+
+You need a GPU. A Kaggle notebook with a T4 x2 GPU and Internet on is an easy place to try it. Qwen3.5 needs a recent `transformers`, so install it from the main branch:
+
+```bash
+pip install -U "transformers @ git+https://github.com/huggingface/transformers.git@main" peft accelerate
+```
+
+There is nothing to download by hand. The full Python example in `cards/model_card.md` fetches the base model and the adapter (170 MB) on the first run. If you only want the adapter files:
+
+```bash
+hf download iadityavikram/adrekha
+```
+
+Two details matter when loading the adapter. Load the base model with `AutoModelForImageTextToText`: with the text-only class the LoRA weights do not attach and the output equals the base model. Turn thinking off in the chat template (`enable_thinking=False`): with thinking on, the model does not return valid JSON.
+
 ## Reproduce
 
 Core code needs only the Python standard library, version 3.11 or newer.
@@ -200,8 +216,6 @@ python scripts/build_notebook.py --template notebooks/adrekha_eval_final_v2.ipyn
 
 The comparison notebook, `notebooks/adrekha_compare_open_models.ipynb`, needs no attached model. `scripts/build_compare_notebook.py` rebuilds it.
 
-Two details matter when loading the adapter. Load the base model with `AutoModelForImageTextToText`: with the text-only class the LoRA weights do not attach and the output equals the base model. Turn thinking off in the chat template (`enable_thinking=False`): with thinking on, the model does not return valid JSON.
-
 ## Limits
 
 - The rule list is a developer's reading of the four public texts. It has not been reviewed by a lawyer.
@@ -213,9 +227,20 @@ Two details matter when loading the adapter. Load the base model with `AutoModel
 - The rewrite check is a word list. It catches a repeated claim, not every paraphrase of one.
 - Text only. No images, audio or video.
 
+## Citation
+
+```bibtex
+@misc{singh2026adrekha,
+  title  = {AdRekha: screening Indian health and wellness advertisements},
+  author = {Singh, Aditya Vikram},
+  year   = {2026},
+  url    = {https://huggingface.co/iadityavikram/adrekha}
+}
+```
+
 ## Licence
 
-Apache-2.0, see `LICENSE`. The base model `Qwen/Qwen3.5-4B` is also Apache-2.0.
+Apache-2.0, see `LICENSE`. The base model `Qwen/Qwen3.5-4B` is also Apache-2.0, and `NOTICE` has its attribution.
 
 Author: Aditya Vikram Singh, Webneco Infotech.
 

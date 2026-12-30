@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use AdRekha, please cite it as below."
+title: "AdRekha: screening Indian health and wellness advertisements"
+type: software
+authors:
+  - family-names: Singh
+    given-names: Aditya Vikram
+    affiliation: Webneco Infotech
+date-released: "2026-12-12"
+license: Apache-2.0
+repository-code: "https://github.com/webneco/adrekha"
+url: "https://huggingface.co/iadityavikram/adrekha"
