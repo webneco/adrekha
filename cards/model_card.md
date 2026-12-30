@@ -22,6 +22,8 @@ tags:
 
 # AdRekha
 
+![Strict score of AdRekha and of the same base model with the full rulebook in its prompt, on the test set and the challenge set](https://raw.githubusercontent.com/webneco/adrekha/main/docs/results_card.png)
+
 AdRekha screens Indian health and wellness advertisements before they are published. It reads one ad in English, Hindi or Hinglish and returns one JSON object: a verdict, the rule codes that apply, the Schedule conditions named, the offending phrases quoted from the ad, and a compliant rewrite.
 
 It is a LoRA adapter for `Qwen/Qwen3.5-4B` (Apache-2.0), trained with Adaption AutoScientist on the AdRekha dataset v2.
@@ -31,6 +33,23 @@ It is a LoRA adapter for `Qwen/Qwen3.5-4B` (Apache-2.0), trained with Adaption A
 - Code, rules and scorer: https://github.com/webneco/adrekha
 - Dataset: https://huggingface.co/datasets/iadityavikram/adrekha-ads
 - Same weights on Kaggle: https://www.kaggle.com/models/aiwithadityavikram/adaption_adre-c41439ba-46a8-45eb-b036-59b437909b4e
+
+## At a glance
+
+| | |
+|---|---|
+| What it does | Checks one ad & tells you if it breaks a rule, which rule, which words, & how to rewrite it |
+| Who it is for | Small agencies, clinics, supplement & Ayurvedic brands that write their own ads |
+| Languages | English, Hindi, Hinglish |
+| Size | LoRA adapter, 170 MB, on a 4B base model |
+| Strict score | 90.0 on the test set (512 ads), 86.7 on the challenge set (60 ads) |
+| Licence | Apache-2.0 |
+
+## Why it exists
+
+In the first half of 2025-26 the Advertising Standards Council of India (ASCI) examined 332 healthcare ads, & about 82% of them breached the Drugs and Magic Remedies Act. Prior approval of Ayurvedic, Siddha & Unani drug ads (Rule 170 of the Drugs Rules) was omitted by a notification of 1 July 2024, so advertisers & agencies have to check their own copy.
+
+A small agency has no cheap way to check an ad against four sets of rules in three languages. AdRekha can do that first pass, & a person still makes the final call.
 
 ## Task
 
@@ -73,7 +92,19 @@ Gold label:
 
 ## How to use
 
-Qwen3.5 needs a recent `transformers`. The scoring notebook installs it from the main branch.
+Qwen3.5 needs a recent `transformers`. The scoring notebook installs it from the main branch. You need a GPU. The scores below were produced on a Kaggle T4 x2, so a Kaggle notebook with Internet on is an easy place to try it.
+
+```bash
+pip install -U "transformers @ git+https://github.com/huggingface/transformers.git@main" peft accelerate
+```
+
+There is nothing to download by hand. The code below fetches the base model & this adapter (170 MB) on the first run. Replace `<ad text>` with your ad, then set the advertiser type & the language. If you only want the adapter files:
+
+```bash
+hf download iadityavikram/adrekha
+```
+
+Full example:
 
 ```python
 import torch
@@ -233,3 +264,16 @@ The platform also reports a win rate against the base model on its own evaluatio
 Apache-2.0.
 
 Author: Aditya Vikram Singh, Webneco Infotech.
+
+## Citation
+
+```bibtex
+@misc{singh2026adrekha,
+  title  = {AdRekha: screening Indian health and wellness advertisements},
+  author = {Singh, Aditya Vikram},
+  year   = {2026},
+  url    = {https://huggingface.co/iadityavikram/adrekha}
+}
+```
+
+Questions or a wrong verdict? Open a discussion in the Community tab, or an issue at https://github.com/webneco/adrekha/issues.
