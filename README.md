@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.svg">
+  <img src="docs/img/banner-light.svg" alt="AdRekha. A small open model that screens Indian health ads before they go out." width="100%">
+</picture>
+
 # AdRekha
 
 AdRekha is a small open-weight model that screens Indian health and wellness advertisements before they are published. It reads one ad and returns a verdict, the rule codes that apply, the Schedule conditions named, the offending phrases quoted from the ad, and a compliant rewrite.
@@ -188,3 +193,7 @@ Two details matter when loading the adapter. Load the base model with `AutoModel
 Apache-2.0, see `LICENSE`. The base model `Qwen/Qwen3.5-4B` is also Apache-2.0.
 
 Author: Aditya Vikram Singh, Webneco Infotech.
+
+---
+
+If AdRekha is useful to you, please give this repo a star. It helps other people find it.
