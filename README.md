@@ -91,7 +91,7 @@ How to read this table:
 - The fair baseline is the middle column: the same base model given the whole rulebook in its prompt. The base model with the short prompt does not know the output format at all.
 - Strict score of the tuned model by advertiser type: doctor or clinic 95.7, healer 94.4, drug 88.6, food or supplement 83.7. By language: Hindi 93.3, Hinglish 90.2, English 87.7.
 - Where the tuned model is worse than the rulebook baseline: it wrongly flags 2.6% of clean English ads against 0.0%, and it misses 2.6% of flagged food and supplement ads against 1.7%. On clean doctor and clinic ads both wrongly flag 2.9% in this run.
-- The same notebook was run twice. The adapter's numbers were identical. The rulebook baseline moved by up to 1.5 points on some metrics and kept the same strict score. The table shows the run of the public notebook, and both runs are in the results file.
+- The same notebook was run twice. The adapter's numbers were identical. The rulebook baseline kept the same overall strict score and its other overall metrics moved by up to 1.5 points. Single slices moved more, by up to 3.2 points (clean Hinglish ads wrongly flagged, 15.6 against 18.8). The table shows the run of the public notebook, and both runs are in the results file.
 
 ### Challenge set, 60 ads
 

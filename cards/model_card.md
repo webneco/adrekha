@@ -149,7 +149,7 @@ How to read these numbers:
 - The advertiser names in the test set were held out of training and near-copies of training ads were removed, but the test ads come from the same generator as the training ads. These are in-distribution numbers.
 - The fair baseline is the base model with the full rulebook in its prompt. The base model with the short prompt does not know the output format.
 - Where the tuned model is worse than the rulebook baseline: it wrongly flags 2.6% of clean English ads against 0.0%, and it misses 2.6% of flagged food and supplement ads against 1.7%. On clean doctor and clinic ads both wrongly flag 2.9% in this run.
-- The same notebook was run twice. The adapter's numbers were identical. The rulebook baseline moved by up to 1.5 points on some metrics and kept the same strict score. The tables show the run of the public notebook: https://www.kaggle.com/code/aiwithadityavikram/adrekha-evaluation
+- The same notebook was run twice. The adapter's numbers were identical. The rulebook baseline kept the same overall strict score and its other overall metrics moved by up to 1.5 points. Single slices moved more, by up to 3.2 points (clean Hinglish ads wrongly flagged, 15.6 against 18.8). The tables show the run of the public notebook: https://www.kaggle.com/code/aiwithadityavikram/adrekha-evaluation
 
 ### Challenge set, 60 ads
 
